@@ -956,3 +956,632 @@
 > ✅ انتهت **2.1.2 + 2.1.3 + 2.1.4**
 >
 > التالي: **2.1.5 HowItWorks + 2.1.6 MarketsPreview + 2.1.7 WhyChooseUs** — هل أكمل؟ 🎯
+# 2.1.5 — `HowItWorks` كيف نعمل
+
+---
+
+## الوصف العام
+
+قسم يشرح للزائر خطوات العمل مع ثروة كابيتال بشكل بسيط ومرئي. مصمم ليُزيل الغموض ويُقلل من الحاجز النفسي أمام الزائر المتردد ويدفعه نحو اتخاذ قرار التواصل.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-primary` (#FFFFFF)
+- الخلفية الليلية: `bg-primary` (#0D0D1A)
+- الحدود العلوية والسفلية: 1px solid `border-light`
+- الـ padding العمودي: `space-24`
+
+---
+
+## رأس القسم — متمركز
+
+**التسمية:**
+- العربي: "خطواتك نحو الثروة"
+- الإنجليزي: "YOUR PATH TO WEALTH"
+- نفس تنسيق التسميات السابقة — `gold-deep`
+
+**العنوان H2:**
+- العربي: "أربع خطوات تبدأ رحلتك"
+- الإنجليزي: "Four Steps to Begin Your Journey"
+- Cairo Black 900 — 42px — `text-primary`
+
+**فقرة الوصف:**
+- العربي: "العملية بسيطة وشفافة — من الاستشارة الأولى حتى إدارة محفظتك الاستثمارية بالكامل، نحن معك في كل خطوة"
+- الإنجليزي: "The process is simple and transparent — from the first consultation to full portfolio management, we are with you every step of the way"
+- Cairo Regular 400 — 17px — `text-secondary`
+- العرض الأقصى: 560px
+
+---
+
+## شبكة الخطوات — 4 بطاقات
+
+شبكة 4 أعمدة على الديسكتوب — 2 على التابلت — 1 على الموبايل
+
+**الخط الرابط بين الخطوات:**
+- يظهر على الديسكتوب فقط
+- خط أفقي منقوط: `border-gold` شفاف
+- يمتد من منتصف دائرة رقم خطوة لمنتصف الدائرة التالية
+- لا يظهر بعد الخطوة الأخيرة
+
+---
+
+### الخطوة 1 — استشارة مجانية
+
+**دائرة الرقم:**
+- دائرة `radius-full`
+- الخلفية: `gradient-gold`
+- الظل: `shadow-gold-sm`
+- النص: "01" — JetBrains Mono Black — 20px — أبيض
+- تحتها خط رابط منقوط
+
+**مربع الأيقونة:**
+- مربع `radius-lg`
+- الخلفية: `gold-subtle`
+- الحدود: 1px solid `border-gold`
+- الأيقونة: `Phone` — `gold-deep` — 22px
+- الـ margin-top: `space-5`
+
+**العنوان H3:**
+- العربي: "استشارة مجانية"
+- الإنجليزي: "Free Consultation"
+- Cairo Bold 700 — 18px — `text-primary`
+- الـ margin-top: `space-4`
+
+**الوصف:**
+- العربي: "نجتمع معك سواء عبر الإنترنت أو وجهاً لوجه لفهم أهدافك المالية ومستوى تحملك للمخاطر بدون أي التزامات"
+- الإنجليزي: "We meet with you online or face-to-face to understand your financial goals and risk tolerance with absolutely no obligations"
+- Cairo Regular 400 — 14px — `text-secondary`
+- المسافة بين السطور: 1.7
+
+**الوسم الزمني:**
+- أيقونة `Clock` — `text-muted` — 12px
+- العربي: "30 دقيقة فقط"
+- الإنجليزي: "Only 30 Minutes"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+### الخطوة 2 — تصميم المحفظة
+
+**دائرة الرقم:** "02" — نفس التصميم
+
+**مربع الأيقونة:**
+- الأيقونة: `ClipboardList` — `gold-deep`
+
+**العنوان:**
+- العربي: "تصميم محفظتك"
+- الإنجليزي: "Portfolio Design"
+
+**الوصف:**
+- العربي: "يقوم فريقنا من المحللين الماليين المعتمدين بتصميم خطة استثمارية مخصصة 100% تتناسب مع أهدافك وظروفك المالية"
+- الإنجليزي: "Our team of certified financial analysts designs a 100% customized investment plan perfectly tailored to your goals and financial circumstances"
+
+**الوسم الزمني:**
+- العربي: "48 ساعة للتحضير"
+- الإنجليزي: "48 Hours to Prepare"
+
+---
+
+### الخطوة 3 — التنفيذ والإدارة
+
+**دائرة الرقم:** "03"
+
+**مربع الأيقونة:**
+- الأيقونة: `Briefcase` — `gold-deep`
+
+**العنوان:**
+- العربي: "التنفيذ والإدارة"
+- الإنجليزي: "Execution & Management"
+
+**الوصف:**
+- العربي: "ننفذ استراتيجيتك الاستثمارية بدقة ونديرها بشكل نشط ومستمر، مع مراقبة يومية لأداء محفظتك ومتابعة حركة الأسواق"
+- الإنجليزي: "We execute your investment strategy with precision and actively manage it on an ongoing basis, with daily monitoring of your portfolio performance and market movements"
+
+**الوسم الزمني:**
+- العربي: "إدارة يومية مستمرة"
+- الإنجليزي: "Continuous Daily Management"
+
+---
+
+### الخطوة 4 — المتابعة والتحسين
+
+**دائرة الرقم:** "04"
+
+**مربع الأيقونة:**
+- الأيقونة: `LineChart` — `gold-deep`
+
+**العنوان:**
+- العربي: "المتابعة والتحسين"
+- الإنجليزي: "Follow-up & Optimization"
+
+**الوصف:**
+- العربي: "تلقّ تقارير دورية مفصلة عن أداء محفظتك، ونراجع معك الاستراتيجية بشكل ربعي لضمان توافقها مع أهدافك المتطورة"
+- الإنجليزي: "Receive detailed periodic reports on your portfolio performance, and we review the strategy with you quarterly to ensure it aligns with your evolving goals"
+
+**الوسم الزمني:**
+- العربي: "تقارير شهرية وربعية"
+- الإنجليزي: "Monthly & Quarterly Reports"
+
+---
+
+## بطاقة CTA أسفل الخطوات
+
+بطاقة واسعة مركزية:
+- الخلفية: `gold-subtle`
+- الحدود: 1px solid `border-gold`
+- الزوايا: `radius-2xl`
+- الـ padding: `space-8`
+- المحتوى في المنتصف:
+  - أيقونة 🚀
+  - العنوان العربي: "جاهز للبدء؟ استشارتك المجانية تنتظرك"
+  - العنوان الإنجليزي: "Ready to Start? Your Free Consultation Awaits"
+  - Cairo Bold 700 — 20px — `text-primary`
+  - زر: "احجز الآن مجاناً" / "Book Now for Free"
+  - `gradient-gold` + `shadow-gold-md`
+  - وجهة: `/contact`
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **الظهور** | الخطوات تظهر بـ `fade-up` متتالية — تأخير 150ms بين كل خطوة |
+| **الخط الرابط** | يظهر بـ `progress-bar` animation عند دخول القسم للشاشة |
+| **الـ ARIA** | `role="list"` على الشبكة + `aria-label` يحتوي رقم الخطوة |
+
+---
+---
+
+# 2.1.6 — `MarketsPreview` معاينة الأسواق
+
+---
+
+## الوصف العام
+
+قسم يعرض نظرة سريعة على أسعار الأصول المالية الرئيسية في الوقت الفعلي تقريباً. مصمم ليُظهر للزائر أن المنصة تتابع الأسواق باستمرار وتُوفر بيانات حية وموثوقة.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-secondary` (#FFFBF0)
+- الخلفية الليلية: `bg-secondary` (#13132A)
+- الـ padding العمودي: `space-24`
+
+---
+
+## رأس القسم — صف أفقي
+
+**الجانب الأيمن:**
+
+التسمية:
+- العربي: "الأسواق المالية"
+- الإنجليزي: "FINANCIAL MARKETS"
+- نفس تنسيق التسميات
+
+العنوان H2:
+- العربي: "أسعار حية من الأسواق العالمية"
+- الإنجليزي: "Live Prices from Global Markets"
+- Cairo Black 900 — 36px — `text-primary`
+
+**الجانب الأيسر:**
+
+رابط عرض الكل:
+- العربي: "عرض جميع الأسواق"
+- الإنجليزي: "View All Markets"
+- Cairo Bold 700 — 14px — `gold-deep`
+- أيقونة سهم — تتحرك عند hover
+- وجهة: `/markets`
+
+Badge تحديث:
+- نقطة خضراء تنبض
+- العربي: "يتحدث كل 30 ثانية"
+- الإنجليزي: "Updates every 30 seconds"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+## شريط التبويبات
+
+أربعة أزرار أفقية:
+
+| العربي | الإنجليزي | المفتاح |
+|---|---|---|
+| الأسهم | Stocks | stocks |
+| العملات الرقمية | Crypto | crypto |
+| المعادن | Metals | metals |
+| الطاقة | Energy | energy |
+
+تصميم كل زر:
+- الحالة العادية: الخلفية شفافة + الحدود `border-default` + النص `text-secondary`
+- الحالة النشطة: الخلفية `gradient-gold` + الظل `shadow-gold-sm` + النص أبيض
+- الزوايا: `radius-md`
+- الـ padding: `space-3` عمودي — `space-5` أفقي
+- Cairo Bold 700 — 14px
+- الانتقال: 200ms
+
+---
+
+## جدول الأسعار
+
+### الإطار
+- الخلفية النهارية: `bg-primary`
+- الخلفية الليلية: `bg-elevated`
+- الحدود: 1px solid `border-light`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+### رأس الجدول
+
+5 أعمدة:
+
+| العمود | العربي | الإنجليزي | الظهور |
+|---|---|---|---|
+| الأصل | الأصل | Asset | دائماً |
+| الرمز | الرمز | Symbol | تابلت فأعلى |
+| السعر | السعر الحالي | Current Price | دائماً |
+| التغيير | التغيير | Change | دائماً |
+| الرسم | الأداء | Performance | ديسكتوب فقط |
+
+تصميم الرأس:
+- الخلفية: `bg-secondary` في النهاري — `bg-tertiary` في الليلي
+- الحد السفلي: 1px solid `border-light`
+- النص: Cairo Bold 700 — 12px — حروف كبيرة — `text-muted`
+- الـ padding: `space-4` عمودي — `space-5` أفقي
+
+---
+
+### صفوف الجدول
+
+**بيانات تبويب الأسهم:**
+
+| الاسم العربي | الاسم الإنجليزي | الرمز | السعر | التغيير |
+|---|---|---|---|---|
+| أرامكو السعودية | Saudi Aramco | 2222.SR | 35.20 ر.س | +1.4% |
+| بنك الراجحي | Al Rajhi Bank | 1120.SR | 91.80 ر.س | -0.8% |
+| سابك | SABIC | 2010.SR | 83.50 ر.س | +0.3% |
+| مصرف أبوظبي | ADCB Bank | ADCB | 9.42 د.إ | +2.1% |
+| أبل | Apple | AAPL | $192.53 | +0.6% |
+| NVIDIA | NVIDIA | NVDA | $875.40 | +3.2% |
+
+**بيانات تبويب العملات الرقمية:**
+
+| الاسم العربي | الاسم الإنجليزي | الرمز | السعر | التغيير |
+|---|---|---|---|---|
+| بيتكوين | Bitcoin | BTC/USD | $67,320 | +2.4% |
+| إيثيريوم | Ethereum | ETH/USD | $3,512 | -1.2% |
+| سولانا | Solana | SOL/USD | $175 | +4.1% |
+| ريبل | Ripple | XRP/USD | $0.52 | -0.4% |
+| بينانس كوين | BNB | BNB/USD | $588 | +0.8% |
+| كارديانو | Cardano | ADA/USD | $0.46 | +1.5% |
+
+**بيانات تبويب المعادن:**
+
+| الاسم العربي | الاسم الإنجليزي | الرمز | السعر | التغيير |
+|---|---|---|---|---|
+| الذهب | Gold | XAU/USD | $2,325/oz | +0.5% |
+| الفضة | Silver | XAG/USD | $29.80/oz | -0.3% |
+| البلاتين | Platinum | XPT/USD | $993/oz | +1.1% |
+| البلاديوم | Palladium | XPD/USD | $925/oz | -1.8% |
+
+**بيانات تبويب الطاقة:**
+
+| الاسم العربي | الاسم الإنجليزي | الرمز | السعر | التغيير |
+|---|---|---|---|---|
+| النفط الخام WTI | WTI Crude Oil | CL | $79.40/bbl | +1.2% |
+| برنت الخام | Brent Crude | BZ | $83.10/bbl | +0.9% |
+| الغاز الطبيعي | Natural Gas | NG | $2.18/MMBtu | -2.1% |
+
+---
+
+### تصميم كل صف
+
+**الحالة العادية:**
+- الحد السفلي: 1px solid `border-light` شفاف
+- الخلفية: شفافة
+- الـ padding: `space-4` عمودي — `space-5` أفقي
+
+**عند hover:**
+- الخلفية: `gold-subtle`
+- انتقال: 150ms
+
+**خلية الأصل:**
+- اسم الأصل — Cairo Bold 700 — 14px — `text-primary`
+
+**خلية الرمز:**
+- Badge صغير: الخلفية `bg-tertiary` + الحدود `border-default`
+- الزوايا: `radius-sm`
+- النص: JetBrains Mono Regular — 12px — `text-muted`
+
+**خلية السعر:**
+- JetBrains Mono Bold 700 — 14px — `text-primary`
+
+**خلية التغيير:**
+Badge ملون:
+- صاعد:
+  - الخلفية: `success-light`
+  - الحدود: `success` شفاف
+  - أيقونة `TrendingUp` — `success` — 12px
+  - النص: "+X.X%" — JetBrains Mono Bold 700 — 12px — `success`
+- هابط:
+  - الخلفية: `error-light`
+  - الحدود: `error` شفاف
+  - أيقونة `TrendingDown` — `error`
+  - النص: "-X.X%" — `error`
+  - الزوايا: `radius-sm`
+
+**خلية الأداء — رسم بياني مصغر:**
+- SVG صغير عرض 80px ارتفاع 28px
+- خط بياني بسيط يعكس اتجاه السعر
+- صاعد: لون `success` شفاف 60%
+- هابط: لون `error` شفاف 60%
+
+**تحديث السعر:**
+- عند تغير السعر للأعلى: يومض بـ `success` مرة واحدة — 600ms
+- عند تغير السعر للأسفل: يومض بـ `error` مرة واحدة — 600ms
+
+---
+
+### ذيل الجدول
+
+صف سفلي:
+- يمين: نص عدد الصفوف المعروضة — `text-muted` — 12px
+- يسار: نص التنبيه:
+  - العربي: "⚠️ الأسعار لأغراض معلوماتية فقط وقد تكون متأخرة 15 دقيقة. لا تُعدّ نصيحة استثمارية"
+  - الإنجليزي: "⚠️ Prices are for informational purposes only and may be delayed 15 minutes. Not investment advice"
+  - Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **التبويبات** | تغيير التبويب يُحدث الجدول بـ `fade` ناعم |
+| **التحديث** | `setInterval` كل 30 ثانية — يجلب من API |
+| **وميض التحديث** | `keyframes` flash سريع عند تغير القيمة |
+| **الاستجابة** | أعمدة تختفي تدريجياً على الشاشات الأصغر |
+| **الأداء** | `virtualization` إذا تجاوز عدد الصفوف 50 |
+
+---
+---
+
+# 2.1.7 — `WhyChooseUs` لماذا تختار ثروة كابيتال
+
+---
+
+## الوصف العام
+
+قسم يعرض المزايا التنافسية لثروة كابيتال بشكل بطاقات مرئية جذابة. مصمم للإجابة على السؤال الرئيسي في ذهن الزائر المتردد — "لماذا أختار هذه المنصة تحديداً؟"
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-tertiary` (#FFF8E1)
+- الخلفية الليلية: `bg-tertiary` (#1A1A3A)
+- الحدود العلوية والسفلية: 1px solid `border-gold` شفاف
+- الـ padding العمودي: `space-24`
+
+---
+
+## رأس القسم — متمركز
+
+**التسمية:**
+- العربي: "مزايانا التنافسية"
+- الإنجليزي: "OUR COMPETITIVE ADVANTAGES"
+
+**العنوان H2:**
+- العربي: "لماذا يثق بنا آلاف المستثمرين"
+- الإنجليزي: "Why Thousands of Investors Trust Us"
+- Cairo Black 900 — 42px — `text-primary`
+
+**فقرة الوصف:**
+- العربي: "لأننا لا نكتفي بإدارة أموالك — نبني معك علاقة طويلة الأمد مبنية على الشفافية الكاملة والنتائج الحقيقية الموثقة"
+- الإنجليزي: "Because we don't just manage your money — we build a long-term relationship with you based on complete transparency and real documented results"
+- Cairo Regular 400 — 17px — `text-secondary`
+- العرض الأقصى: 580px
+
+---
+
+## تخطيط القسم — عمودان
+
+```
+┌──────────────────────┬──────────────────────┐
+│   شبكة المزايا       │   بطاقة الضمان       │
+│   (يمين — 60%)      │   (يسار — 40%)       │
+└──────────────────────┴──────────────────────┘
+```
+
+---
+
+## الجانب الأيمن — شبكة المزايا الست
+
+شبكة عمودان — 3 صفوف
+
+---
+
+### الميزة 1 — الترخيص الرسمي
+
+**الأيقونة:**
+- `Shield` داخل مربع `radius-lg`
+- الخلفية: `gold-subtle`
+- الحدود: 1px solid `border-gold`
+- الأيقونة: `gold-deep` — 24px
+
+**العنوان:**
+- العربي: "ترخيص رسمي معتمد"
+- الإنجليزي: "Official Licensed Regulation"
+- Cairo Bold 700 — 16px — `text-primary`
+
+**الوصف:**
+- العربي: "مرخصون ومنظمون من هيئات رقابية معتمدة في الإمارات والمملكة العربية السعودية، ونلتزم بأعلى معايير الامتثال المالي الدولي"
+- الإنجليزي: "Licensed and regulated by recognized regulatory bodies in UAE and Saudi Arabia, adhering to the highest international financial compliance standards"
+- Cairo Regular 400 — 13px — `text-secondary`
+- المسافة بين السطور: 1.7
+
+**سلوك البطاقة:**
+- الخلفية النهارية: `bg-primary`
+- الحدود: 1px solid `border-light`
+- الزوايا: `radius-xl`
+- الـ padding: `space-6`
+- عند hover: الحدود `border-gold` + `translateY(-3px)` + `shadow-gold-sm`
+- انتقال: 200ms
+
+---
+
+### الميزة 2 — خبرة 15 سنة
+
+**الأيقونة:** `Award` — `gold-deep`
+
+**العنوان:**
+- العربي: "خبرة تمتد لـ 15 عاماً"
+- الإنجليزي: "15 Years of Deep Expertise"
+
+**الوصف:**
+- العربي: "فريق من أكثر من 30 محللاً مالياً معتمداً حاصلين على شهادات CFA وCFP من أفضل الجامعات والمؤسسات المالية العالمية"
+- الإنجليزي: "A team of over 30 certified financial analysts holding CFA and CFP designations from the world's top universities and financial institutions"
+
+---
+
+### الميزة 3 — إدارة شخصية
+
+**الأيقونة:** `Users` — `gold-deep`
+
+**العنوان:**
+- العربي: "مستشار مالي مخصص لك"
+- الإنجليزي: "Your Dedicated Financial Advisor"
+
+**الوصف:**
+- العربي: "كل عميل يحصل على مستشار مالي مخصص يعرف أهدافه ويتابع محفظته بشكل شخصي ويتواصل معه بانتظام لضمان تحقيق النتائج المطلوبة"
+- الإنجليزي: "Every client receives a dedicated financial advisor who knows their goals, monitors their portfolio personally, and communicates regularly to ensure desired results are achieved"
+
+---
+
+### الميزة 4 — دعم 24/7
+
+**الأيقونة:** `Clock` — `gold-deep`
+
+**العنوان:**
+- العربي: "دعم متواصل على مدار الساعة"
+- الإنجليزي: "Round-the-Clock Continuous Support"
+
+**الوصف:**
+- العربي: "فريق دعم عملاء متاح 24 ساعة يومياً 7 أيام في الأسبوع باللغتين العربية والإنجليزية عبر الهاتف، البريد الإلكتروني، والمحادثة الفورية"
+- الإنجليزي: "Customer support team available 24 hours a day, 7 days a week in both Arabic and English via phone, email, and live chat"
+
+---
+
+### الميزة 5 — أمان مؤسسي
+
+**الأيقونة:** `Lock` — `gold-deep`
+
+**العنوان:**
+- العربي: "أمان بمستوى البنوك العالمية"
+- الإنجليزي: "Bank-Grade Security Standards"
+
+**الوصف:**
+- العربي: "أصولك محفوظة في حسابات منفصلة لدى بنوك حاضنة مرخصة، مع تشفير بنكي متعدد الطبقات وحماية تأمينية تصل لـ $500,000 للحساب"
+- الإنجليزي: "Your assets are held in segregated accounts at licensed custodian banks, with multi-layer bank-grade encryption and insurance protection up to $500,000 per account"
+
+---
+
+### الميزة 6 — تنفيذ فوري
+
+**الأيقونة:** `Zap` — `gold-deep`
+
+**العنوان:**
+- العربي: "تنفيذ فوري بأقل التكاليف"
+- الإنجليزي: "Instant Execution at Lowest Costs"
+
+**الوصف:**
+- العربي: "منصة تداول متقدمة بتقنية High-Frequency Trading تُنفذ صفقاتك في أقل من ثانية في أكثر من 15 سوقاً مالياً عالمياً بأدنى تكاليف تداول ممكنة"
+- الإنجليزي: "Advanced trading platform with High-Frequency Trading technology executes your trades in under a second across more than 15 global financial markets at the lowest possible trading costs"
+
+---
+
+## الجانب الأيسر — بطاقة الضمان
+
+بطاقة واحدة كبيرة عمودية:
+
+### الإطار
+- الخلفية: `gradient-gold`
+- الزوايا: `radius-2xl`
+- الظل: `shadow-gold-lg`
+- الـ padding: `space-8`
+- position: sticky — top: 100px
+
+### العناصر الزخرفية
+- دائرتان ضوئيتان بيضاء شفافة في الزوايا
+- خطوط هندسية خفيفة
+
+### المحتوى من أعلى لأسفل
+
+**أيقونة الضمان:**
+- دائرة `radius-full` — خلفية بيضاء بشفافية 20%
+- `ShieldCheck` — أبيض — 32px
+
+**العنوان:**
+- العربي: "ضمان الشفافية الكاملة"
+- الإنجليزي: "Full Transparency Guarantee"
+- Cairo Black 900 — 24px — أبيض
+
+**الوصف:**
+- العربي: "نلتزم بتوفير تقارير شهرية مفصلة عن أداء محفظتك، وإشعارات فورية لكل معاملة، ووصول كامل لسجل كل قرار استثماري اتخذناه نيابةً عنك"
+- الإنجليزي: "We are committed to providing detailed monthly reports on your portfolio performance, instant notifications for every transaction, and full access to the history of every investment decision made on your behalf"
+- Cairo Regular 400 — 14px — أبيض بشفافية 85%
+- المسافة بين السطور: 1.8
+
+**فاصل ذهبي فاتح**
+
+**قائمة الالتزامات:**
+أربعة عناصر عمودية كل منها:
+- أيقونة `CheckCircle` — أبيض — 16px
+- النص — Cairo SemiBold 600 — 14px — أبيض
+
+| العربي | الإنجليزي |
+|---|---|
+| تقرير شهري مفصل | Detailed Monthly Report |
+| إشعار فوري لكل معاملة | Instant Transaction Notification |
+| وصول كامل لسجل القرارات | Full Decision History Access |
+| مراجعة ربعية مع مستشارك | Quarterly Review with Your Advisor |
+
+**فاصل ذهبي فاتح**
+
+**إحصائية بارزة:**
+- الخلفية: بيضاء بشفافية 15%
+- الزوايا: `radius-lg`
+- الـ padding: `space-4`
+- الرقم: "98.5%" — JetBrains Mono Black — 42px — أبيض
+- النص العربي: "من عملائنا يجددون عقودهم سنوياً"
+- النص الإنجليزي: "Of Our Clients Renew Their Contracts Annually"
+- Cairo Regular 400 — 13px — أبيض بشفافية 80%
+
+**زر CTA:**
+- الخلفية: أبيض
+- النص العربي: "ابدأ معنا اليوم مجاناً"
+- النص الإنجليزي: "Start With Us Today for Free"
+- Cairo Black 900 — 15px — `gold-deep`
+- أيقونة `ArrowLeft`/`ArrowRight`
+- عند hover: `translateY(-2px)` + ظل يكبر
+- وجهة: `/contact`
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **الظهور** | البطاقات تظهر بـ `fade-up` متتالية — عمودان متوازيان |
+| **Sticky** | بطاقة الضمان تبقى ظاهرة أثناء التمرير داخل القسم |
+| **hover** | كل بطاقة مستقلة في تأثير hover |
+| **الاستجابة** | على التابلت والموبايل: عمودان ثم عمود واحد — بطاقة الضمان تصبح عادية |
+
+---
+
+> ✅ انتهت **2.1.5 + 2.1.6 + 2.1.7**
+>
+> التالي: **2.1.8 Testimonials + 2.1.9 LatestNews + 2.1.10 CtaSection** — هل أكمل؟ 🎯
