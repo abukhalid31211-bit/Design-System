@@ -406,3 +406,553 @@
 > ✅ انتهى **2.1.1 Hero**
 >
 > التالي: **2.1.2 TrustBadges + 2.1.3 ServicesSection + 2.1.4 StatsSection** — هل أكمل؟ 🎯
+# 2.1.2 — `TrustBadges` شريط الثقة
+
+---
+
+## الوصف العام
+
+شريط أفقي يمتد بعرض الصفحة الكامل يظهر مباشرة بعد الـ LiveTicker. يعرض أربعة عناصر ثقة رئيسية تعزز مصداقية المنصة وتطمئن الزائر. مصمم ليكون خفيفاً بصرياً لكن مؤثراً نفسياً.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-secondary` (#FFFBF0)
+- الخلفية الليلية: `bg-tertiary` (#1A1A3A)
+- الحدود العلوية والسفلية: 1px solid `border-gold` شفاف
+- الـ padding: `space-6` عمودي
+
+---
+
+## المحتوى — 4 عناصر أفقية
+
+العناصر موزعة بالتساوي مع فواصل عمودية بينها:
+
+---
+
+### العنصر الأول — الترخيص الرسمي
+
+**الأيقونة:**
+- `ShieldCheck` — `gold-primary` — 20px
+
+**النصوص:**
+- العنوان العربي: "ترخيص رسمي معتمد"
+- العنوان الإنجليزي: "Officially Licensed & Regulated"
+- Cairo Bold 700 — 14px — `text-primary`
+- التفاصيل العربية: "مرخصون من هيئة الأوراق المالية — الإمارات"
+- التفاصيل الإنجليزية: "Licensed by UAE Securities Authority"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+### العنصر الثاني — الجائزة
+
+**الأيقونة:**
+- `Award` — `gold-primary` — 20px
+
+**النصوص:**
+- العنوان العربي: "جائزة أفضل شركة استثمار 2024"
+- العنوان الإنجليزي: "Best Investment Firm Award 2024"
+- Cairo Bold 700 — 14px — `text-primary`
+- التفاصيل العربية: "من مجلة Bloomberg Markets للشرق الأوسط"
+- التفاصيل الإنجليزية: "Bloomberg Markets — Middle East Edition"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+### العنصر الثالث — العملاء
+
+**الأيقونة:**
+- `Users` — `gold-primary` — 20px
+
+**النصوص:**
+- العنوان العربي: "أكثر من 5,000 عميل موثوق"
+- العنوان الإنجليزي: "Over 5,000 Trusted Clients"
+- Cairo Bold 700 — 14px — `text-primary`
+- التفاصيل العربية: "في 15 دولة حول العالم"
+- التفاصيل الإنجليزية: "Across 15 Countries Worldwide"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+### العنصر الرابع — العائد
+
+**الأيقونة:**
+- `TrendingUp` — `gold-primary` — 20px
+
+**النصوص:**
+- العنوان العربي: "متوسط عائد سنوي +22%"
+- العنوان الإنجليزي: "Average Annual Return +22%"
+- Cairo Bold 700 — 14px — `text-primary`
+- التفاصيل العربية: "على مدار السنوات الخمس الماضية"
+- التفاصيل الإنجليزية: "Over the Past Five Years"
+- Cairo Regular 400 — 12px — `text-muted`
+
+---
+
+## الفواصل بين العناصر
+
+- خط عمودي: 1px solid `border-light`
+- الارتفاع: 32px
+- يختفي على الموبايل
+
+---
+
+## حركة الظهور
+
+كل عنصر يظهر بـ `fade-up` مع تأخير متدرج:
+- العنصر الأول: تأخير 0ms
+- العنصر الثاني: تأخير 100ms
+- العنصر الثالث: تأخير 200ms
+- العنصر الرابع: تأخير 300ms
+
+---
+
+## الاستجابة
+
+**التابلت:**
+- عمودان بدلاً من أربعة
+- الفواصل تختفي وتُستبدل بحدود بين البطاقات
+
+**الموبايل:**
+- عمود واحد
+- كل عنصر بطاقة مستقلة
+
+---
+---
+
+# 2.1.3 — `ServicesSection` قسم الخدمات
+
+---
+
+## الوصف العام
+
+قسم يعرض خدمات ثروة كابيتال الست بشكل بطاقات تفاعلية جذابة. مصمم ليُوضح تنوع الخدمات ويدفع الزائر لاستكشاف تفاصيل كل خدمة.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-primary` (#FFFFFF)
+- الخلفية الليلية: `bg-primary` (#0D0D1A)
+- الـ padding العمودي: `space-24`
+
+---
+
+## رأس القسم — متمركز
+
+**التسمية العلوية:**
+- النص العربي: "خدماتنا الاستثمارية"
+- النص الإنجليزي: "OUR INVESTMENT SERVICES"
+- Cairo Black 900 — 11px — حروف كبيرة — تباعد 0.3em — `gold-deep`
+- حد سفلي قصير 40px: `gradient-gold` — يتمركز أسفل النص
+
+**العنوان H2:**
+- النص العربي: "كل ما تحتاجه في مكان واحد"
+- النص الإنجليزي: "Everything You Need in One Place"
+- Cairo Black 900 — 42px — `text-primary`
+
+**فقرة الوصف:**
+- النص العربي: "نقدم مجموعة شاملة من خدمات الاستثمار المُدارة باحترافية، مصممة لتناسب أهدافك المالية ومستوى تحملك للمخاطر"
+- النص الإنجليزي: "We offer a comprehensive suite of professionally managed investment services, designed to match your financial goals and risk tolerance"
+- Cairo Regular 400 — 18px — `text-secondary`
+- العرض الأقصى: 600px
+
+---
+
+## شبكة البطاقات
+
+شبكة 3 أعمدة على الديسكتوب — 2 على التابلت — 1 على الموبايل
+الـ gap: `space-6`
+
+---
+
+### بطاقة 1 — الأسهم الخليجية والعربية
+
+**الإطار:**
+- الخلفية النهارية: `bg-primary`
+- الخلفية الليلية: `bg-elevated`
+- الحدود: 1px solid `border-light`
+- الزوايا: `radius-xl`
+- الـ padding: `space-8`
+- overflow: hidden
+- position: relative
+
+**الخط العلوي:**
+- 3px عرض كامل البطاقة
+- `gradient-gold`
+- `scale(0→1)` من اليمين عند hover — 300ms
+
+**أيقونة الخدمة:**
+- مربع دائري الزوايا `radius-lg`
+- الخلفية: `gold-subtle`
+- الحدود: 1px solid `border-gold`
+- الأيقونة: `TrendingUp` — `gold-deep` — 28px
+
+**الإيموجي الزخرفي:**
+- 📈 — خلفية شفافة — موضع: أعلى يسار البطاقة — opacity 6%
+- حجم ضخم: 80px — زخرفة فقط
+
+**معدل العائد:**
+- Badge في أعلى يسار البطاقة
+- الخلفية: `success-light`
+- الحدود: 1px solid `success` شفاف
+- الزوايا: `radius-sm`
+- النص: "+18.5% متوسط سنوي" / "+18.5% Avg. Annual"
+- JetBrains Mono Bold 700 — 12px — `success`
+
+**عنوان الخدمة:**
+- العربي: "الأسهم الخليجية والعربية"
+- الإنجليزي: "Gulf & Arab Equities"
+- Cairo Bold 700 — 20px — `text-primary`
+- الـ margin-top: `space-4`
+
+**وصف الخدمة:**
+- العربي: "إدارة استثماراتك في أسواق تداول السعودية، أبوظبي، دبي، الكويت ومصر بفريق من الخبراء المحليين المتخصصين"
+- الإنجليزي: "Manage your investments in Saudi Tadawul, Abu Dhabi, Dubai, Kuwait, and Egypt markets with a team of specialized local experts"
+- Cairo Regular 400 — 14px — `text-secondary`
+- المسافة بين السطور: 1.7
+
+**قائمة المميزات:**
+أربعة عناصر في شبكة عمودين:
+- أيقونة `CheckCircle` صغيرة — `gold-primary`
+- العربي: "تحليل يومي للأسهم" — "محافظ مخصصة" — "تقارير شهرية مفصلة" — "دعم مباشر 24/7"
+- الإنجليزي: "Daily Stock Analysis" — "Custom Portfolios" — "Detailed Monthly Reports" — "24/7 Direct Support"
+- Cairo Regular 400 — 13px — `text-secondary`
+
+**رابط الاستكشاف:**
+- صف أفقي في أسفل البطاقة
+- الحد العلوي: 1px solid `border-light`
+- الـ padding-top: `space-4`
+- النص العربي: "اكتشف الخدمة"
+- النص الإنجليزي: "Explore Service"
+- Cairo Bold 700 — 14px — `gold-deep`
+- أيقونة سهم `ArrowLeft` في العربي / `ArrowRight` في الإنجليزي
+- عند hover: السهم يتحرك 4px + النص يتحرك معه
+- وجهة: `/service/gulf-stocks`
+
+**سلوك البطاقة عند hover:**
+- الحدود: `border-gold` صلبة
+- `translateY(-4px)`
+- الظل: `shadow-gold-sm`
+- الخط العلوي يظهر
+- انتقال: 200ms `ease-out`
+
+---
+
+### بطاقة 2 — الأسهم العالمية
+
+**نفس هيكل البطاقة 1 مع:**
+
+**أيقونة الخدمة:** `Globe` — `gold-deep`
+**الإيموجي الزخرفي:** 🌍
+**معدل العائد:** "+22.3%"
+
+**عنوان:**
+- العربي: "الأسهم العالمية"
+- الإنجليزي: "Global Equities"
+
+**وصف:**
+- العربي: "وصول مباشر إلى أكبر أسواق المال العالمية — وول ستريت، ناسداك، لندن وطوكيو — مع تحليلات متقدمة مدعومة بالذكاء الاصطناعي"
+- الإنجليزي: "Direct access to the world's largest financial markets — Wall Street, NASDAQ, London and Tokyo — with advanced AI-powered analytics"
+
+**المميزات:**
+- العربي: "15+ سوق عالمي" — "تحليل AI معتمد" — "تحوط العملات" — "تقارير ربعية"
+- الإنجليزي: "15+ Global Markets" — "Certified AI Analysis" — "Currency Hedging" — "Quarterly Reports"
+
+**وجهة:** `/service/global-stocks`
+
+---
+
+### بطاقة 3 — العملات الرقمية
+
+**أيقونة الخدمة:** `Bitcoin` — `gold-deep`
+**الإيموجي الزخرفي:** ₿
+**معدل العائد:** "+45.8%"
+
+**عنوان:**
+- العربي: "العملات الرقمية"
+- الإنجليزي: "Cryptocurrencies"
+
+**وصف:**
+- العربي: "محافظ منوّعة من Bitcoin وEthereum والأصول الرقمية الواعدة، مع حماية مؤسسية متعددة الطبقات وإدارة مخاطر متقدمة"
+- الإنجليزي: "Diversified portfolios of Bitcoin, Ethereum, and promising digital assets, with multi-layer institutional protection and advanced risk management"
+
+**المميزات:**
+- العربي: "حفظ Cold Storage آمن" — "تنويع ذكي" — "إدارة المخاطر" — "تقارير ضريبية"
+- الإنجليزي: "Secure Cold Storage" — "Smart Diversification" — "Risk Management" — "Tax Reports"
+
+**وجهة:** `/service/crypto`
+
+---
+
+### بطاقة 4 — صناديق الاستثمار
+
+**أيقونة الخدمة:** `Building2` — `gold-deep`
+**الإيموجي الزخرفي:** 🏛
+**معدل العائد:** "+14.2%"
+
+**عنوان:**
+- العربي: "صناديق الاستثمار"
+- الإنجليزي: "Investment Funds"
+
+**وصف:**
+- العربي: "صناديق متخصصة بمستويات مخاطر متعددة — من الصناديق المحافِظة ذات الدخل الثابت إلى صناديق النمو العدواني — تُدار من أفضل المحللين المعتمدين"
+- الإنجليزي: "Specialized funds with multiple risk levels — from conservative fixed-income funds to aggressive growth funds — managed by the best certified analysts"
+
+**المميزات:**
+- العربي: "صناديق إسلامية معتمدة" — "صناديق نمو" — "ETF عالمية" — "استرداد مرن"
+- الإنجليزي: "Certified Islamic Funds" — "Growth Funds" — "Global ETFs" — "Flexible Redemption"
+
+**وجهة:** `/service/funds`
+
+---
+
+### بطاقة 5 — المعادن والذهب
+
+**أيقونة الخدمة:** `Gem` — `gold-deep`
+**الإيموجي الزخرفي:** 💎
+**معدل العائد:** "+11.7%"
+
+**عنوان:**
+- العربي: "المعادن والذهب"
+- الإنجليزي: "Metals & Gold"
+
+**وصف:**
+- العربي: "تحوّط ذكي عبر الذهب والفضة والبلاتين كملاذ آمن ضد التضخم وتقلبات السوق، مع خيار الذهب الفيزيائي وخدمة التخزين الآمن"
+- الإنجليزي: "Smart hedging through gold, silver, and platinum as a safe haven against inflation and market volatility, with physical gold option and secure storage service"
+
+**المميزات:**
+- العربي: "ذهب فيزيائي" — "عقود آجلة" — "ETF معادن" — "تحوط تضخم"
+- الإنجليزي: "Physical Gold" — "Futures Contracts" — "Metal ETFs" — "Inflation Hedge"
+
+**وجهة:** `/service/metals`
+
+---
+
+### بطاقة 6 — النفط والطاقة
+
+**أيقونة الخدمة:** `Fuel` — `gold-deep`
+**الإيموجي الزخرفي:** ⛽
+**معدل العائد:** "+16.9%"
+
+**عنوان:**
+- العربي: "النفط والطاقة"
+- الإنجليزي: "Oil & Energy"
+
+**وصف:**
+- العربي: "استثمارات في عقود النفط الخام WTI وبرنت، وأسهم شركات الطاقة المتجددة العالمية، مع أدوات تحوط متقدمة لإدارة مخاطر أسعار الطاقة"
+- الإنجليزي: "Investments in WTI and Brent crude oil contracts, global renewable energy company equities, with advanced hedging tools for energy price risk management"
+
+**المميزات:**
+- العربي: "نفط WTI وبرنت" — "طاقة متجددة" — "أسهم طاقة" — "تحوط نفطي"
+- الإنجليزي: "WTI & Brent Oil" — "Renewable Energy" — "Energy Equities" — "Oil Hedging"
+
+**وجهة:** `/service/energy`
+
+---
+
+## رابط عرض كل الخدمات
+
+أسفل الشبكة في المنتصف:
+- النص العربي: "عرض جميع الخدمات التفصيلية"
+- النص الإنجليزي: "View All Services in Detail"
+- Cairo Bold 700 — 15px — `gold-deep`
+- أيقونة سهم
+- حد سفلي ذهبي
+- وجهة: `/services`
+- عند hover: يتحرك للأمام 4px
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **الظهور** | البطاقات تظهر بـ `fade-up` متتالية عند الدخول للشاشة |
+| **البيانات** | تُجلب من الإعدادات مع fallback للبيانات الافتراضية |
+| **الـ ARIA** | `role="list"` على الشبكة + `role="listitem"` على كل بطاقة |
+
+---
+---
+
+# 2.1.4 — `StatsSection` قسم الإحصائيات
+
+---
+
+## الوصف العام
+
+شريط إحصائيات مؤثر يعرض أبرز أرقام ثروة كابيتال بتأثير عد تصاعدي عند دخول القسم للشاشة. مصمم ليكون نقطة إقناع بصرية قوية تعزز ثقة الزائر بالمنصة.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: تدرج من `bg-secondary` إلى `bg-tertiary`
+- الخلفية الليلية: تدرج من `bg-secondary` إلى `bg-tertiary`
+- الحدود العلوية والسفلية: 1px solid `border-gold` شفاف
+- الـ padding العمودي: `space-20`
+- position: relative
+- overflow: hidden
+
+**الزخرفة الخلفية:**
+- دائرة ضوئية كبيرة في المنتصف: `gold-primary` بشفافية 4% — blur: 100px
+
+---
+
+## رأس القسم — متمركز
+
+**التسمية:**
+- العربي: "ثروة بالأرقام"
+- الإنجليزي: "WEALTH IN NUMBERS"
+- نفس تنسيق التسميات السابقة
+
+**العنوان H2:**
+- العربي: "أرقام تتحدث عن نفسها"
+- الإنجليزي: "Numbers That Speak for Themselves"
+- Cairo Black 900 — 42px — `text-primary`
+
+---
+
+## شبكة الإحصائيات — 4 خانات
+
+شبكة أفقية 4 أعمدة مع فواصل عمودية ذهبية بين كل خانة.
+
+---
+
+### الخانة الأولى — الأصول المُدارة
+
+**الأيقونة:**
+- `DollarSign` داخل دائرة `gold-subtle` — `gold-deep` — 24px
+
+**الرقم:**
+- القيمة الفعلية: **2,000**
+- البادئة: "$"
+- اللاحقة: "M+"
+- العرض: "$2,000M+" ثم يُقرأ كـ "$2B+"
+- JetBrains Mono Black — 56px — `gold-deep`
+- تأثير CountUp: يعد من 0 بـ cubic-bezier easing — 2000ms
+
+**التسمية:**
+- العربي: "مليون دولار أصول مُدارة"
+- الإنجليزي: "Million Dollars Assets Under Management"
+- Cairo Regular 400 — 15px — `text-secondary`
+
+**الوصف الإضافي:**
+- العربي: "ونمو مستمر عاماً بعد عام"
+- الإنجليزي: "And growing year over year"
+- Cairo Regular 400 — 13px — `text-muted`
+
+---
+
+### الخانة الثانية — العملاء النشطون
+
+**الأيقونة:** `Users` — `gold-deep`
+
+**الرقم:**
+- القيمة: **5,000**
+- اللاحقة: "+"
+- نفس تنسيق الخانة الأولى
+
+**التسمية:**
+- العربي: "عميل نشط ومرضٍ"
+- الإنجليزي: "Active & Satisfied Clients"
+
+**الوصف:**
+- العربي: "في 15 دولة حول العالم"
+- الإنجليزي: "Across 15 Countries Worldwide"
+
+---
+
+### الخانة الثالثة — نسبة الرضا
+
+**الأيقونة:** `Star` — `gold-deep`
+
+**الرقم:**
+- القيمة: **98.5**
+- اللاحقة: "%"
+- نفس التنسيق
+
+**التسمية:**
+- العربي: "نسبة رضا العملاء"
+- الإنجليزي: "Client Satisfaction Rate"
+
+**الوصف:**
+- العربي: "وفق آخر استطلاع سنوي"
+- الإنجليزي: "Based on Latest Annual Survey"
+
+---
+
+### الخانة الرابعة — سنوات الخبرة
+
+**الأيقونة:** `Award` — `gold-deep`
+
+**الرقم:**
+- القيمة: **15**
+- اللاحقة: "+"
+- البادئة: "+"
+- نفس التنسيق
+
+**التسمية:**
+- العربي: "عاماً من الخبرة الموثوقة"
+- الإنجليزي: "Years of Trusted Expertise"
+
+**الوصف:**
+- العربي: "منذ التأسيس عام 2010"
+- الإنجليزي: "Since Our Founding in 2010"
+
+---
+
+## الفواصل بين الخانات
+
+- خط عمودي: 1px solid `border-gold` شفاف
+- الارتفاع: 80px
+- يختفي على التابلت والموبايل
+
+---
+
+## حركة الظهور والعد
+
+**محرك الظهور:**
+- `IntersectionObserver` threshold: 0.4
+- عند الدخول للشاشة: كل خانة تظهر بـ `fade-up` متتالية
+
+**تأثير CountUp:**
+- يبدأ فور ظهور كل خانة في الشاشة
+- المدة: 2000ms
+- التسارع: `ease-out cubic` — يبدأ سريعاً ويتباطأ عند الوصول للرقم النهائي
+- يتشغل مرة واحدة فقط لكل خانة
+
+**الأرقام الوسيطة:**
+- تظهر بخط monospace
+- تنسيق بالفواصل الألفية: `toLocaleString('ar-SA')` أو `'en-US'` حسب اللغة
+
+---
+
+## الاستجابة
+
+**التابلت:**
+- عمودان بدلاً من أربعة
+- الفواصل تختفي
+
+**الموبايل:**
+- عمود واحد
+- كل خانة تحتل عرضاً كاملاً
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **CountUp** | `IntersectionObserver` — يبدأ مرة واحدة فقط |
+| **الأرقام الكسرية** | 98.5% تعد بخطوة 0.1 |
+| **تنسيق الأرقام** | `toLocaleString` حسب اللغة الحالية |
+| **الـ ARIA** | `aria-label` يحتوي القيمة النهائية للقارئات الصوتية |
+
+---
+
+> ✅ انتهت **2.1.2 + 2.1.3 + 2.1.4**
+>
+> التالي: **2.1.5 HowItWorks + 2.1.6 MarketsPreview + 2.1.7 WhyChooseUs** — هل أكمل؟ 🎯
