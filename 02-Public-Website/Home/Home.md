@@ -1585,3 +1585,612 @@ Badge ملون:
 > ✅ انتهت **2.1.5 + 2.1.6 + 2.1.7**
 >
 > التالي: **2.1.8 Testimonials + 2.1.9 LatestNews + 2.1.10 CtaSection** — هل أكمل؟ 🎯
+# 2.1.8 — `Testimonials` آراء العملاء
+
+---
+
+## الوصف العام
+
+قسم يعرض شهادات حقيقية من عملاء ثروة كابيتال بشكل Slider تفاعلي أنيق. مصمم ليبني الثقة من خلال تجارب حقيقية موثقة ويُقنع الزائر المتردد بأن المنصة حققت نتائج ملموسة لأشخاص مثله.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-primary` (#FFFFFF)
+- الخلفية الليلية: `bg-primary` (#0D0D1A)
+- الـ padding العمودي: `space-24`
+- position: relative
+- overflow: hidden
+
+**الزخرفة الخلفية:**
+- علامة اقتباس ضخمة `"` في الزاوية العلوية اليمنى
+- خط: serif كلاسيكي
+- `gold-primary` بشفافية 6%
+- حجم: 200px
+- لا تتفاعل مع المؤشر
+
+---
+
+## رأس القسم — متمركز
+
+**التسمية:**
+- العربي: "قصص نجاح حقيقية"
+- الإنجليزي: "REAL SUCCESS STORIES"
+- نفس تنسيق التسميات السابقة
+
+**العنوان H2:**
+- العربي: "ماذا يقول عملاؤنا عنا"
+- الإنجليزي: "What Our Clients Say About Us"
+- Cairo Black 900 — 42px — `text-primary`
+
+**النجوم الخمس:**
+- 5 أيقونات `Star` مملوءة — `gold-primary` — 20px
+- تظهر بـ `scale-in` متتالية عند دخول القسم للشاشة
+- بجانبها: "4.9/5 من أكثر من 500 تقييم موثق" — Cairo Regular 400 — 14px — `text-muted`
+
+---
+
+## البطاقة الرئيسية للشهادة
+
+بطاقة واسعة مركزية:
+
+### الإطار
+- الخلفية النهارية: تدرج from `bg-secondary` to `bg-tertiary`
+- الخلفية الليلية: تدرج from `bg-secondary` to `bg-tertiary`
+- الحدود: 1px solid `border-gold` شفاف
+- الزوايا: `radius-2xl`
+- الظل: `shadow-lg`
+- الـ padding: `space-12` على الديسكتوب — `space-8` على الموبايل
+- العرض الأقصى: 860px
+- مرتكزة أفقياً
+
+### علامة الاقتباس الداخلية
+- `"` بخط serif كبير — `gold-primary` بشفافية 25%
+- موضعها: أعلى يمين البطاقة
+
+### النجوم
+- 5 أيقونات `Star` مملوءة — `gold-primary` — 18px
+- تظهر في أعلى البطاقة
+
+### نص الشهادة
+- Cairo Regular 400 — 20px (موبايل: 16px)
+- `text-primary`
+- المسافة بين السطور: 1.9
+- العرض الأقصى: 680px
+- متمركز
+
+### معلومات العميل
+صف أفقي متمركز:
+- Avatar دائري:
+  - تدرج `gradient-gold`
+  - الحرف الأول من الاسم — Cairo Black 900 — 22px — أبيض
+- عمود نصي:
+  - الاسم — Cairo Bold 700 — 17px — `text-primary`
+  - الدور والمدينة — Cairo Regular 400 — 14px — `text-muted`
+- Badge التحقق:
+  - أيقونة `CheckCircle` — `success` — 14px
+  - النص العربي: "عميل موثق"
+  - النص الإنجليزي: "Verified Client"
+  - Cairo SemiBold 600 — 12px — `success`
+
+---
+
+## بيانات الشهادات الأربع
+
+### الشهادة الأولى
+
+**النص العربي:**
+> "تجربتي مع ثروة كابيتال غيّرت نظرتي للاستثمار تماماً. قبل الانضمام كنت أضع أموالي في البنك خوفاً من المخاطر، واليوم محفظتي نمت أكثر من 34% في عامين. الفريق محترف جداً والشفافية في التقارير لا تُضاهى"
+
+**النص الإنجليزي:**
+> "My experience with Tharwah Capital completely transformed my perspective on investing. Before joining, I kept my money in the bank out of fear of risks. Today, my portfolio has grown more than 34% in two years. The team is highly professional and the transparency in reporting is unmatched"
+
+**الاسم العربي:** محمد أحمد الراشد
+**الاسم الإنجليزي:** Mohammed Ahmed Al-Rashid
+**الدور العربي:** رجل أعمال — الرياض، المملكة العربية السعودية
+**الدور الإنجليزي:** Businessman — Riyadh, Saudi Arabia
+**الحرف:** م / M
+
+---
+
+### الشهادة الثانية
+
+**النص العربي:**
+> "كنت أبحث عن جهة موثوقة لإدارة مدخراتي كطبيبة مشغولة ليس لديها وقت لمتابعة الأسواق. المستشار المخصص لي يفهم أهدافي تماماً ويتواصل معي باستمرار. في أقل من سنة ونصف تجاوزت محفظتي الـ $200,000 لأول مرة في حياتي"
+
+**النص الإنجليزي:**
+> "I was looking for a trustworthy partner to manage my savings as a busy doctor with no time to follow markets. My dedicated advisor completely understands my goals and stays in constant contact. In less than a year and a half, my portfolio exceeded $200,000 for the first time in my life"
+
+**الاسم العربي:** د. سارة المنصوري
+**الاسم الإنجليزي:** Dr. Sara Al-Mansouri
+**الدور العربي:** طبيبة استشارية — دبي، الإمارات العربية المتحدة
+**الدور الإنجليزي:** Consultant Physician — Dubai, UAE
+**الحرف:** س / S
+
+---
+
+### الشهادة الثالثة
+
+**النص العربي:**
+> "احترافية في العمل وذكاء حقيقي في اختيار الفرص الاستثمارية. دخلت معهم وقت انخفاض السوق وخرجت بعائد يفوق توقعاتي. ما يميزهم أنهم لا يبيعونك أحلاماً بل خطط واقعية قابلة للتحقق. أنصح بهم لكل من يريد شراكة استثمارية حقيقية وليس مجرد إدارة أموال"
+
+**النص الإنجليزي:**
+> "Professional work and genuine intelligence in selecting investment opportunities. I entered during a market downturn and exited with returns exceeding my expectations. What sets them apart is that they don't sell you dreams but realistic, achievable plans. I recommend them to anyone seeking a real investment partnership, not just money management"
+
+**الاسم العربي:** خالد بن سلمان العتيبي
+**الاسم الإنجليزي:** Khalid bin Salman Al-Otaibi
+**الدور العربي:** مهندس بترول — الكويت
+**الدور الإنجليزي:** Petroleum Engineer — Kuwait
+**الحرف:** خ / K
+
+---
+
+### الشهادة الرابعة
+
+**النص العربي:**
+> "خدمة عملاء راقية من مستوى آخر وفهم عميق جداً للأسواق الخليجية والعالمية. شعرت بالأمان التام منذ اليوم الأول. التقارير الشهرية تفصيلية ومفهومة حتى لمن ليس لديه خلفية مالية. ثروة كابيتال ليست مجرد شركة استثمار بل شريك حياة مالي حقيقي"
+
+**النص الإنجليزي:**
+> "Customer service of a completely different caliber and an exceptionally deep understanding of Gulf and global markets. I felt completely secure from day one. The monthly reports are detailed and understandable even for those without a financial background. Tharwah Capital is not just an investment firm but a genuine lifelong financial partner"
+
+**الاسم العربي:** نورة عبدالله الزهراني
+**الاسم الإنجليزي:** Noura Abdullah Al-Zahrani
+**الدور العربي:** مديرة مالية — جدة، المملكة العربية السعودية
+**الدور الإنجليزي:** Finance Director — Jeddah, Saudi Arabia
+**الحرف:** ن / N
+
+---
+
+## شريط التحكم السفلي
+
+يظهر أسفل البطاقة مباشرة في المنتصف:
+- الخلفية النهارية: `bg-primary`
+- الخلفية الليلية: `bg-elevated`
+- الحدود: 1px solid `border-light`
+- الزوايا: `radius-full`
+- الـ padding: `space-2` عمودي — `space-3` أفقي
+- الظل: `shadow-md`
+
+### المحتوى — صف أفقي
+
+**زر السابق:**
+- دائرة `radius-full` — 36px × 36px
+- الخلفية: شفافة
+- عند hover: `bg-tertiary`
+- أيقونة `ChevronRight` في العربي — `text-secondary`
+- عند hover: `gold-deep`
+
+**نقاط التنقل:**
+- 4 نقاط لكل شهادة
+- النقطة النشطة: `radius-full` — عرض 24px — ارتفاع 8px — `gradient-gold`
+- النقاط الخاملة: دائرة 8px — `border-default`
+- انتقال التوسع: 300ms `ease-spring`
+- قابلة للضغط للانتقال مباشرة
+
+**زر التالي:**
+- نفس زر السابق
+- أيقونة `ChevronLeft` في العربي
+
+---
+
+## التبديل التلقائي
+
+- كل 5 ثوان تنتقل لشهادة جديدة تلقائياً
+- عند hover على البطاقة: التبديل يتوقف
+- عند مغادرة البطاقة: يستأنف من حيث توقف
+- انتقال بين الشهادات: `fade` ناعم — 400ms
+
+---
+
+## شريط إحصائيات التقييمات
+
+أسفل شريط التحكم:
+صف أفقي من 3 إحصائيات:
+
+**الأولى:**
+- الرقم: "500+" — JetBrains Mono Black — 24px — `gold-deep`
+- العربي: "تقييم موثق"
+- الإنجليزي: "Verified Reviews"
+
+**الثانية:**
+- الرقم: "4.9/5"
+- العربي: "متوسط التقييم"
+- الإنجليزي: "Average Rating"
+
+**الثالثة:**
+- الرقم: "98.5%"
+- العربي: "نسبة التجديد السنوي"
+- الإنجليزي: "Annual Renewal Rate"
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **التبديل التلقائي** | `setInterval` 5000ms — يُلغى عند hover |
+| **الانتقال** | `fade` مع `scale(0.98→1)` — 400ms |
+| **التنقل** | السهم + النقاط + `swipe` على الموبايل |
+| **الـ ARIA** | `role="region"` + `aria-label="شهادات العملاء"` + `aria-live="polite"` |
+
+---
+---
+
+# 2.1.9 — `LatestNews` آخر الأخبار والتحليلات
+
+---
+
+## الوصف العام
+
+قسم يعرض آخر ثلاثة مقالات وتحليلات مالية منشورة على المنصة. مصمم ليُظهر للزائر أن ثروة كابيتال ليست مجرد شركة استثمار بل مصدر معرفة مالية موثوق، ويدفعه لاستكشاف المحتوى.
+
+---
+
+## الإطار العام
+
+- الخلفية النهارية: `bg-secondary` (#FFFBF0)
+- الخلفية الليلية: `bg-secondary` (#13132A)
+- الـ padding العمودي: `space-24`
+
+---
+
+## رأس القسم — صف أفقي
+
+**الجانب الأيمن:**
+
+التسمية:
+- العربي: "المعرفة قوة"
+- الإنجليزي: "KNOWLEDGE IS POWER"
+
+العنوان H2:
+- العربي: "أحدث التحليلات والأخبار المالية"
+- الإنجليزي: "Latest Financial Analysis & News"
+- Cairo Black 900 — 36px — `text-primary`
+
+**الجانب الأيسر:**
+
+رابط عرض الكل:
+- العربي: "كل المقالات والتحليلات"
+- الإنجليزي: "All Articles & Analysis"
+- Cairo Bold 700 — 14px — `gold-deep`
+- أيقونة سهم تتحرك عند hover
+- وجهة: `/news`
+
+---
+
+## شبكة المقالات — 3 بطاقات
+
+شبكة 3 أعمدة على الديسكتوب — 2 على التابلت — 1 على الموبايل
+
+---
+
+### البطاقة الأولى — المقال المميز
+
+البطاقة الأولى أكبر قليلاً ولها تصميم مميز.
+
+**الإطار:**
+- الخلفية النهارية: `bg-primary`
+- الخلفية الليلية: `bg-elevated`
+- الحدود: 1px solid `border-light`
+- الزوايا: `radius-xl`
+- overflow: hidden
+- الـ `grid-column: span 1`
+
+**منطقة الصورة:**
+- ارتفاع: 200px
+- الخلفية: تدرج from `gold-subtle` to `bg-secondary`
+- في المنتصف: إيموجي 📰 كبير — 56px
+- Badge "مميز" في الزاوية العلوية اليسرى:
+  - الخلفية: `gradient-gold`
+  - الزوايا: `radius-sm`
+  - النص العربي: "⭐ مميز"
+  - النص الإنجليزي: "⭐ Featured"
+  - Cairo Bold 700 — 11px — أبيض
+
+**محتوى البطاقة:**
+الـ padding: `space-6`
+
+شريط بيانات المقال:
+- Badge التصنيف:
+  - الخلفية: `gold-subtle`
+  - الحدود: 1px solid `border-gold`
+  - الزوايا: `radius-sm`
+  - النص: اسم التصنيف — Cairo Bold 700 — 11px — `gold-deep`
+- Badge 🔥 "رائج" / "Trending" — `error-light` — `error` — يظهر فقط إذا كان المقال رائجاً
+- التاريخ مع أيقونة `Calendar` — `text-muted` — 12px
+- وقت القراءة مع أيقونة `Clock` — `text-muted` — 12px
+
+العنوان:
+- العربي: "بيتكوين يسجل مستويات قياسية جديدة — ماذا يعني للمستثمر العربي؟"
+- الإنجليزي: "Bitcoin Hits New Records — What Does It Mean for Arab Investors?"
+- Cairo Bold 700 — 18px — `text-primary`
+- عند hover على البطاقة: يتحول للـ `gold-deep`
+- مقطوع بعد سطرين: `line-clamp-2`
+
+المقتطف:
+- العربي: "بعد ارتفاع نسبته 45% خلال الربع الأول من 2025، سجّل Bitcoin مستويات قياسية جديدة تجاوزت $70,000. نحلل الأسباب وما إذا كانت فرصة الدخول لا تزال قائمة"
+- الإنجليزي: "After a 45% surge in Q1 2025, Bitcoin recorded new highs exceeding $70,000. We analyze the reasons and whether the entry opportunity still exists"
+- Cairo Regular 400 — 14px — `text-secondary`
+- مقطوع بعد سطرين: `line-clamp-2`
+
+شريط الكاتب والرابط:
+- صف أفقي
+- يمين: Avatar صغير + "م. فيصل العمري" / "Faisal Al-Omari" — 13px — `text-secondary`
+- يسار: "اقرأ المقال كاملاً ←" / "Read Full Article →" — Cairo Bold 700 — 13px — `gold-deep`
+
+**سلوك البطاقة عند hover:**
+- الحدود: `border-gold`
+- `translateY(-4px)`
+- الظل: `shadow-gold-sm`
+- 200ms
+
+---
+
+### البطاقة الثانية
+
+**منطقة الصورة:**
+- نفس التصميم — إيموجي 📄
+
+**بيانات المقال:**
+
+التصنيف: "الأسهم الخليجية" / "Gulf Stocks"
+
+العنوان:
+- العربي: "تحليل أداء أسواق الخليج في الربع الثاني — الفرص والمخاطر"
+- الإنجليزي: "Gulf Markets Q2 Performance Analysis — Opportunities and Risks"
+
+المقتطف:
+- العربي: "يستعرض تقريرنا أداء أسواق الخليج في الربع الثاني مع التركيز على القطاعات الأكثر نمواً وتلك التي تُقدم فرصاً استثمارية واعدة في المرحلة القادمة"
+- الإنجليزي: "Our report reviews Gulf market performance in Q2, focusing on the fastest-growing sectors and those offering promising investment opportunities in the coming period"
+
+الكاتب: "د. سارة المطيري" / "Dr. Sara Al-Mutairi"
+
+---
+
+### البطاقة الثالثة
+
+**منطقة الصورة:**
+- إيموجي 📊
+
+**التصنيف:** "المعادن" / "Metals"
+
+العنوان:
+- العربي: "الذهب كسلاح ضد التضخم — هل حان وقت التراجع؟"
+- الإنجليزي: "Gold as an Inflation Hedge — Is a Pullback Due?"
+
+المقتطف:
+- العربي: "مع تراجع مؤشرات التضخم تدريجياً في الاقتصادات الكبرى، نحلل ما إذا كان الذهب لا يزال الملاذ الأمثل وما هو التوزيع المثالي في المحفظة"
+- الإنجليزي: "As inflation indicators gradually decline in major economies, we analyze whether gold remains the optimal safe haven and what the ideal portfolio allocation should be"
+
+الكاتب: "م. خالد الحربي" / "Khalid Al-Harbi"
+
+---
+
+## بطاقة الاشتراك في النشرة
+
+تظهر أسفل الشبكة كبطاقة واسعة:
+- الخلفية: `gold-subtle`
+- الحدود: 1px solid `border-gold`
+- الزوايا: `radius-2xl`
+- الـ padding: `space-8`
+
+**التخطيط — عمودان:**
+
+اليمين:
+- أيقونة 📬 داخل دائرة `gold-subtle`
+- العنوان العربي: "لا تفوّت أي تحليل أو فرصة استثمارية"
+- العنوان الإنجليزي: "Never Miss an Analysis or Investment Opportunity"
+- Cairo Bold 700 — 20px — `text-primary`
+- الوصف العربي: "اشترك في نشرتنا الأسبوعية واستقبل أفضل التحليلات مباشرةً كل ثلاثاء"
+- الوصف الإنجليزي: "Subscribe to our weekly newsletter and receive the best analyses directly every Tuesday"
+- Cairo Regular 400 — 14px — `text-secondary`
+
+اليسار:
+- حقل بريد + زر "اشتراك مجاني" / "Free Subscription"
+- نفس تصميم حقل النشرة في الفوتر
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **البيانات** | تُجلب من API — fallback للبيانات الافتراضية |
+| **الظهور** | البطاقات تظهر بـ `fade-up` متتالية |
+| **روابط البطاقات** | كل بطاقة كاملة رابط لصفحة المقال |
+| **الـ line-clamp** | يُطبق بـ CSS `-webkit-line-clamp` |
+
+---
+---
+
+# 2.1.10 — `CtaSection` قسم الدعوة الختامي
+
+---
+
+## الوصف العام
+
+القسم الختامي للصفحة الرئيسية وهو آخر فرصة لتحويل الزائر لعميل. مصمم ليكون مؤثراً بصرياً وعاطفياً، يخلق شعوراً بالإلحاح الإيجابي ويُقدم عرضاً واضحاً لا يمكن رفضه.
+
+---
+
+## الإطار العام
+
+- الخلفية: `gradient-gold` كامل
+- الـ padding العمودي: `space-24`
+- position: relative
+- overflow: hidden
+- الحدود العلوية والسفلية: 1px solid `gold-dark` شفاف
+
+---
+
+## العناصر الزخرفية في الخلفية
+
+- دائرة ضوئية كبيرة في الزاوية العلوية اليمنى:
+  - بيضاء بشفافية 8%
+  - blur: 80px
+  - حركة: `float` بطيئة
+- دائرة متوسطة في الزاوية السفلية اليسرى:
+  - بيضاء بشفافية 5%
+  - blur: 60px
+  - حركة: `float` بتأخير 2s
+- خطوط هندسية متقاطعة خفيفة جداً: بيضاء بشفافية 4%
+- نقاط مبعثرة صغيرة: بيضاء بشفافية 6%
+
+---
+
+## المحتوى — متمركز بالكامل
+
+**أيقونة الفتح:**
+- 🚀 — 48px
+- يتحرك بـ `float` خفيف
+- الـ margin-bottom: `space-4`
+
+**التسمية:**
+- العربي: "لا تنتظر — ابدأ الآن"
+- الإنجليزي: "DON'T WAIT — START NOW"
+- Cairo Black 900 — 11px — حروف كبيرة — تباعد 0.3em — أبيض بشفافية 80%
+
+**العنوان H2:**
+- العربي: "ثروتك تنتظر القرار الصحيح"
+- الإنجليزي: "Your Wealth Awaits the Right Decision"
+- Cairo Black 900 — 52px (موبايل: 32px)
+- أبيض
+
+**فقرة الوصف:**
+- العربي: "كل يوم تؤخر فيه قراراك هو يوم يخسر فيه مالك قيمته أمام التضخم. استثمر الآن بثقة مع فريق من أفضل المختصين الماليين في المنطقة"
+- الإنجليزي: "Every day you delay your decision is a day your money loses value to inflation. Invest now with confidence with a team of the best financial specialists in the region"
+- Cairo Regular 400 — 19px — أبيض بشفافية 85%
+- العرض الأقصى: 620px
+
+---
+
+## شريط الأزرار
+
+زران جنباً لجنب:
+
+**الزر الأول — الرئيسي:**
+- الخلفية: `#FFFFFF`
+- الظل: `0 8px 24px rgba(0,0,0,0.15)`
+- الزوايا: `radius-md`
+- الـ padding: `space-4` عمودي — `space-8` أفقي
+- أيقونة `Mail` — `gold-deep` — 18px
+- النص العربي: "احجز استشارتك المجانية الآن"
+- النص الإنجليزي: "Book Your Free Consultation Now"
+- Cairo Black 900 — 16px — `gold-deep`
+- عند hover: `translateY(-3px)` + الظل يكبر
+
+**الزر الثاني — الثانوي:**
+- الخلفية: شفافة
+- الحدود: 2px solid أبيض بشفافية 50%
+- الزوايا: `radius-md`
+- الـ padding: نفس الزر الأول
+- أيقونة واتساب — أبيض — 18px
+- النص العربي: "أو تحدث معنا عبر واتساب"
+- النص الإنجليزي: "Or Chat With Us on WhatsApp"
+- Cairo Bold 700 — 16px — أبيض
+- عند hover: الخلفية أبيض 12%
+
+---
+
+## شريط الضمانات
+
+أربعة عناصر أفقية مع `flex-wrap`:
+
+- أيقونة `CheckCircle` — أبيض — 16px + النص
+
+| العربي | الإنجليزي |
+|---|---|
+| لا رسوم خفية على الإطلاق | No Hidden Fees Whatsoever |
+| استرداد مرن بدون غرامات | Flexible Redemption Without Penalties |
+| تقارير شهرية شفافة | Transparent Monthly Reports |
+| إلغاء في أي وقت | Cancel Anytime |
+
+تصميم كل عنصر:
+- Cairo Regular 400 — 14px — أبيض بشفافية 85%
+
+---
+
+## عداد تنازلي للعرض — العرض المحدود
+
+بطاقة صغيرة تحت شريط الضمانات:
+- الخلفية: بيضاء بشفافية 15%
+- الحدود: 1px solid بيضاء بشفافية 25%
+- الزوايا: `radius-lg`
+- الـ padding: `space-3` عمودي — `space-5` أفقي
+
+المحتوى:
+- أيقونة ⏰
+- العربي: "العرض المجاني متاح لـ"
+- الإنجليزي: "Free offer available for"
+- عداد: **47** استشارة متبقية / consultations remaining
+- JetBrains Mono Black — 22px — أبيض
+- Cairo Regular 400 — 13px — أبيض بشفافية 80%
+
+---
+
+## إحصائيات أسفل القسم
+
+ثلاث إحصائيات أفقية مع فواصل بيضاء شفافة:
+
+**الأولى:**
+- الرقم: "+5,000" — JetBrains Mono Black — 32px — أبيض
+- العربي: "مستثمر سعيد"
+- الإنجليزي: "Happy Investors"
+- Cairo Regular 400 — 13px — أبيض بشفافية 75%
+
+**الثانية:**
+- الرقم: "$2B+"
+- العربي: "أصول مُدارة"
+- الإنجليزي: "Assets Under Management"
+
+**الثالثة:**
+- الرقم: "15+"
+- العربي: "سنة خبرة موثوقة"
+- الإنجليزي: "Years of Trusted Expertise"
+
+---
+
+## نص المخلص
+
+أسفل القسم في أقصى الأسفل:
+- العربي: "ثروة كابيتال — شريكك المالي الموثوق منذ 2010"
+- الإنجليزي: "Tharwah Capital — Your Trusted Financial Partner Since 2010"
+- Cairo Regular 400 — 13px — أبيض بشفافية 55%
+- متمركز
+
+---
+
+## حركات الظهور
+
+كل عنصر يظهر بـ `fade-up` متتالية عند دخول القسم للشاشة:
+
+| العنصر | التأخير |
+|---|---|
+| الأيقونة 🚀 | 0ms |
+| التسمية | 100ms |
+| العنوان H2 | 200ms |
+| الوصف | 300ms |
+| الأزرار | 400ms |
+| شريط الضمانات | 500ms |
+| العداد | 600ms |
+| الإحصائيات | 700ms |
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **زر واتساب** | يفتح `https://wa.me/` مع رسالة مُعبأة مسبقاً |
+| **العداد** | رقم وهمي يتناقص ببطء لخلق الإلحاح |
+| **الـ ARIA** | `role="complementary"` + `aria-label` وصفي |
+| **الاستجابة** | الأزرار تصبح عمودية على الموبايل |
+
+---
+
+> ✅ انتهت **2.1.8 + 2.1.9 + 2.1.10**
+>
+> انتهت **الصفحة الرئيسية بالكامل**
+>
+> التالي: **2.2 صفحة من نحن `/about`** — هل أكمل؟ 🎯
