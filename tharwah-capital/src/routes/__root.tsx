@@ -3,6 +3,9 @@ import { QueryClient } from '@tanstack/react-query';
 import React from 'react';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { BackToTop } from '@/components/site/BackToTop';
+import { WhatsappButton } from '@/components/site/WhatsappButton';
+import { CookieBanner } from '@/components/site/CookieBanner';
 
 interface RouterContext {
   queryClient: QueryClient;
@@ -21,6 +24,9 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <BackToTop />
+      <WhatsappButton />
+      <CookieBanner />
     </div>
   );
 }
