@@ -1,3 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router'
-export const Route = createFileRoute('/Akadmin')({ component: Admin })
-function Admin() { return <div className="p-8 max-w-5xl mx-auto"><h1 className="text-3xl font-bold mb-4">لوحة الإدارة - Admin Panel</h1></div> }
+import { createFileRoute } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/Akadmin')({ component: AdminPage });
+
+function AdminPage() {
+  return (
+    <div className="flex h-screen items-center justify-center bg-primary">
+      <div className="text-center">
+        <h1 className="text-4xl font-black text-gold-deep mb-4">Tharwah Capital Admin</h1>
+        <p className="text-text-secondary">Admin Dashboard Authentication required.</p>
+      </div>
+    </div>
+  );
+}
