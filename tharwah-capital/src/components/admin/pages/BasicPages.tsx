@@ -1,0 +1,10 @@
+export function Clients() { return <div><h1 className="text-2xl font-black">العملاء</h1></div>; }
+export function Portfolios() { return <div><h1 className="text-2xl font-black">المحافظ</h1></div>; }
+export function Transactions() { return <div><h1 className="text-2xl font-black">العمليات</h1></div>; }
+export function Messages() { return <div><h1 className="text-2xl font-black">الرسائل</h1></div>; }
+export function Content() { return <div><h1 className="text-2xl font-black">المحتوى</h1></div>; }
+export function Reports() { return <div><h1 className="text-2xl font-black">التقارير</h1></div>; }
+export function Team() { return <div><h1 className="text-2xl font-black">الفريق</h1></div>; }
+export function Notifications() { return <div><h1 className="text-2xl font-black">الإشعارات</h1></div>; }
+export function Security() { return <div><h1 className="text-2xl font-black">الأمان</h1></div>; }
+export function SubAdmins() { return <div><h1 className="text-2xl font-black">المشرفون</h1></div>; }
