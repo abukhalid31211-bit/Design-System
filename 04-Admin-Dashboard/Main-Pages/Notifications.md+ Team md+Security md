@@ -1,0 +1,1724 @@
+# 4.10 — `Team` إدارة الفريق
+
+---
+
+## الوصف العام
+
+صفحة إدارة فريق العمل في ثروة كابيتال. تعرض أعضاء الفريق بشبكة بطاقات احترافية مع مصفوفة صلاحيات واضحة تُبين ما يستطيع كل دور القيام به. مصممة لتُعطي Super Admin سيطرة كاملة على تكوين الفريق وصلاحياته.
+
+---
+
+## الهيكل العام
+
+```
+┌─────────────────────────────────────────┐
+│   4.10.1  رأس الصفحة                   │
+├─────────────────────────────────────────┤
+│   4.10.2  شبكة إحصائيات الفريق         │
+├─────────────────────────────────────────┤
+│   4.10.3  شبكة بطاقات الأعضاء          │
+├─────────────────────────────────────────┤
+│   4.10.4  مصفوفة الصلاحيات             │
+├─────────────────────────────────────────┤
+│   4.10.5  Modal إضافة عضو جديد         │
+├─────────────────────────────────────────┤
+│   4.10.6  Modal عرض تفاصيل العضو       │
+└─────────────────────────────────────────┘
+```
+
+---
+
+# 4.10.1 — رأس الصفحة
+
+---
+
+## الإطار العام
+
+صف أفقي — `justify-content: space-between`
+
+---
+
+## الجانب الأيمن
+
+**العنوان:**
+- "إدارة الفريق" / "Team Management"
+- Cairo Black 900 — 22px — `#1E293B`
+
+**النص الفرعي:**
+- `"${team.length} عضو — ${team.filter(t=>t.status==='active').length} نشط"` / `"${count} Members — ${active} Active"`
+- Cairo Regular 400 — 12px — `#64748B`
+
+---
+
+## الجانب الأيسر
+
+**زر التحديث:**
+- أيقونة `RefreshCw` + "تحديث" / "Refresh"
+
+**زر إضافة عضو:**
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- أيقونة `Plus` + "إضافة عضو" / "Add Member"
+
+---
+
+## حالات خاصة
+
+---
+
+### حالة التحميل
+
+`display: flex` — `flex-direction: column` — `align-items: center` — `justify-content: center`
+`min-height: 400px` — `gap: 16px`
+
+- أيقونة `Loader2` — `className="size-8 animate-spin"` — `color: #0EA5E9`
+- "جارٍ تحميل بيانات الفريق..." / "Loading team data..."
+- Cairo Regular 400 — 14px — `#64748B`
+
+---
+
+### حالة الخطأ
+
+`min-height: 400px` — متمركز — `gap: 16px`
+
+- إيموجي ⚠️ — 40px
+- نص الخطأ — Cairo Regular 400 — 14px — `#64748B`
+- زر "إعادة المحاولة" / "Retry"
+
+---
+
+# 4.10.2 — شبكة إحصائيات الفريق
+
+---
+
+## الإطار العام
+
+شبكة 4 أعمدة — `gap: 14px`
+
+---
+
+## البطاقات الأربع
+
+تصميم مشترك مع سابقاتها — الإيموجي + التسمية + القيمة
+
+---
+
+### البطاقة 1 — Super Admin
+
+- الإيموجي: 👑
+- اللون: `#0EA5E9`
+- القيمة: عدد من لديهم دور `super` أو `SUPER_ADMIN`
+
+---
+
+### البطاقة 2 — مشرفون
+
+- الإيموجي: 🔵
+- اللون: `#3B82F6`
+- القيمة: عدد من لديهم دور `admin` أو `ADMIN` أو `sub`
+
+---
+
+### البطاقة 3 — مستشارون
+
+- الإيموجي: 🟡
+- اللون: `#F59E0B`
+- القيمة: عدد من لديهم دور `advisor` أو `ADVISOR`
+
+---
+
+### البطاقة 4 — المحررون
+
+- الإيموجي: 🟢
+- اللون: `#00D97E`
+- القيمة: عدد من لديهم دور `content_manager` أو `CONTENT_MANAGER`
+
+---
+
+# 4.10.3 — شبكة بطاقات الأعضاء
+
+---
+
+## الإطار العام
+
+**إذا لا يوجد أعضاء:**
+
+بطاقة واسعة متمركزة:
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 60px
+- المحتوى متمركز
+
+المحتوى:
+- إيموجي 👥 — 40px
+- "لا يوجد أعضاء في الفريق" / "No Team Members"
+- Cairo Bold 700 — 15px — `#1E293B`
+- "قم بإضافة أول عضو للفريق" / "Add the first team member"
+- Cairo Regular 400 — 13px — `#64748B`
+- زر "+ إضافة عضو جديد" / "+ Add New Member" — `gradient-blue`
+
+**إذا يوجد أعضاء:**
+
+شبكة 3 أعمدة على الديسكتوب — 2 على التابلت
+`gap: 16px`
+
+---
+
+## تصميم كل بطاقة عضو
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 20px
+- `display: flex` — `flex-direction: column` — `gap: 14px`
+
+---
+
+### الصف العلوي
+
+صف أفقي — `align-items: center` — `gap: 12px`
+
+**Avatar:**
+- 48px × 48px — `radius-full`
+- الخلفية: `linear-gradient(135deg, ${roleBadge[member.role]?.color || '#64748B'}, ${roleBadge[member.role]?.color || '#64748B'}88)`
+- الحرف الأول من الاسم — Cairo Black 900 — 20px — أبيض
+
+**عمود المعلومات:**
+- `flex: 1`
+- الاسم — Cairo Bold 700 — 15px — `#1E293B`
+- Badge الدور:
+  - الخلفية + اللون من `roleBadge[member.role]`
+  - الزوايا: `radius-full`
+  - الـ padding: 2px 10px
+  - Cairo Bold 700 — 10px
+
+**نقطة الحالة:**
+- 8px × 8px — `radius-full`
+- نشط: `#00D97E`
+- موقوف: `#64748B`
+- `flex-shrink: 0`
+
+---
+
+### خريطة الألوان والتسميات
+
+**`roleBadge`:**
+
+| الدور | الخلفية | اللون |
+|---|---|---|
+| SUPER_ADMIN / super | `rgba(14,165,233,0.15)` | `#0EA5E9` |
+| ADMIN / admin | `rgba(59,130,246,0.1)` | `#3B82F6` |
+| ADVISOR / advisor | `rgba(245,158,11,0.1)` | `#F59E0B` |
+| CONTENT_MANAGER / content_manager | `rgba(0,217,126,0.1)` | `#00D97E` |
+| sub | `rgba(148,163,189,0.15)` | `#64748B` |
+
+**`roleLabels`:**
+
+| الدور | التسمية العربية | التسمية الإنجليزية |
+|---|---|---|
+| SUPER_ADMIN / super | Super Admin | Super Admin |
+| ADMIN / admin | مشرف | Admin |
+| ADVISOR / advisor | مستشار | Advisor |
+| CONTENT_MANAGER / content_manager | محرر محتوى | Content Manager |
+| sub | مشرف فرعي | Sub Admin |
+
+---
+
+### بيانات العضو
+
+صف أفقي — `justify-content: space-between` — `font-size: 12px`:
+
+**يمين:**
+- "البريد" / "Email" — `#64748B`
+- البريد الإلكتروني — `#1E293B`
+
+**يسار:**
+- "تاريخ الانضمام" / "Join Date"
+- `member.created_at ? new Date(member.created_at).toLocaleDateString('ar-SA') : '-'`
+
+---
+
+### قسم الصلاحيات
+
+`border-top: 1px solid #E2E8F0` — `padding-top: 12px`
+
+**التسمية:**
+- "الصلاحيات" / "Permissions"
+- Cairo SemiBold 600 — 10px — `#64748B`
+- الـ margin-bottom: 6px
+
+**قائمة الصلاحيات:**
+
+`display: flex` — `flex-wrap: wrap` — `gap: 4px`
+
+كل صلاحية (أول 3):
+- الخلفية: `rgba(203,213,225,0.8)`
+- الزوايا: `radius-sm`
+- الـ padding: 2px 6px
+- Cairo Regular 400 — 10px — `#1E293B`
+- النص من `permissions[member.role]` أو `member.permissions`
+
+إذا صلاحيات > 3:
+- `"+${remaining}"` — نفس التصميم — `#64748B`
+
+---
+
+### أزرار الإجراءات
+
+`display: flex` — `gap: 6px`
+
+**زر "عرض":**
+- `flex: 1`
+- الخلفية: `rgba(59,130,246,0.1)`
+- الحدود: `rgba(59,130,246,0.2)`
+- الزوايا: `radius-lg`
+- الـ padding: 7px
+- "عرض" / "View"
+- Cairo Regular 400 — 11px — `#3B82F6`
+- عند الضغط: يفتح Modal التفاصيل (4.10.6)
+
+**زر "تعطيل" (Super Admin + لغير super):**
+- `flex: 1`
+- الخلفية: `rgba(255,69,96,0.1)`
+- الحدود: `rgba(255,69,96,0.2)`
+- الزوايا: `radius-lg`
+- الـ padding: 7px
+- "تعطيل" / "Disable"
+- Cairo Regular 400 — 11px — `#FF4560`
+
+**الشرط:**
+```javascript
+member.role !== 'super' && member.role !== 'SUPER_ADMIN'
+```
+
+---
+
+## خريطة الصلاحيات
+
+```javascript
+const permissions = {
+  'SUPER_ADMIN': ['كل الصلاحيات','إدارة الفريق','إعدادات النظام','التقارير المالية','حذف البيانات'],
+  'super': ['كل الصلاحيات','إدارة الفريق','إعدادات النظام','التقارير المالية','حذف البيانات'],
+  'ADMIN': ['إدارة العملاء','الصفقات','المحتوى','التقارير','الرسائل'],
+  'admin': ['إدارة العملاء','الصفقات','المحتوى','التقارير','الرسائل'],
+  'ADVISOR': ['عرض العملاء','إضافة صفقات','الرسائل','التقارير الخاصة'],
+  'advisor': ['عرض العملاء','إضافة صفقات','الرسائل','التقارير الخاصة'],
+  'CONTENT_MANAGER': ['إدارة المقالات','نشر المحتوى','إدارة الأخبار'],
+  'content_manager': ['إدارة المقالات','نشر المحتوى','إدارة الأخبار'],
+  'sub': ['إدارة العملاء','المحافظ','المعاملات'],
+}
+```
+
+---
+
+# 4.10.4 — مصفوفة الصلاحيات
+
+---
+
+## الوصف العام
+
+جدول ثابت يُظهر ما يستطيع كل دور القيام به في المنصة — مرجع مرئي واضح للمشرف.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+## رأس القسم
+
+الـ padding: 14px 20px — الحد السفلي: `#E2E8F0`
+
+صف أفقي:
+- أيقونة `Shield` — `#C9A84C` — 16px
+- "مصفوفة الصلاحيات" / "Permissions Matrix"
+- Cairo Bold 700 — 14px — `#1E293B`
+
+---
+
+## الجدول
+
+### رأس الجدول
+
+| العمود | المحتوى |
+|---|---|
+| الصلاحية | Permission |
+| Super Admin | Super Admin |
+| Admin | Admin |
+| Advisor | Advisor |
+| Content Manager | Content Manager |
+
+التصميم:
+- الخلفية: `#F1F5F9`
+- الحد السفلي: `#E2E8F0`
+- Cairo SemiBold 600 — 11px — `#64748B`
+- الـ padding: 10px 16px
+
+---
+
+### صفوف البيانات
+
+6 صفوف:
+
+| الصلاحية | Super | Admin | Advisor | Content |
+|---|---|---|---|---|
+| إدارة العملاء | ✅ | ✅ | 👁️ | ✖️ |
+| الصفقات | ✅ | ✅ | ✅ | ✖️ |
+| التقارير المالية | ✅ | ✅ | ✖️ | ✖️ |
+| إدارة المحتوى | ✅ | ✅ | ✖️ | ✅ |
+| إعدادات النظام | ✅ | ✖️ | ✖️ | ✖️ |
+| إدارة الفريق | ✅ | ✖️ | ✖️ | ✖️ |
+
+**تصميم كل صف:**
+- الـ padding: 10px 16px
+- الحد السفلي: `rgba(203,213,225,0.6)`
+- عند hover: `rgba(14,165,233,0.03)`
+
+**خلية الصلاحية:**
+- Cairo SemiBold 600 — 13px — `#1E293B`
+
+**خلايا الرموز:**
+- `text-align: center` — `font-size: 16px`
+- ✅ — `#00D97E`
+- 👁️ — `#F59E0B` (قراءة فقط)
+- ✖️ — `#94A3B8`
+
+---
+
+# 4.10.5 — Modal إضافة عضو جديد
+
+---
+
+## الإطار العام
+
+- العرض: 480px
+- الـ max-height: 90vh
+- overflow-y: auto
+- الخلفية: `#FFFFFF`
+- الزوايا: `radius-2xl`
+- الظل: `0 20px 60px rgba(0,0,0,0.15)`
+
+---
+
+## رأس الـ Modal
+
+`justify-content: space-between` — `margin-bottom: 20px`
+
+- "إضافة عضو جديد" / "Add New Member"
+- Cairo Bold 800 — 17px — `#1E293B`
+- زر `X` — `#94A3B8`
+
+---
+
+## النموذج
+
+`display: flex` — `flex-direction: column` — `gap: 14px`
+
+---
+
+### حقل الاسم الكامل
+
+**التسمية:**
+- "الاسم الكامل" / "Full Name"
+- Cairo SemiBold 600 — 12px — `#475569`
+- الـ margin-bottom: 5px
+
+**الحقل:**
+- `position: relative`
+- أيقونة `Shield` — 14px — `#94A3B8` — `position: absolute` — يمين 12px — `top: 50%` — `translateY(-50%)`
+- `input text`
+- placeholder: "اسم المشرف" / "Admin Name"
+- الـ padding: 10px 36px 10px 12px
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- Cairo Regular 400 — 14px
+- `box-sizing: border-box`
+- `outline: none`
+
+---
+
+### حقل البريد الإلكتروني
+
+- أيقونة `Mail` داخل الحقل
+- `input email`
+- placeholder: "admin@example.com"
+
+---
+
+### حقل كلمة المرور
+
+`position: relative` — `display: flex` — `gap: 8px`
+
+**الحاوية الداخلية:**
+- `position: relative` — `flex: 1`
+- أيقونة `Lock` — 14px — `#94A3B8` — يمين
+- `input type={showPass ? 'text' : 'password'}`
+- placeholder: "••••••••"
+
+زر إظهار/إخفاء:
+- `position: absolute` — يسار 10px — `top: 50%` — `translateY(-50%)`
+- خلفية بلا — حدود بلا — cursor: pointer
+- أيقونة `Eye`/`EyeOff` — 14px — `#94A3B8`
+
+**زر "توليد":**
+- الـ padding: 10px 12px
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- "توليد" / "Generate"
+- Cairo Regular 400 — 11px — `#475569`
+- `white-space: nowrap`
+- عند الضغط: يولّد كلمة مرور من `chars` عشوائياً وطول 10 أحرف
+
+---
+
+### قسم الصلاحيات
+
+**التسمية:**
+- "الصلاحيات" / "Permissions"
+- Cairo SemiBold 600 — 12px — `#475569`
+- الـ margin-bottom: 8px
+
+**الحاوية:**
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 14px
+- `display: flex` — `flex-direction: column` — `gap: 6px`
+
+**6 خيارات:**
+
+| المفتاح | التسمية العربية | التسمية الإنجليزية |
+|---|---|---|
+| clients | 👥 العملاء والحسابات | 👥 Clients & Accounts |
+| portfolios | 💼 المحافظ الاستثمارية | 💼 Investment Portfolios |
+| transactions | 💳 العمليات والصفقات | 💳 Operations & Trades |
+| messages | 💬 الرسائل | 💬 Messages |
+| content | 📄 المحتوى | 📄 Content |
+| reports | 📊 التقارير | 📊 Reports |
+
+**كل خيار:**
+
+`label`:
+- `display: flex` — `align-items: center` — `gap: 10px`
+- cursor: pointer
+- الـ padding: 6px 10px
+- الزوايا: `radius-lg`
+- عند التحديد: الخلفية `rgba(14,165,233,0.08)` + الحدود `rgba(14,165,233,0.25)`
+- عند عدم التحديد: الخلفية شفافة + الحدود شفافة
+- انتقال: 150ms
+
+`input type="checkbox"`:
+- 16px × 16px
+- cursor: pointer
+- `accentColor: '#0EA5E9'`
+
+اسم الصلاحية:
+- `font-size: 13px`
+- Cairo Regular 400 — محدد: `#0EA5E9` + Bold 700 / خامل: `#475569` + Regular 400
+
+---
+
+### رسالة الخطأ
+
+يظهر فقط عند وجود خطأ:
+- `display: flex` — `align-items: center` — `gap: 8px`
+- `color: '#FF4560'` — `font-size: 13px`
+- أيقونة `AlertTriangle` — 13px
+- نص الخطأ
+
+---
+
+### الأزرار
+
+`display: flex` — `gap: 10px` — `margin-top: 6px`
+
+**زر الإنشاء:**
+- `flex: 1`
+- الـ padding: 11px
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- الزوايا: `radius-lg`
+- Cairo Bold 700 — 14px — أبيض
+- `opacity: submitting ? 0.7 : 1`
+- `cursor: submitting ? 'not-allowed' : 'pointer'`
+
+الحالة العادية: "إنشاء الحساب" / "Create Account"
+حالة التحميل: "⏳ جارٍ الإنشاء..." / "⏳ Creating..."
+
+**زر الإلغاء:**
+- `flex: 1`
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- "إلغاء" / "Cancel"
+- Cairo Bold 700 — 14px — `#475569`
+
+---
+
+## التحقق من النموذج
+
+```javascript
+if (!name.trim() || !email.trim() || !password.trim())
+  → 'جميع الحقول مطلوبة'
+
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  → 'البريد الإلكتروني غير صحيح'
+
+if (password.length < 6)
+  → 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'
+
+if (permissions.length === 0)
+  → 'يجب اختيار صلاحية واحدة على الأقل'
+```
+
+---
+
+# 4.10.6 — Modal عرض تفاصيل العضو
+
+---
+
+## الإطار العام
+
+- العرض: 400px
+- الزوايا: `radius-2xl`
+- الـ padding: 24px
+
+---
+
+## رأس الـ Modal
+
+- "تفاصيل العضو" / "Member Details"
+- زر `X`
+- الـ margin-bottom: 20px
+
+---
+
+## المحتوى
+
+`display: flex` — `flex-direction: column` — `gap: 10px` — `font-size: 13px`
+
+كل صف:
+- `display: flex` — `justify-content: space-between`
+- الـ padding: 8px 0
+- الحد السفلي: `rgba(203,213,225,0.5)` (آخر صف بدون حد)
+
+**التسمية:** Cairo Regular 400 — `#64748B`
+**القيمة:** Cairo SemiBold 600 — `#1E293B`
+
+| التسمية العربية | التسمية الإنجليزية |
+|---|---|
+| الاسم | Name |
+| البريد | Email |
+| الدور | Role |
+| الحالة | Status |
+| تاريخ الانضمام | Join Date |
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **تحميل الفريق** | `getSubAdmins()` عند التحميل |
+| **إضافة عضو** | `createSubAdmin()` مع validation |
+| **توليد كلمة مرور** | أحرف عشوائية من `chars` طول 10 |
+| **الصلاحيات** | مُرسلة كـ array للـ API |
+| **تعطيل عضو** | `updateSubAdmin()` مع `status: 'inactive'` |
+| **الـ ARIA** | `role="dialog"` + `aria-label` |
+
+---
+---
+
+# 4.11 — `Notifications` مركز الإشعارات
+
+---
+
+## الوصف العام
+
+صفحة مركز الإشعارات تُعطي المشرف سيطرة كاملة على كل الإشعارات الواردة مع أدوات فلترة وتصنيف وقواعد تلقائية وقنوات إرسال متعددة.
+
+---
+
+## الهيكل العام
+
+```
+┌─────────────────────────────────────────┐
+│   4.11.1  رأس الصفحة                   │
+├─────────────────────────────────────────┤
+│   4.11.2  شبكة إحصائيات الإشعارات      │
+├─────────────────────────────────────────┤
+│   4.11.3  تخطيط رئيسي                 │
+│   ├── قائمة الإشعارات مع فلترة         │
+│   └── لوحة جانبية                      │
+│       ├── 4.11.4  قواعد الإشعارات      │
+│       └── 4.11.5  قنوات الإشعار        │
+└─────────────────────────────────────────┘
+```
+
+---
+
+# 4.11.1 — رأس الصفحة
+
+---
+
+## الإطار العام
+
+صف أفقي — `justify-content: space-between`
+
+---
+
+## الجانب الأيمن
+
+**العنوان:**
+- "مركز الإشعارات" / "Notifications Center"
+- Cairo Black 900 — 22px — `#1E293B`
+
+**النص الفرعي:**
+- `"${unread} غير مقروء من ${notifs.length} إشعار"` / `"${unread} unread of ${total} notifications"`
+- Cairo Regular 400 — 12px — `#64748B`
+
+---
+
+## الجانب الأيسر
+
+**زر "تعليم الكل مقروءاً":**
+- الـ padding: 8px 14px
+- الخلفية: شفافة
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- "✓ تعليم الكل مقروء" / "✓ Mark All Read"
+- Cairo Regular 400 — 12px — `#64748B`
+- عند الضغط: `markAllRead()`
+
+---
+
+# 4.11.2 — شبكة إحصائيات الإشعارات
+
+---
+
+## الإطار العام
+
+شبكة 4 أعمدة — `gap: 14px`
+
+---
+
+## البطاقات الأربع
+
+---
+
+### البطاقة 1 — إجمالي الإشعارات
+
+- الإيموجي: 🔔
+- اللون: `#64748B`
+- القيمة: `notifs.length`
+
+---
+
+### البطاقة 2 — غير مقروء
+
+- الإيموجي: 🔴
+- اللون: `#FF4560`
+- القيمة: `unread`
+
+**إذا > 0:**
+- الخلفية: `rgba(255,69,96,0.05)`
+- الحدود: `rgba(255,69,96,0.15)`
+
+---
+
+### البطاقة 3 — عاجل
+
+- الإيموجي: ⚠️
+- اللون: `#FF4560`
+- القيمة: عدد الـ critical
+
+---
+
+### البطاقة 4 — اليوم
+
+- الإيموجي: 📅
+- اللون: `#0EA5E9`
+- القيمة: `notifs.length` (كل الوارد اليوم)
+
+---
+
+# 4.11.3 — التخطيط الرئيسي
+
+---
+
+## الإطار العام
+
+`display: grid` — `grid-template-columns: 1fr 320px` — `gap: 20px`
+
+---
+
+## قائمة الإشعارات — يمين
+
+---
+
+### الإطار
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+### شريط التبويبات والفلترة
+
+الـ padding: 12px 16px — الحد السفلي: `#E2E8F0`
+`display: flex` — `gap: 6px` — `overflow-x: auto`
+
+6 تبويبات:
+
+| المفتاح | التسمية العربية | العداد |
+|---|---|---|
+| all | الكل | `notifs.length` |
+| unread | غير مقروء | `unread` |
+| critical | عاجل | عدد critical |
+| warning | تحذير | عدد warning |
+| info | معلومات | عدد info |
+| success | نجاح | عدد success |
+
+**كل تبويب:**
+
+- الـ padding: 5px 12px
+- الزوايا: `radius-lg`
+- الـ flex-shrink: 0
+
+**النشط:**
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- `#1E293B`
+
+**الخامل:**
+- شفاف + شفاف الحدود
+- `#64748B`
+
+Cairo Regular 400 — 11px
+
+**Badge العداد:**
+- عند `t.count > 0`:
+- الخلفية: `filter==='t.key' ? rgba(14,165,233,0.2) : #E2E8F0`
+- اللون: `filter==='t.key' ? #0EA5E9 : #64748B`
+- الزوايا: `radius-full`
+- الـ padding: 1px 6px
+- Cairo Regular 400 — 9px
+
+---
+
+### قائمة الإشعارات
+
+`display: flex` — `flex-direction: column`
+
+---
+
+#### حالات خاصة
+
+**التحميل:**
+- `padding: 40px` — `text-align: center` — `#64748B` — "جاري التحميل..." / "Loading..."
+
+**لا توجد إشعارات:**
+- `padding: 40px` — متمركز — "لا توجد إشعارات" / "No notifications"
+
+---
+
+#### خريطة الأنواع
+
+```javascript
+typeColors = {
+  critical: { color: '#FF4560', bg: 'rgba(255,69,96,0.08)' },
+  warning:  { color: '#F59E0B', bg: 'rgba(245,158,11,0.08)' },
+  info:     { color: '#3B82F6', bg: 'rgba(59,130,246,0.08)' },
+  success:  { color: '#00D97E', bg: 'rgba(0,217,126,0.08)'  },
+}
+```
+
+---
+
+#### كل إشعار
+
+**الإطار:**
+- `display: flex` — `gap: 12px`
+- الـ padding: 14px 16px
+- الحد السفلي: `rgba(203,213,225,0.6)`
+- cursor: pointer
+- غير المقروء: الخلفية `rgba(14,165,233,0.02)`
+- عند hover: `rgba(14,165,233,0.05)`
+- عند الضغط: `markRead(n.id)`
+
+**دائرة الأيقونة:**
+- 36px × 36px — `radius-full`
+- الخلفية: `typeColors[n.type]?.bg`
+- الحدود: `${typeColors[n.type]?.color}33`
+- الإيموجي: `n.icon` — 16px
+- `flex-shrink: 0`
+
+**عمود المعلومات:**
+- `flex: 1` — `min-width: 0`
+
+صف أفقي:
+- العنوان — Cairo SemiBold 600 — 13px — `#1E293B` — `!n.read ? 700 : 500`
+- الوقت — Cairo Regular 400 — 10px — `#94A3B8` — `flex-shrink: 0`
+
+الوصف:
+- Cairo Regular 400 — 11px — `#64748B`
+- الـ margin-top: 3px
+
+أزرار الإجراءات (إن وُجدت):
+- `display: flex` — `gap: 6px` — `margin-top: 8px`
+- كل زر:
+  - الـ padding: 4px 10px
+  - الخلفية: `${typeColors[n.type]?.color}15`
+  - الحدود: `${typeColors[n.type]?.color}33`
+  - الزوايا: `radius-md`
+  - اللون: `typeColors[n.type]?.color`
+  - Cairo Regular 400 — 11px
+
+**الجانب الأيسر:**
+- `display: flex` — `flex-direction: column` — `gap: 4px` — `flex-shrink: 0`
+
+نقطة غير المقروء:
+- 7px × 7px — `radius-full` — `#0EA5E9`
+- تظهر فقط إذا `!n.read`
+
+زر الحذف:
+- خلفية بلا — حدود بلا — cursor: pointer
+- "✕" — Cairo Regular 400 — 13px — `#94A3B8`
+- عند hover: `#FF4560`
+- `padding: 2px`
+- `onClick: (e) => { e.stopPropagation(); deleteNotif(n.id) }`
+
+---
+
+## اللوحة الجانبية — يسار
+
+---
+
+# 4.11.4 — قواعد الإشعارات
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+## رأس البطاقة
+
+الـ padding: 14px 16px — الحد السفلي: `#E2E8F0`
+
+- "قواعد الإشعارات" / "Notification Rules"
+- Cairo Bold 700 — 14px — `#1E293B`
+
+---
+
+## قائمة القواعد
+
+`display: flex` — `flex-direction: column`
+
+---
+
+### خريطة القواعد
+
+```javascript
+rules = [
+  { icon:'💸', label:'صفقة كبيرة (أكثر من $50K)', enabled:true,  channel:'بريد + لوحة' },
+  { icon:'👤', label:'تسجيل عميل جديد',           enabled:true,  channel:'لوحة' },
+  { icon:'🔐', label:'محاولة تسجيل دخول فاشلة',   enabled:true,  channel:'بريد + لوحة' },
+  { icon:'📊', label:'تقرير شهري جاهز',           enabled:false, channel:'بريد' },
+  { icon:'💬', label:'رسالة جديدة من عميل',        enabled:true,  channel:'لوحة' },
+]
+```
+
+---
+
+### كل قاعدة
+
+الـ padding: 12px 16px
+الحد السفلي: (ما عدا الأخيرة) `rgba(203,213,225,0.6)`
+
+صف أفقي — `align-items: center` — `gap: 10px`:
+
+**الإيموجي:**
+- 16px — `flex-shrink: 0`
+
+**عمود المعلومات:**
+- `flex: 1` — `min-width: 0`
+- التسمية — Cairo Regular 400 — 12px — `#1E293B` — `line-height: 1.4`
+- القناة — Cairo Regular 400 — 10px — `#64748B` — `margin-top: 2px`
+
+**Toggle:**
+
+```jsx
+<div onClick={() => onChange(!on)} style={{
+  width: 40, height: 22, borderRadius: 22,
+  background: on ? '#0EA5E9' : '#E2E8F0',
+  position: 'relative', cursor: 'pointer',
+  transition: 'background 0.3s', flexShrink: 0
+}}>
+  <div style={{
+    position: 'absolute', top: 3,
+    right: on ? 3 : 'auto', left: on ? 'auto' : 3,
+    width: 16, height: 16, borderRadius: '50%',
+    background: 'white', transition: 'all 0.3s'
+  }}/>
+</div>
+```
+
+---
+
+# 4.11.5 — قنوات الإشعار
+
+---
+
+## الإطار العام
+
+- نفس تصميم البطاقات السابقة
+- `margin-top: 16px`
+
+---
+
+## رأس البطاقة
+
+- "قنوات الإشعار" / "Notification Channels"
+- Cairo Bold 700 — 14px
+
+---
+
+## القنوات الثلاث
+
+`display: flex` — `flex-direction: column` — `gap: 0`
+
+### خريطة القنوات
+
+```javascript
+channels = [
+  { icon:'📧', label:'البريد الإلكتروني', status:'مفعّل',   color:'#00D97E' },
+  { icon:'📱', label:'الرسائل النصية',    status:'غير مفعّل',color:'#64748B' },
+  { icon:'🔔', label:'لوحة التحكم',       status:'مفعّل',   color:'#00D97E' },
+]
+```
+
+---
+
+### كل قناة
+
+الـ padding: 8px 0 — الحد السفلي: (ما عدا الأخيرة) `rgba(203,213,225,0.6)`
+
+صف أفقي — `justify-content: space-between` — `align-items: center`:
+
+يمين:
+- `display: flex` — `align-items: center` — `gap: 8px`
+- الإيموجي
+- التسمية — Cairo Regular 400 — 12px — `#1E293B`
+
+يسار:
+- الحالة — Cairo SemiBold 600 — 11px — لون الحالة
+
+---
+
+## السلوكيات التقنية
+
+| الميزة | التفاصيل |
+|---|---|
+| **تحميل الإشعارات** | `getNotifications()` عند التحميل |
+| **تعليم مقروء** | `markRead(id)` + `setNotifs` محلياً |
+| **تعليم الكل** | `markAllRead()` + `markNotificationRead('all')` |
+| **حذف إشعار** | `deleteNotif(id)` — محلي فقط |
+| **الفلترة** | `notifs.filter()` محلية |
+| **القواعد** | تُحفظ في `useState` — يمكن ربطها بـ API |
+| **`unread`** | يُحسب ديناميكياً من `notifs` |
+
+---
+---
+
+# 4.12 — `Security` الأمان والسجلات
+
+---
+
+## الوصف العام
+
+صفحة الأمان توفر للمشرف أدوات شاملة لمراقبة أمان المنصة وإدارة الجلسات والتهديدات وضبط إعدادات الأمان. مصممة لتُعطي Super Admin سيطرة كاملة على كل جانب أمني في المنصة.
+
+---
+
+## الهيكل العام
+
+```
+┌─────────────────────────────────────────┐
+│   4.12.1  رأس الصفحة                   │
+├─────────────────────────────────────────┤
+│   4.12.2  شبكة إحصائيات الأمان         │
+├─────────────────────────────────────────┤
+│   4.12.3  شريط التبويبات               │
+├─────────────────────────────────────────┤
+│   4.12.4  تبويب سجلات النشاط           │
+├─────────────────────────────────────────┤
+│   4.12.5  تبويب الجلسات النشطة         │
+├─────────────────────────────────────────┤
+│   4.12.6  تبويب التهديدات              │
+├─────────────────────────────────────────┤
+│   4.12.7  تبويب إعدادات الأمان         │
+├─────────────────────────────────────────┤
+│   4.12.8  تبويب سجل نشاط المشرفين     │
+└─────────────────────────────────────────┘
+```
+
+---
+
+# 4.12.1 — رأس الصفحة
+
+---
+
+## الإطار العام
+
+صف أفقي:
+
+**يمين:**
+- "الأمان والسجلات" / "Security & Logs"
+- Cairo Black 900 — 22px — `#1E293B`
+- "مراقبة النشاط وإدارة الأمان" / "Activity Monitoring & Security Management"
+- Cairo Regular 400 — 12px — `#64748B`
+
+---
+
+# 4.12.2 — شبكة إحصائيات الأمان
+
+---
+
+## الإطار العام
+
+شبكة 4 أعمدة — `gap: 14px`
+
+---
+
+## البطاقات الأربع
+
+---
+
+### البطاقة 1 — محاولات فاشلة اليوم
+
+- الإيموجي: 🔴
+- اللون: `#FF4560`
+- القيمة: "3"
+
+**إذا > 0:**
+- الخلفية: `rgba(255,69,96,0.05)`
+- الحدود: `rgba(255,69,96,0.15)`
+
+---
+
+### البطاقة 2 — جلسات نشطة
+
+- الإيموجي: 🟢
+- اللون: `#00D97E`
+- القيمة: "8"
+
+---
+
+### البطاقة 3 — IPs مشبوهة
+
+- الإيموجي: ⚠️
+- اللون: `#F59E0B`
+- القيمة: "1"
+
+---
+
+### البطاقة 4 — مستوى الأمان
+
+- الإيموجي: 🛡️
+- اللون: `#00D97E`
+- القيمة: "عالي" / "High"
+- Cairo Black 900 — 20px
+
+---
+
+# 4.12.3 — شريط التبويبات
+
+---
+
+## الإطار العام
+
+`display: flex` — `gap: 4px`
+الخلفية: `#F8FAFC`
+الحدود: 1px solid `#E2E8F0`
+الزوايا: `radius-xl`
+الـ padding: 4px
+`width: fit-content`
+
+---
+
+## التبويبات
+
+| العربي | الإنجليزي | المفتاح |
+|---|---|---|
+| سجلات النشاط | Activity Logs | logs |
+| الجلسات النشطة | Active Sessions | sessions |
+| التهديدات | Threats | threats |
+| إعدادات الأمان | Security Settings | settings |
+| نشاط المشرفين | Admin Activity | admin_logs |
+
+تصميم نفس التبويبات المعتادة
+
+---
+
+# 4.12.4 — تبويب سجلات النشاط
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+## شريط الفلتر
+
+الـ padding: 12px 16px — الحد السفلي: `#E2E8F0`
+`display: flex` — `gap: 8px` — `align-items: center`
+
+شريط فلتر داخلي:
+- `display: flex` — `gap: 2px`
+- الخلفية: `#F1F5F9`
+- الزوايا: `radius-lg`
+- الـ padding: 3px
+
+3 أزرار:
+
+| العربي | الإنجليزي | المفتاح |
+|---|---|---|
+| الكل | All | all |
+| ناجح | Success | success |
+| فاشل | Failed | failed |
+
+كل زر:
+- الـ padding: 5px 10px
+- الزوايا: `radius-md`
+- النشط: الخلفية `#F8FAFC` + الحدود `#E2E8F0` + `#1E293B`
+- الخامل: شفاف + `#64748B`
+- Cairo Regular 400 — 11px
+
+---
+
+## جدول السجلات
+
+### رأس الجدول
+
+6 أعمدة: الوقت / المستخدم / الحدث / عنوان IP / الموقع / الحالة
+`min-width: 700px`
+
+---
+
+### بيانات السجلات من `mockLogs`
+
+```javascript
+filteredLogs = mockLogs.filter(l => 
+  logFilter==='all' || 
+  (logFilter==='failed' && l.status==='failed') || 
+  (logFilter==='success' && l.status==='success')
+)
+```
+
+---
+
+### تصميم الصفوف
+
+**الحالة العادية:**
+- الـ padding: 10px 14px
+- الحد السفلي: `rgba(203,213,225,0.6)`
+
+**عند hover:**
+- `rgba(14,165,233,0.03)`
+
+**خلية الوقت:**
+- JetBrains Mono Regular — 12px — `#64748B`
+- `white-space: nowrap`
+
+**خلية المستخدم:**
+- Cairo SemiBold 600 — 13px — `#1E293B`
+
+**خلية الحدث:**
+- Cairo Regular 400 — 12px — `#1E293B`
+
+**خلية عنوان IP:**
+- JetBrains Mono Regular — 11px — `#64748B`
+
+**خلية الموقع:**
+
+تحديد الموقع من الـ IP:
+```javascript
+ip.startsWith('197') ? '🇸🇦 الرياض' :
+ip === 'localhost'   ? '🖥️ محلي'   : '🌍 خارجي'
+```
+
+**خلية الحالة:**
+
+Badge:
+```javascript
+success: bg='rgba(0,217,126,0.1)' color='#00D97E' → 'ناجح'
+failed:  bg='rgba(255,69,96,0.1)' color='#FF4560' → 'فاشل'
+```
+
+---
+
+# 4.12.5 — تبويب الجلسات النشطة
+
+---
+
+## قائمة الجلسات
+
+`display: flex` — `flex-direction: column` — `gap: 12px`
+
+---
+
+### بيانات الجلسات
+
+```javascript
+sessions = [
+  { device:'💻', name:'Chrome — Windows 11', ip:'197.48.12.55', location:'الرياض، SA', time:'الآن',        current:true  },
+  { device:'📱', name:'Safari — iPhone 15',  ip:'197.48.12.60', location:'الرياض، SA', time:'منذ 2 ساعة', current:false },
+  { device:'💻', name:'Firefox — macOS',     ip:'197.48.12.72', location:'جدة، SA',    time:'أمس 18:30',   current:false },
+]
+```
+
+---
+
+### تصميم كل جلسة
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: `s.current ? rgba(0,217,126,0.3) : #E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 16px 20px
+- صف أفقي — `align-items: center` — `gap: 14px`
+
+**الإيموجي:**
+- 29px — `flex-shrink: 0`
+
+**عمود المعلومات:**
+- `flex: 1`
+
+صف أفقي — `align-items: center` — `gap: 8px` — `margin-bottom: 4px`:
+- الاسم — Cairo SemiBold 600 — 14px — `#1E293B`
+- Badge "الجلسة الحالية" / "Current Session" (إذا `current`):
+  - الخلفية: `rgba(0,217,126,0.1)` — `#00D97E`
+  - Cairo Bold 700 — 10px
+
+صف أفقي — `gap: 16px` — `font-size: 11px` — `#64748B`:
+- "IP: " + `span monospace #1E293B` + IP
+- الموقع
+- الوقت
+
+**زر إنهاء الجلسة (إذا `!current`):**
+- الـ padding: 7px 14px
+- الخلفية: `rgba(255,69,96,0.1)`
+- الحدود: `rgba(255,69,96,0.3)`
+- الزوايا: `radius-md`
+- "إنهاء الجلسة" / "End Session"
+- Cairo Regular 400 — 12px — `#FF4560`
+
+---
+
+### زر إنهاء كل الجلسات الأخرى
+
+- الـ padding: 10px
+- الخلفية: `rgba(255,69,96,0.08)`
+- الحدود: `rgba(255,69,96,0.2)`
+- الزوايا: `radius-xl`
+- "🔒 إنهاء كل الجلسات الأخرى" / "🔒 End All Other Sessions"
+- Cairo Regular 400 — 12px — `#FF4560`
+- `margin-top: 4px`
+
+---
+
+# 4.12.6 — تبويب التهديدات
+
+---
+
+## الإطار العام
+
+`display: flex` — `flex-direction: column` — `gap: 16px`
+
+---
+
+## بانر التحذير
+
+**الإطار:**
+- الخلفية: `rgba(255,69,96,0.06)`
+- الحدود: `rgba(255,69,96,0.2)`
+- الزوايا: `radius-xl`
+- الـ padding: 12px 16px
+- صف أفقي — `gap: 10px`
+
+**المحتوى:**
+- إيموجي 🔴
+- `"تم اكتشاف ${threats.length} IPs مشبوهة — حظر تلقائي مفعّل"` / "Detected ${threats.length} suspicious IPs — Auto-blocking active"
+- Cairo SemiBold 600 — 13px — `#FF4560`
+
+---
+
+## بيانات التهديدات
+
+```javascript
+threats = [
+  { ip:'45.227.115.8',    country:'🇷🇺 روسيا',   attempts:6, lastAttempt:'09:15:44',   status:'محظور' },
+  { ip:'185.220.101.45',  country:'🇩🇪 ألمانيا', attempts:2, lastAttempt:'أمس 22:10', status:'مراقبة' },
+]
+```
+
+---
+
+## تصميم كل تهديد
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 16px 20px
+- صف أفقي — `align-items: center` — `gap: 14px`
+
+**مربع الأيقونة:**
+- 40px × 40px — `radius-xl`
+- الخلفية: `rgba(255,69,96,0.1)`
+- إيموجي 🚨 — 17px
+
+**عمود المعلومات:**
+- `flex: 1`
+
+صف أفقي — `align-items: center` — `gap: 10px` — `margin-bottom: 4px`:
+- IP — JetBrains Mono Bold 700 — 14px — `#1E293B` — `font-family: monospace`
+- الدولة — Cairo Regular 400 — 12px — `#64748B`
+
+الوصف:
+- `"${attempts} محاولة فاشلة · آخر محاولة: ${lastAttempt}"` / "failed attempts · Last attempt:"
+- Cairo Regular 400 — 11px — `#64748B`
+
+**Badge الحالة:**
+
+```javascript
+محظور: bg='rgba(255,69,96,0.1)'   color='#FF4560'
+مراقبة: bg='rgba(245,158,11,0.1)' color='#F59E0B'
+```
+
+Badge:
+- الزوايا: `radius-full`
+- الـ padding: 4px 12px
+- Cairo Bold 700 — 11px
+
+**زر "حظر دائم":**
+- الـ padding: 7px 14px
+- الخلفية: `rgba(255,69,96,0.1)`
+- الحدود: `rgba(255,69,96,0.3)`
+- الزوايا: `radius-md`
+- "حظر دائم" / "Permanent Block"
+- Cairo Regular 400 — 11px — `#FF4560`
+
+---
+
+# 4.12.7 — تبويب إعدادات الأمان
+
+---
+
+## الإطار العام
+
+`display: grid` — `grid-template-columns: 1fr 1fr` — `gap: 16px`
+
+---
+
+## البطاقات الأربع
+
+---
+
+### البطاقة 1 — المصادقة الثنائية 🔐
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+**رأس البطاقة:**
+- الـ padding: 14px 16px — الحد السفلي: `#E2E8F0`
+- `display: flex` — `align-items: center` — `gap: 8px`
+- إيموجي 🔐 + "المصادقة الثنائية (2FA)" / "Two-Factor Authentication (2FA)"
+- Cairo SemiBold 600 — 14px — `#1E293B`
+
+**الإعدادات:**
+
+`display: flex` — `flex-direction: column` — `padding: 4px 0`
+
+3 إعدادات:
+
+| التسمية | الحالة الافتراضية |
+|---|---|
+| المصادقة بالبريد / Email Authentication | true |
+| رمز SMS / SMS Code | false |
+| تطبيق Authenticator / Authenticator App | false |
+
+---
+
+### البطاقة 2 — سياسة كلمة المرور 🔑
+
+3 إعدادات:
+
+| التسمية | الافتراضي |
+|---|---|
+| تغيير كل 90 يوم | true |
+| 8 أحرف على الأقل | true |
+| منع إعادة استخدام | true |
+
+---
+
+### البطاقة 3 — القيود الجغرافية 🌍
+
+3 إعدادات:
+
+| التسمية | الافتراضي |
+|---|---|
+| السماح فقط بدول الخليج | false |
+| حظر IPs المشبوهة تلقائياً | true |
+| تسجيل كل الدخولات | true |
+
+---
+
+### البطاقة 4 — إعدادات الجلسة ⏱️
+
+3 إعدادات:
+
+| التسمية | الافتراضي |
+|---|---|
+| انتهاء بعد 30 دقيقة خمول | true |
+| جلسة واحدة في كل وقت | false |
+| إشعار عند تسجيل دخول جديد | true |
+
+---
+
+### تصميم كل إعداد
+
+الـ padding: 10px 16px
+الحد السفلي: (ما عدا الأخير) `rgba(203,213,225,0.5)`
+
+صف أفقي — `justify-content: space-between` — `align-items: center`:
+
+التسمية — Cairo Regular 400 — 12px — `#1E293B`
+
+**Toggle مكوّن:**
+
+```jsx
+<div onClick={() => toggleItem(si, ii)} style={{
+  width: 40, height: 22, borderRadius: 22,
+  background: item.on ? '#0EA5E9' : '#E2E8F0',
+  position: 'relative', cursor: 'pointer',
+  transition: 'background 0.3s', flexShrink: 0
+}}>
+  <div style={{
+    position: 'absolute', top: 3,
+    right: item.on ? 3 : 'auto',
+    left: item.on ? 'auto' : 3,
+    width: 16, height: 16, borderRadius: '50%',
+    background: 'white', transition: 'all 0.3s'
+  }}/>
+</div>
+```
+
+---
+
+# 4.12.8 — تبويب سجل نشاط المشرفين
+
+---
+
+## الوصف العام
+
+جدول مفصّل يعرض كل إجراءات المشرفين مع تفاصيل دقيقة لكل حدث.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+## رأس القسم
+
+الـ padding: 14px 16px — الحد السفلي:
+
+صف أفقي:
+- أيقونة `ClipboardList` — `#C9A84C`
+- "سجل نشاط المشرفين التفصيلي" / "Detailed Admin Activity Log"
+
+---
+
+## شريط الفلترة
+
+- فلتر النوع: الكل / تسجيل دخول / تعديل بيانات / حذف / إضافة
+- فلتر المشرف: كل المشرفين + قائمة المشرفين
+- حقل البحث: بالأحداث والوصف
+
+---
+
+## الجدول
+
+### رأس الجدول
+
+7 أعمدة:
+
+| العمود | العربي | الإنجليزي |
+|---|---|---|
+| 1 | الوقت | Time |
+| 2 | المشرف | Admin |
+| 3 | الدور | Role |
+| 4 | الإجراء | Action |
+| 5 | الجدول المستهدف | Target Table |
+| 6 | التفاصيل | Details |
+| 7 | عنوان IP | IP Address |
+
+---
+
+### بيانات محاكاة
+
+```javascript
+auditEntries = [
+  {
+    time: '2025-06-15 14:32:18',
+    admin: 'أحمد المشرف',
+    role: 'super',
+    action: 'create_client',
+    target: 'clients',
+    details: 'إنشاء حساب محمد الأحمد',
+    ip: '197.48.12.55'
+  },
+  {
+    time: '2025-06-15 13:45:22',
+    admin: 'أحمد المشرف',
+    role: 'super',
+    action: 'update_transaction',
+    target: 'transactions',
+    details: 'الموافقة على معاملة TH-2025-001234',
+    ip: '197.48.12.55'
+  },
+  {
+    time: '2025-06-15 11:20:05',
+    admin: 'مشرف فرعي',
+    role: 'sub',
+    action: 'view_portfolio',
+    target: 'portfolios',
+    details: 'عرض محفظة PF-001',
+    ip: '197.48.12.60'
+  },
+]
+```
+
+---
+
+### تصميم الصفوف
+
+**خلية الوقت:**
+- JetBrains Mono Regular — 11px — `#64748B`
+- `white-space: nowrap`
+
+**خلية المشرف:**
+- صف أفقي:
+  - Avatar صغير 24px
+  - الاسم — Cairo SemiBold 600 — 12px
+
+**خلية الدور:**
+- Badge صغير ملوّن حسب الدور
+
+**خلية الإجراء:**
+Badge حسب النوع:
+
+| الإجراء | اللون |
+|---|---|
+| create | `#00D97E` |
+| update | `#0EA5E9` |
+| delete | `#FF4560` |
+| view | `#64748B` |
+| login | `#8B5CF6` |
+
+**خلية الجدول:**
+- Cairo Regular 400 — 11px — `#94A3B8`
+
+**خلية التفاصيل:**
+- Cairo Regular 400 — 12px — `#475569`
+- `max-width: 200px` — overflow ellipsis
+
+**خلية IP:**
+- JetBrains Mono Regular — 11px — `#94A3B8`
+
+---
+
+## نظام الصلاحيات الدقيقة
+
+---
+
+### الوصف
+
+نظام متقدم يُتيح تحديد صلاحيات على مستوى العمليات (قراءة / كتابة / حذف) بدلاً من صلاحيات الصفحات فقط.
+
+---
+
+### واجهة الإعداد
+
+Modal أو Drawer:
+
+**العنوان:** "إعداد الصلاحيات الدقيقة" / "Fine-Grained Permissions Setup"
+
+**مصفوفة الصلاحيات:**
+
+شبكة جدول:
+
+| القسم | قراءة | كتابة | حذف | تصدير |
+|---|---|---|---|---|
+| العملاء | ☐ | ☐ | ☐ | ☐ |
+| المحافظ | ☐ | ☐ | ☐ | ☐ |
+| المعاملات | ☐ | ☐ | ☐ | ☐ |
+| الرسائل | ☐ | ☐ | ☐ | ☐ |
+| المحتوى | ☐ | ☐ | ☐ | ☐ |
+| التقارير | ☐ | ☐ | ☐ | ☐ |
+
+كل `☐`:
+- Checkbox مخصص
+- عند التحديد: `gradient-blue`
+
+**زر الحفظ:** "حفظ الصلاحيات الدقيقة" / "Save Fine Permissions"
+
+---
+
+## السلوكيات التقنية للصفحة
+
+| الميزة | التفاصيل |
+|---|---|
+| **الفلترة** | محلية على `mockLogs` |
+| **Toggle الإعدادات** | `setState` محلي — يمكن ربطه بـ API |
+| **تبديل التبويبات** | `setActiveTab` |
+| **سجل المشرفين** | بيانات محاكاة — يمكن ربطها بـ `audit_logs` |
+| **الجلسات** | بيانات ثابتة محاكاة |
+| **التهديدات** | بيانات ثابتة محاكاة |
+| **الحظر الدائم** | يمكن ربطه بـ API لاحقاً |
+| **إنهاء الجلسة** | يمكن ربطه بـ API لإبطال التوكن |
+| **@keyframes blink** | للنقطة في badge المباشر |
+
+---
+
+> ✅ انتهى **4.10 Team + 4.11 Notifications + 4.12 Security**
+>
+> التالي: **4.13 Settings + 4.14-4.21 إدارة الموقع** — هل أكمل؟ 🎯
