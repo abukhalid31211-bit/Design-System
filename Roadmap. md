@@ -1,0 +1,753 @@
+# 🗺️ وثيقة مسار التنفيذ البرمجي
+## Tharwah Capital — AI Agent Implementation Roadmap
+
+---
+
+## 📋 نظرة عامة
+
+هذه الوثيقة تُوجّه وكيل الذكاء الاصطناعي لتنفيذ منصة ثروة كابيتال كاملةً بناءً على وثائق التصميم الموجودة في المستودع. كل قرار برمجي مرتبط بملف وثيقة محدد.
+
+---
+
+## 🛠️ حزمة التقنيات الكاملة
+
+### Frontend
+```
+Framework:        React 18 + TypeScript
+Router:           TanStack Router v1
+State Management: React Context API + useState/useReducer
+Data Fetching:    TanStack Query v5
+Styling:          Tailwind CSS v4 + CSS Variables
+Charts:           Recharts
+Icons:            Lucide React
+Animations:       CSS Keyframes + Tailwind Animate
+Drag & Drop:      dnd-kit
+PDF Generation:   jsPDF + html2canvas
+Excel Export:     xlsx (SheetJS)
+Date Handling:    date-fns
+Form Handling:    React Hook Form + Zod
+```
+
+### Backend
+```
+Runtime:          Node.js 20+
+Framework:        Serverless Functions (Vercel)
+Database:         Supabase (PostgreSQL)
+Auth:             JWT (jsonwebtoken) + bcryptjs
+ORM:              Supabase JS Client
+File Storage:     Supabase Storage
+Email:            Resend API
+```
+
+### Infrastructure
+```
+Hosting:          Vercel
+Database:         Supabase
+CDN:              Vercel Edge Network
+Repository:       GitHub
+Environment:      .env variables
+```
+
+---
+
+## 📁 هيكل المشروع المطلوب
+
+```
+tharwah-capital/
+├── src/
+│   ├── routes/                    # TanStack Router pages
+│   │   ├── __root.tsx
+│   │   ├── index.tsx              # الصفحة الرئيسية
+│   │   ├── about.tsx
+│   │   ├── services.tsx
+│   │   ├── service.$id.tsx
+│   │   ├── markets.tsx
+│   │   ├── news.tsx
+│   │   ├── article.$slug.tsx
+│   │   ├── faq.tsx
+│   │   ├── contact.tsx
+│   │   ├── login.tsx
+│   │   ├── dashboard.tsx
+│   │   └── Akadmin.tsx            # ← لوحة الإدارة /Akadmin
+│   │
+│   ├── components/
+│   │   ├── site/                  # المكوّنات المشتركة للموقع
+│   │   │   ├── SiteHeader.tsx
+│   │   │   ├── SiteFooter.tsx
+│   │   │   ├── LiveTicker.tsx
+│   │   │   ├── AnnouncementBar.tsx
+│   │   │   ├── BackToTop.tsx
+│   │   │   ├── WhatsappButton.tsx
+│   │   │   └── CookieBanner.tsx
+│   │   │
+│   │   ├── home/                  # مكوّنات الصفحة الرئيسية
+│   │   │   ├── Hero.tsx
+│   │   │   ├── TrustBadges.tsx
+│   │   │   ├── ServicesSection.tsx
+│   │   │   ├── StatsSection.tsx
+│   │   │   ├── HowItWorks.tsx
+│   │   │   ├── MarketsPreview.tsx
+│   │   │   ├── WhyChooseUs.tsx
+│   │   │   ├── Testimonials.tsx
+│   │   │   ├── LatestNews.tsx
+│   │   │   └── CtaSection.tsx
+│   │   │
+│   │   └── admin/                 # مكوّنات لوحة الإدارة
+│   │       ├── AdminLogin.tsx
+│   │       ├── AdminLayout.tsx
+│   │       └── pages/
+│   │           ├── Overview.tsx
+│   │           ├── Clients.tsx
+│   │           ├── Portfolios.tsx
+│   │           ├── Transactions.tsx
+│   │           ├── Messages.tsx
+│   │           ├── Content.tsx
+│   │           ├── Reports.tsx
+│   │           ├── Team.tsx
+│   │           ├── Notifications.tsx
+│   │           ├── Settings.tsx
+│   │           ├── Security.tsx
+│   │           ├── HeroManager.tsx
+│   │           ├── ServicesManager.tsx
+│   │           ├── MarketsManager.tsx
+│   │           ├── FAQManager.tsx
+│   │           ├── TestimonialsManager.tsx
+│   │           ├── AboutManager.tsx
+│   │           ├── SiteDesign.tsx
+│   │           ├── PrivacyPolicyManager.tsx
+│   │           └── SubAdmins.tsx
+│   │
+│   ├── contexts/
+│   │   ├── LanguageContext.tsx
+│   │   └── SiteSettingsContext.tsx
+│   │
+│   ├── lib/
+│   │   ├── api.ts
+│   │   ├── auth.ts
+│   │   └── store.ts
+│   │
+│   └── styles/
+│       └── globals.css
+│
+├── api/
+│   └── v1/
+│       └── index.ts               # Serverless handler
+│
+├── supabase/
+│   ├── schema.sql
+│   └── seed.sql
+│
+└── public/
+```
+
+---
+
+## 🔑 قاعدة التوجيه — Route Architecture
+
+```typescript
+// المسارات الكاملة
+
+الموقع العام:
+/                    → src/routes/index.tsx
+/about               → src/routes/about.tsx
+/services            → src/routes/services.tsx
+/service/$id         → src/routes/service.$id.tsx
+/markets             → src/routes/markets.tsx
+/news                → src/routes/news.tsx
+/article/$slug       → src/routes/article.$slug.tsx
+/faq                 → src/routes/faq.tsx
+/contact             → src/routes/contact.tsx
+/login               → src/routes/login.tsx
+
+لوحة العميل:
+/dashboard           → src/routes/dashboard.tsx
+
+لوحة الإدارة:
+/Akadmin             → src/routes/Akadmin.tsx
+```
+
+---
+
+## 🗄️ قاعدة البيانات — الأولوية
+
+```sql
+-- الترتيب الصحيح للتنفيذ:
+
+1. schema.sql      → إنشاء كل الجداول
+2. seed.sql        → البيانات الأولية
+
+-- الملفات المرجعية:
+→ لا توجد وثيقة مخصصة — استخدم schema.sql و seed.sql من المستودع مباشرة
+```
+
+---
+
+## 🚀 مسار التنفيذ — Phase by Phase
+
+---
+
+### 🔴 Phase 0 — الإعداد (يوم 1)
+
+```
+المهام:
+1. إنشاء مشروع React + TypeScript + Vite
+2. إعداد TanStack Router
+3. إعداد Tailwind CSS v4 مع CSS Variables
+4. إعداد Supabase
+5. تشغيل schema.sql و seed.sql
+6. إعداد Vercel + متغيرات البيئة
+7. إعداد TanStack Query
+8. إنشاء هيكل المجلدات كاملاً
+
+لا توجد وثيقة مرجعية — هذا إعداد تقني خالص
+```
+
+---
+
+### 🟡 Phase 1 — النظام التصميمي (يوم 2)
+
+```
+الوثيقة المرجعية:
+→ 01-Global-Design-System/Global-Design-System.md
+
+المهام بالترتيب:
+1. إعداد CSS Variables (الألوان، الظلال، الزوايا)
+2. إعداد Tailwind config مع الـ tokens
+3. إنشاء Typography system
+4. إنشاء Spacing system
+5. برمجة المكوّنات الأساسية:
+   - Button (Primary, Secondary, Ghost, Danger, Icon)
+   - Input (Text, Password, Select, Textarea)
+   - Card (Basic, Interactive, Featured, Glass, Stat)
+   - Badge/Tag
+   - Avatar
+   - Toggle
+   - Progress Bar
+   - Loading States (Skeleton, Spinner, Dots)
+6. إعداد Animation keyframes
+7. إعداد Dark/Light mode system
+
+الملف المُنتج:
+src/styles/globals.css
+src/components/ui/ (مكوّنات أساسية)
+```
+
+---
+
+### 🟡 Phase 2 — البنية التحتية (يوم 2-3)
+
+```
+الوثائق المرجعية:
+→ لا توجد وثائق مخصصة — ملفات البنية التحتية
+
+المهام بالترتيب:
+
+أ. lib/api.ts
+   - دالة request() المحورية
+   - كل نقاط الـ API (auth, clients, portfolios...)
+   - الـ Types والـ Interfaces
+
+ب. lib/auth.ts
+   - saveAdminSession / clearAdminSession / getAdminSession
+   - saveClientSession / clearClientSession / getClientSession
+   - isAdminAuthed / isClientAuthed
+
+ج. lib/store.ts
+   - KEYS object
+   - دوال اسم الموقع
+   - دوال اللغة
+   - دوال سياسة الخصوصية
+   - دوال رسائل التواصل
+
+د. api/v1/index.ts (Serverless Handler)
+   - كل الـ handlers
+   - نظام التوجيه
+
+هـ. Contexts:
+   - LanguageContext (ar/en)
+   - SiteSettingsContext
+
+الملفات المُنتجة:
+src/lib/api.ts
+src/lib/auth.ts
+src/lib/store.ts
+src/contexts/LanguageContext.tsx
+src/contexts/SiteSettingsContext.tsx
+api/v1/index.ts
+```
+
+---
+
+### 🟢 Phase 3 — المكوّنات المشتركة للموقع (يوم 3-4)
+
+```
+ابدأ بهذا الترتيب الدقيق:
+
+┌─────────────────────────────────────────────┐
+│  الوثيقة                    الملف المُنتج   │
+├─────────────────────────────────────────────┤
+│  Shared-Components/SiteHeader.md     →      │
+│  src/components/site/SiteHeader.tsx         │
+├─────────────────────────────────────────────┤
+│  Shared-Components/SiteFooter.md     →      │
+│  src/components/site/SiteFooter.tsx         │
+├─────────────────────────────────────────────┤
+│  Shared-Components/LiveTicker.md     →      │
+│  src/components/site/LiveTicker.tsx         │
+├─────────────────────────────────────────────┤
+│  Shared-Components/AnnouncementBar.md →     │
+│  src/components/site/AnnouncementBar.tsx    │
+├─────────────────────────────────────────────┤
+│  Shared-Components/BackToTop.md      →      │
+│  src/components/site/BackToTop.tsx          │
+├─────────────────────────────────────────────┤
+│  Shared-Components/WhatsappButton.md  →     │
+│  src/components/site/WhatsappButton.tsx     │
+├─────────────────────────────────────────────┤
+│  Shared-Components/CookieBanner.md   →      │
+│  src/components/site/CookieBanner.tsx       │
+└─────────────────────────────────────────────┘
+
+بعد إنجاز كل المكوّنات المشتركة:
+أنشئ src/routes/__root.tsx
+يحتوي على: SiteHeader + Outlet + SiteFooter
++ BackToTop + WhatsappButton + CookieBanner + AnnouncementBar
+```
+
+---
+
+### 🟢 Phase 4 — الصفحة الرئيسية (يوم 4-5)
+
+```
+الوثيقة المرجعية:
+→ 02-Public-Website/Home/Home.md
+
+ابدأ بهذا الترتيب الدقيق داخل الصفحة:
+
+1. Hero.tsx              ← ابدأ هنا (الأضخم والأهم)
+2. TrustBadges.tsx
+3. ServicesSection.tsx
+4. StatsSection.tsx
+5. HowItWorks.tsx
+6. MarketsPreview.tsx
+7. WhyChooseUs.tsx
+8. Testimonials.tsx
+9. LatestNews.tsx
+10. CtaSection.tsx
+
+الجمع في:
+src/routes/index.tsx
+→ يستورد كل المكوّنات بالترتيب
+
+اختبار:
+/ → يعرض الصفحة الرئيسية كاملة
+```
+
+---
+
+### 🟢 Phase 5 — صفحات الموقع العام (يوم 5-7)
+
+```
+ابدأ بهذا الترتيب (من الأبسط للأكثر تعقيداً):
+
+┌──────────────────────────────────────────────────────┐
+│  الترتيب  الوثيقة                  المسار           │
+├──────────────────────────────────────────────────────┤
+│  1        Pages/FAQ.md             /faq              │
+│  2        Pages/Contact.md         /contact          │
+│  3        Pages/Client-Login.md    /login            │
+│  4        Pages/About.md           /about            │
+│  5        Pages/Services.md        /services         │
+│  6        Pages/Service-Details.md /service/$id      │
+│  7        Pages/Markets.md         /markets          │
+│  8        Pages/News.md            /news             │
+│  9        Pages/Article-Details.md /article/$slug    │
+└──────────────────────────────────────────────────────┘
+
+السبب في هذا الترتيب:
+- FAQ و Contact: صفحات ثابتة بسيطة — لا تعتمد على API معقد
+- Login: مطلوبة قبل Dashboard
+- About: محتوى ثابت + CMS
+- Services/Service-Details: يعتمد على API الخدمات
+- Markets: يعتمد على API الأسواق + بيانات حية
+- News/Article: يعتمد على API المقالات
+```
+
+---
+
+### 🔵 Phase 6 — لوحة تحكم العميل (يوم 7-9)
+
+```
+الوثيقة المرجعية:
+→ 03-Client-Dashboard/Dashboard-Layout.md  ← ابدأ هنا دائماً
+
+ابدأ بهذا الترتيب:
+
+┌──────────────────────────────────────────────────────┐
+│  الترتيب  الوثيقة                  الملف            │
+├──────────────────────────────────────────────────────┤
+│  1        Dashboard-Layout.md      → Layout          │
+│           (Sidebar + Topbar)                         │
+├──────────────────────────────────────────────────────┤
+│  2        Home.md                  → تبويب الرئيسية  │
+├──────────────────────────────────────────────────────┤
+│  3        Investments.md           → الاستثمارات     │
+├──────────────────────────────────────────────────────┤
+│  4        Bank-Accounts.md         → البنوك          │
+├──────────────────────────────────────────────────────┤
+│  5        Transactions.md          → المعاملات       │
+├──────────────────────────────────────────────────────┤
+│  6        Reports.md               → التقارير        │
+├──────────────────────────────────────────────────────┤
+│  7        Support-Communication.md → الدعم           │
+├──────────────────────────────────────────────────────┤
+│  8        Advisor.md               → المستشار        │
+├──────────────────────────────────────────────────────┤
+│  9        Settings.md              → الإعدادات       │
+└──────────────────────────────────────────────────────┘
+
+الجمع في:
+src/routes/dashboard.tsx
+→ يتحقق من الجلسة أولاً
+→ يُعيد لـ /login إذا لا توجد جلسة
+→ يعرض Layout مع التبويبات
+```
+
+---
+
+### 🔴 Phase 7 — لوحة تحكم المشرف (يوم 9-14)
+
+```
+المسار: /Akadmin
+الوثيقة الرئيسية:
+→ 04-Admin-Dashboard/Authentication-Layout/AdminLogin.md
+→ 04-Admin-Dashboard/Authentication-Layout/AdminLayout.md
+
+ابدأ بهذا الترتيب الصارم:
+
+┌─────────────────────────────────────────────────────────────┐
+│  STEP 1 — نقطة الدخول (src/routes/Akadmin.tsx)             │
+│                                                             │
+│  import AdminLogin from '../components/admin/AdminLogin'    │
+│  import AdminLayout from '../components/admin/AdminLayout'  │
+│                                                             │
+│  function AkadminPage() {                                   │
+│    const [authed, setAuthed] = useState<bool|null>(null)   │
+│    // يتحقق من الجلسة                                      │
+│    // يعرض AdminLogin أو AdminLayout                        │
+│  }                                                          │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 2 — AdminLogin                                         │
+│  الوثيقة: Authentication-Layout/AdminLogin.md               │
+│  الملف:   src/components/admin/AdminLogin.tsx               │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 3 — AdminLayout (الهيكل)                               │
+│  الوثيقة: Authentication-Layout/AdminLayout.md               │
+│  الملف:   src/components/admin/AdminLayout.tsx               │
+│                                                              │
+│  يحتوي على:                                                  │
+│  - Sidebar (قائمة التنقل)                                    │
+│  - Topbar (الشريط العلوي)                                    │
+│  - renderPage() يعرض الصفحة النشطة                          │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 4 — صفحات المشرف (Main-Pages)                         │
+│                                                              │
+│  الترتيب داخل Main-Pages:                                    │
+│                                                              │
+│  1  Overview.md        → نقطة البداية لاختبار Layout        │
+│  2  Clients.md         → الأكثر استخداماً                   │
+│  3  Portfolios.md      → الأكثر تعقيداً                     │
+│  4  Transactions.md                                          │
+│  5  Messages.md                                              │
+│  6  Content.md                                               │
+│  7  Reports.md                                               │
+│  8  Team.md                                                  │
+│  9  Notifications.md                                         │
+│  10 Security.md                                              │
+│  11 Settings.md                                              │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 5 — إدارة محتوى الموقع (Website-Content-Management)   │
+│                                                              │
+│  الترتيب:                                                    │
+│  1  HeroManager.md                                          │
+│  2  ServicesManager.md                                       │
+│  3  MarketsManager.md                                        │
+│  4  FAQManager.md                                            │
+│  5  TestimonialsManager.md                                   │
+│  6  AboutManager.md                                          │
+│  7  SiteDesign.md                                            │
+│  8  PrivacyPolicyManager.md                                  │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 6 — الإدارة (Administration)                           │
+│  SubAdmins.md                                                │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 7 — ميزات إضافية (Additional-Features)                │
+│  Calendar.md                                                 │
+│  Tasks.md                                                    │
+│  GlobalSearch.md                                             │
+│  ClientProfile.md                                            │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📋 خريطة الوثائق ← → الملفات البرمجية
+
+```
+📁 01-Global-Design-System/
+   Global-Design-System.md → src/styles/globals.css
+                           → src/components/ui/*
+                           → tailwind.config.ts
+
+📁 02-Public-Website/Shared-Components/
+   SiteHeader.md          → src/components/site/SiteHeader.tsx
+   SiteFooter.md          → src/components/site/SiteFooter.tsx
+   LiveTicker.md          → src/components/site/LiveTicker.tsx
+   AnnouncementBar.md     → src/components/site/AnnouncementBar.tsx
+   BackToTop.md           → src/components/site/BackToTop.tsx
+   WhatsappButton.md      → src/components/site/WhatsappButton.tsx
+   CookieBanner.md        → src/components/site/CookieBanner.tsx
+                          → src/routes/__root.tsx (يجمعهم)
+
+📁 02-Public-Website/Home/
+   Home.md                → src/routes/index.tsx
+                          → src/components/home/Hero.tsx
+                          → src/components/home/TrustBadges.tsx
+                          → src/components/home/ServicesSection.tsx
+                          → src/components/home/StatsSection.tsx
+                          → src/components/home/HowItWorks.tsx
+                          → src/components/home/MarketsPreview.tsx
+                          → src/components/home/WhyChooseUs.tsx
+                          → src/components/home/Testimonials.tsx
+                          → src/components/home/LatestNews.tsx
+                          → src/components/home/CtaSection.tsx
+
+📁 02-Public-Website/Pages/
+   About.md               → src/routes/about.tsx
+   Services.md            → src/routes/services.tsx
+   Service-Details.md     → src/routes/service.$id.tsx
+   Markets.md             → src/routes/markets.tsx
+   News.md                → src/routes/news.tsx
+   Article-Details.md     → src/routes/article.$slug.tsx
+   FAQ.md                 → src/routes/faq.tsx
+   Contact.md             → src/routes/contact.tsx
+   Client-Login.md        → src/routes/login.tsx
+
+📁 03-Client-Dashboard/
+   Dashboard-Layout.md    → src/routes/dashboard.tsx (Layout)
+   Home.md                → (تبويب الرئيسية داخل dashboard)
+   Investments.md         → (تبويب الاستثمارات)
+   Bank-Accounts.md       → (تبويب البنوك)
+   Transactions.md        → (تبويب المعاملات)
+   Reports.md             → (تبويب التقارير)
+   Support-Communication.md → (تبويب الدعم)
+   Advisor.md             → (تبويب المستشار)
+   Settings.md            → (تبويب الإعدادات)
+
+📁 04-Admin-Dashboard/Authentication-Layout/
+   AdminLogin.md          → src/components/admin/AdminLogin.tsx
+   AdminLayout.md         → src/components/admin/AdminLayout.tsx
+                          → src/routes/Akadmin.tsx (نقطة الدخول)
+
+📁 04-Admin-Dashboard/Main-Pages/
+   Overview.md            → src/components/admin/pages/Overview.tsx
+   Clients.md             → src/components/admin/pages/Clients.tsx
+   Portfolios.md          → src/components/admin/pages/Portfolios.tsx
+   Transactions.md        → src/components/admin/pages/Transactions.tsx
+   Messages.md            → src/components/admin/pages/Messages.tsx
+   Content.md             → src/components/admin/pages/Content.tsx
+   Reports.md             → src/components/admin/pages/Reports.tsx
+   Team.md                → src/components/admin/pages/Team.tsx
+   Notifications.md       → src/components/admin/pages/Notifications.tsx
+   Security.md            → src/components/admin/pages/Security.tsx
+   Settings.md            → src/components/admin/pages/Settings.tsx
+
+📁 04-Admin-Dashboard/Website-Content-Management/
+   HeroManager.md         → src/components/admin/pages/HeroManager.tsx
+   ServicesManager.md     → src/components/admin/pages/ServicesManager.tsx
+   MarketsManager.md      → src/components/admin/pages/MarketsManager.tsx
+   FAQManager.md          → src/components/admin/pages/FAQManager.tsx
+   TestimonialsManager.md → src/components/admin/pages/TestimonialsManager.tsx
+   AboutManager.md        → src/components/admin/pages/AboutManager.tsx
+   SiteDesign.md          → src/components/admin/pages/SiteDesign.tsx
+   PrivacyPolicyManager.md → src/components/admin/pages/PrivacyPolicyManager.tsx
+
+📁 04-Admin-Dashboard/Administration/
+   SubAdmins.md           → src/components/admin/pages/SubAdmins.tsx
+
+📁 04-Admin-Dashboard/Additional-Features/
+   Calendar.md            → src/components/admin/pages/Calendar.tsx
+   Tasks.md               → src/components/admin/pages/Tasks.tsx
+   GlobalSearch.md        → src/components/admin/pages/GlobalSearch.tsx
+   ClientProfile.md       → src/components/admin/pages/ClientProfile.tsx
+```
+
+---
+
+## ⚡ قواعد ثابتة للوكيل
+
+```
+1. اقرأ الوثيقة كاملاً قبل كتابة أي سطر كود
+
+2. نظام الألوان:
+   - النهاري: أبيض + ذهبي فاتح (#F5C518)
+   - الليلي: من اختيارك (موصى به: #0D0D1A بنفسجي داكن)
+   - مبدل Dark/Light متاح في كل مكان
+
+3. اللغة:
+   - كل النصوص بالعربية والإنجليزية
+   - Context اللغة موجود في src/contexts/LanguageContext.tsx
+   - استخدم useLang() في كل مكوّن
+
+4. الـ Admin Route:
+   - المسار: /Akadmin (بالضبط هكذا — حرف A كبير)
+   - لا يظهر في قائمة التنقل الرئيسية
+   - يحتاج جلسة admin للدخول
+
+5. حماية المسارات:
+   /dashboard  → يتحقق من client session → يعيد لـ /login
+   /Akadmin   → يتحقق من admin session → يعرض AdminLogin
+
+6. كل API call يمر عبر src/lib/api.ts
+
+7. لا تستخدم localStorage مباشرة — استخدم src/lib/store.ts
+
+8. الـ Viewport للإدارة:
+   width=1280, initial-scale=1 (ثابت للإدارة)
+   العادي للموقع
+
+9. الـ Responsive:
+   الموقع العام: متجاوب كاملاً
+   لوحة العميل: متجاوبة
+   لوحة الإدارة: min-width 1280px
+
+10. عند الشك في أي قرار تصميمي:
+    ارجع للوثيقة المقابلة في المستودع أولاً
+```
+
+---
+
+## 🔄 ترتيب التبعيات (Dependency Order)
+
+```
+المستوى 0 (لا تبعيات):
+├── Global-Design-System
+├── schema.sql + seed.sql
+└── api/v1/index.ts
+
+المستوى 1 (تعتمد على 0):
+├── src/lib/api.ts
+├── src/lib/auth.ts
+├── src/lib/store.ts
+├── src/contexts/LanguageContext.tsx
+└── src/contexts/SiteSettingsContext.tsx
+
+المستوى 2 (تعتمد على 1):
+├── src/components/ui/* (مكوّنات أساسية)
+├── src/components/site/LiveTicker.tsx
+├── src/components/site/AnnouncementBar.tsx
+├── src/components/site/BackToTop.tsx
+├── src/components/site/WhatsappButton.tsx
+└── src/components/site/CookieBanner.tsx
+
+المستوى 3 (تعتمد على 2):
+├── src/components/site/SiteHeader.tsx
+├── src/components/site/SiteFooter.tsx
+└── src/routes/__root.tsx
+
+المستوى 4 (تعتمد على 3):
+├── src/components/home/*
+├── src/routes/index.tsx
+└── كل صفحات الموقع العام
+
+المستوى 5 (تعتمد على 4):
+├── src/routes/login.tsx
+├── src/routes/dashboard.tsx
+└── src/routes/Akadmin.tsx
+
+المستوى 6 (تعتمد على 5):
+├── src/components/admin/AdminLogin.tsx
+├── src/components/admin/AdminLayout.tsx
+└── src/components/admin/pages/*
+```
+
+---
+
+## ✅ معايير الاكتمال لكل مرحلة
+
+```
+Phase 0 ✅ عند:
+□ المشروع يُشغَّل على localhost
+□ Supabase متصل
+□ جداول قاعدة البيانات موجودة
+
+Phase 1 ✅ عند:
+□ الألوان تتغير بين Light/Dark
+□ الأزرار تعمل بكل حالاتها
+□ الخطوط محمّلة بشكل صحيح
+
+Phase 2 ✅ عند:
+□ API calls تعمل مع Supabase
+□ JWT tokens تُنشأ وتُتحقق
+□ Contexts تعمل بشكل صحيح
+
+Phase 3 ✅ عند:
+□ / يعرض الهيدر والفوتر
+□ الشريط المتحرك يعمل
+□ واتساب + CookieBanner يظهران
+
+Phase 4 ✅ عند:
+□ / تعرض كل مكوّنات الصفحة الرئيسية
+□ الإحصائيات تعد للأعلى
+□ Slider التقييمات يعمل
+
+Phase 5 ✅ عند:
+□ كل صفحات /about /services /markets /news /faq /contact تعمل
+□ /login يُدخل ويُحوّل لـ /dashboard
+
+Phase 6 ✅ عند:
+□ /dashboard يتحقق من الجلسة
+□ كل تبويبات العميل تعمل
+□ بيانات المحفظة تُعرض
+
+Phase 7 ✅ عند:
+□ /Akadmin يعرض AdminLogin
+□ بعد تسجيل الدخول يعرض AdminLayout
+□ كل صفحات الإدارة تعمل
+□ الصلاحيات تعمل (super/sub)
+```
+
+---
+
+## 🎯 ملخص نقطة البداية للوكيل
+
+```
+ابدأ هنا بالضبط:
+
+1. اقرأ: 01-Global-Design-System/Global-Design-System.md
+2. أنشئ: المشروع + Tailwind + CSS Variables
+3. اقرأ: 02-Public-Website/Shared-Components/SiteHeader.md
+4. برمج: SiteHeader.tsx
+5. اقرأ: 02-Public-Website/Shared-Components/SiteFooter.md
+6. برمج: SiteFooter.tsx
+7. اقرأ: 02-Public-Website/Home/Home.md
+8. برمج: كل مكوّنات الصفحة الرئيسية
+9. تابع الخريطة أعلاه صفحة بصفحة
+10. آخر شيء: /Akadmin لوحة الإدارة
+
+لا تقفز بين المراحل
+اتبع ترتيب التبعيات
+كل وثيقة = كل ملف برمجي
+```
