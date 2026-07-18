@@ -1,0 +1,1734 @@
+# 4.8 — `Content` إدارة المحتوى
+
+---
+
+## الوصف العام
+
+صفحة إدارة كل المحتوى التحريري للمنصة من مقالات وأخبار وإعلانات ومكتبة وسائط. مصممة لتُمكّن المشرف من نشر وإدارة المحتوى بسهولة مع محرر نصوص احترافي وأدوات تنظيم متقدمة.
+
+---
+
+## الهيكل العام
+
+```
+┌─────────────────────────────────────────┐
+│   4.8.1  رأس الصفحة                    │
+├─────────────────────────────────────────┤
+│   4.8.2  شبكة الإحصائيات               │
+├─────────────────────────────────────────┤
+│   4.8.3  شريط التبويبات                │
+├─────────────────────────────────────────┤
+│   4.8.4  تبويب المقالات والأخبار        │
+├─────────────────────────────────────────┤
+│   4.8.5  تبويب الإعلانات               │
+├─────────────────────────────────────────┤
+│   4.8.6  تبويب مكتبة الوسائط           │
+├─────────────────────────────────────────┤
+│   4.8.7  Modal محرر المقالات الكامل    │
+└─────────────────────────────────────────┘
+```
+
+---
+
+# 4.8.1 — رأس الصفحة
+
+---
+
+## الإطار العام
+
+صف أفقي — `justify-content: space-between`
+
+---
+
+## الجانب الأيمن
+
+**العنوان:**
+- "إدارة المحتوى" / "Content Management"
+- Cairo Black 900 — 22px — `#1E293B`
+
+**النص الفرعي:**
+- "المقالات والأخبار والإعلانات" / "Articles, News & Announcements"
+- Cairo Regular 400 — 12px — `#64748B`
+
+---
+
+## الجانب الأيسر
+
+**زر مقال جديد:**
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- أيقونة `Plus` — 14px — أبيض
+- "مقال جديد" / "New Article"
+- Cairo Bold 700 — 13px — أبيض
+
+---
+
+# 4.8.2 — شبكة الإحصائيات
+
+---
+
+## الإطار العام
+
+شبكة 4 أعمدة — `gap: 14px`
+
+---
+
+## البطاقات الأربع
+
+### البطاقة 1 — إجمالي المقالات
+
+- الإيموجي: 📰
+- اللون: `#3B82F6`
+- التسمية: "إجمالي المقالات" / "Total Articles"
+- القيمة: `articles.length`
+
+---
+
+### البطاقة 2 — منشور
+
+- الإيموجي: 🟢
+- اللون: `#00D97E`
+- التسمية: "منشور" / "Published"
+- القيمة: عدد المنشورة
+
+---
+
+### البطاقة 3 — مسودة
+
+- الإيموجي: 🟡
+- اللون: `#F59E0B`
+- التسمية: "مسودة" / "Draft"
+- القيمة: عدد المسودات
+
+---
+
+### البطاقة 4 — إجمالي المشاهدات
+
+- الإيموجي: 👁️
+- اللون: `#0EA5E9`
+- التسمية: "إجمالي المشاهدات" / "Total Views"
+- القيمة: "—" (يُجلب من API إن توفر)
+
+---
+
+# 4.8.3 — شريط التبويبات
+
+---
+
+## الإطار العام
+
+`display: flex` — `gap: 4px`
+الخلفية: `#F8FAFC`
+الحدود: 1px solid `#E2E8F0`
+الزوايا: `radius-xl`
+الـ padding: 4px
+`width: fit-content`
+
+---
+
+## التبويبات الأربعة
+
+| العربي | الإنجليزي | المفتاح |
+|---|---|---|
+| المقالات | Articles | articles |
+| الأخبار | News | news |
+| الإعلانات | Announcements | announcements |
+| مكتبة الوسائط | Media Library | media |
+
+**تصميم التبويب:**
+
+النشط:
+- الخلفية: `#F1F5F9`
+- الحدود: بلا
+- الزوايا: `radius-lg`
+- `#1E293B`
+- Cairo SemiBold 600 — 12px
+
+الخامل:
+- شفاف
+- `#64748B`
+- Cairo Regular 400 — 12px
+
+الـ padding: 7px 16px
+
+---
+
+# 4.8.4 — تبويب المقالات والأخبار
+
+---
+
+## الوصف العام
+
+نفس التصميم للمقالات والأخبار — كلاهما يعرض نفس الجدول لكن يُصفَّر عند التبديل.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+
+---
+
+## شريط الفلتر الداخلي
+
+الـ padding: 12px 16px
+الحد السفلي: 1px solid `#E2E8F0`
+`display: flex` — `gap: 6px`
+
+3 أزرار فلتر:
+
+| العربي | الإنجليزي | المفتاح |
+|---|---|---|
+| الكل | All | all |
+| منشور | Published | published |
+| مسودة | Draft | draft |
+
+تصميم كل زر:
+- الـ padding: 5px 12px
+- الزوايا: `radius-lg`
+- النشط: الخلفية `#F1F5F9` + الحدود `#E2E8F0` + `#1E293B`
+- الخامل: شفاف + حدود شفافة + `#64748B`
+- Cairo Regular 400 — 11px
+
+---
+
+## جدول المقالات
+
+### الإطار
+
+overflow-x: auto
+
+### رأس الجدول
+
+6 أعمدة:
+
+| العمود | العربي | الإنجليزي |
+|---|---|---|
+| 1 | العنوان | Title |
+| 2 | التصنيف | Category |
+| 3 | الكاتب | Author |
+| 4 | الحالة | Status |
+| 5 | التاريخ | Date |
+| 6 | إجراءات | Actions |
+
+**التصميم:**
+- الخلفية: `#F1F5F9`
+- الحد السفلي: 1px solid `#E2E8F0`
+- Cairo SemiBold 600 — 11px — `#64748B`
+- الـ padding: 10px 14px
+- `min-width: 800px`
+
+---
+
+### صفوف الجدول
+
+**الحالة العادية:**
+- الـ padding: 12px 14px
+- الحد السفلي: `rgba(203,213,225,0.6)`
+- الخلفية: شفافة
+
+**عند hover:**
+- `rgba(14,165,233,0.03)`
+
+---
+
+#### خلية العنوان (1)
+
+- Cairo SemiBold 600 — 13px — `#1E293B`
+- `max-width: 220px`
+- overflow ellipsis
+- `white-space: nowrap`
+
+---
+
+#### خلية التصنيف (2)
+
+Badge:
+- الخلفية: `rgba(59,130,246,0.1)`
+- الحدود: `rgba(59,130,246,0.15)`
+- الزوايا: `radius-md`
+- الـ padding: 3px 9px
+- Cairo SemiBold 600 — 11px — `#3B82F6`
+
+---
+
+#### خلية الكاتب (3)
+
+- `article.author` أو "—"
+- Cairo Regular 400 — 13px — `#1E293B`
+
+---
+
+#### خلية الحالة (4)
+
+`statusBadge` دالة تُعيد الأنماط:
+
+| الحالة | الخلفية | اللون | النص |
+|---|---|---|---|
+| published | `rgba(0,217,126,0.1)` | `#00D97E` | 🟢 منشور |
+| draft | `rgba(245,158,11,0.1)` | `#F59E0B` | 🟡 مسودة |
+| أخرى | `rgba(107,132,168,0.15)` | `#64748B` | ⚪ أرشيف |
+
+Badge:
+- الزوايا: `radius-full`
+- الـ padding: 3px 9px
+- Cairo SemiBold 600 — 11px
+
+---
+
+#### خلية التاريخ (5)
+
+- `new Date(a.created_at).toLocaleDateString('ar')`
+- Cairo Regular 400 — 11px — `#64748B`
+
+---
+
+#### خلية الإجراءات (6)
+
+صف أفقي — `gap: 4px`:
+
+زر المعاينة:
+- 28px × 28px — `radius-lg`
+- الخلفية: `rgba(14,165,233,0.1)`
+- الحدود: `rgba(14,165,233,0.3)`
+- أيقونة `Eye` — 12px — `#0EA5E9`
+- عند الضغط: يفتح `/news` في تبويب جديد
+
+زر التعديل:
+- 28px × 28px — `radius-lg`
+- الخلفية: `rgba(14,165,233,0.1)`
+- الحدود: `rgba(14,165,233,0.2)`
+- أيقونة `Edit` — 12px — `#0EA5E9`
+- عند الضغط: يفتح محرر المقال بالبيانات الحالية
+
+زر الحذف:
+- 28px × 28px — `radius-lg`
+- الخلفية: `rgba(255,69,96,0.1)`
+- الحدود: `rgba(255,69,96,0.2)`
+- أيقونة `Trash2` — 12px — `#FF4560`
+- عند الضغط: `confirm()` ثم `deleteArticle()`
+
+---
+
+### حالة التحميل
+
+`padding: 32px` — `text-align: center` — `#64748B` — 13px
+"جاري التحميل..." / "Loading..."
+
+---
+
+---
+
+# 4.8.5 — تبويب الإعلانات
+
+---
+
+## الوصف العام
+
+قسم يعرض الإعلانات الإدارية — صيانة مجدولة، تحديثات، إطلاق ميزات جديدة.
+
+---
+
+## الإطار العام
+
+`display: flex` — `flex-direction: column` — `gap: 12px`
+
+---
+
+## كل إعلان
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 14px 18px
+- صف أفقي — `align-items: center` — `gap: 14px`
+
+**المحتوى:**
+
+الإيموجي:
+- 24px — `flex-shrink: 0`
+
+العمود النصي:
+- `flex: 1`
+- العنوان — Cairo Bold 700 — 13px — `#1E293B`
+- "تاريخ النشر: [تاريخ]" — Cairo Regular 400 — 11px — `#64748B`
+
+Badge الحالة:
+
+| الحالة | الخلفية | اللون |
+|---|---|---|
+| نشط | `rgba(0,217,126,0.1)` | `#00D97E` |
+| قادم | `rgba(59,130,246,0.1)` | `#3B82F6` |
+| مؤرشف | `rgba(107,132,168,0.1)` | `#64748B` |
+
+Badge:
+- الزوايا: `radius-full`
+- الـ padding: 4px 12px
+- Cairo Bold 700 — 11px
+
+الأزرار:
+- زر التعديل `Edit` — 28px × 28px — `#0EA5E9`
+- زر الحذف `Trash2` — 28px × 28px — `#FF4560`
+
+---
+
+## الإعلانات الثلاثة الافتراضية
+
+**الإعلان 1:**
+- الإيموجي: 📋
+- العنوان العربي: "تحديث شروط الخدمة"
+- التاريخ: 2025-01-08
+- الحالة: نشط
+
+**الإعلان 2:**
+- الإيموجي: 🔧
+- العنوان العربي: "صيانة مجدولة — الجمعة 2 صباحاً"
+- التاريخ: 2025-01-10
+- الحالة: قادم
+
+**الإعلان 3:**
+- الإيموجي: 🚀
+- العنوان العربي: "إطلاق ميزة التقارير التلقائية"
+- التاريخ: 2025-01-05
+- الحالة: مؤرشف
+
+---
+
+---
+
+# 4.8.6 — تبويب مكتبة الوسائط
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 20px
+
+---
+
+## رأس المكتبة
+
+صف أفقي — `justify-content: space-between` — `margin-bottom: 16px`:
+
+**يمين:**
+- "مكتبة الوسائط" / "Media Library"
+- Cairo Bold 700 — 14px — `#1E293B`
+
+**يسار:**
+- زر "📤 رفع ملف" / "📤 Upload File"
+- الخلفية: `rgba(59,130,246,0.1)`
+- الحدود: `rgba(59,130,246,0.2)`
+- الزوايا: `radius-lg`
+- الـ padding: 7px 14px
+- Cairo Regular 400 — 12px — `#3B82F6`
+
+---
+
+## شبكة الملفات
+
+`display: grid` — `grid-template-columns: repeat(6, 1fr)` — `gap: 10px`
+
+---
+
+### كل ملف
+
+**الإطار:**
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- `aspect-ratio: 1`
+- `display: flex` — `flex-direction: column` — `align-items: center` — `justify-content: center` — `gap: 6px`
+- cursor: pointer
+
+**عند hover:**
+- الحدود: `#0EA5E9`
+- انتقال: 150ms
+
+**المحتوى:**
+
+الإيموجي حسب نوع الملف:
+- صور: 🖼️
+- مستندات PDF: 📄
+- إكسل: 📊
+- فيديو: 🎬
+- حجم: 28px
+
+اسم الملف:
+- Cairo Regular 400 — 9px — `#94A3B8`
+- `text-align: center`
+- `padding: 0 4px`
+- overflow ellipsis
+
+---
+
+### توزيع الإيموجيات
+
+12 ملف بتوزيع دوري:
+```javascript
+['🖼️','📄','📊','🎬'][i % 4]
+```
+
+---
+
+---
+
+# 4.8.7 — Modal محرر المقالات الكامل
+
+---
+
+## الوصف العام
+
+محرر نصوص متكامل يُتيح إنشاء وتعديل المقالات والأخبار مع معاينة فورية وخيارات نشر متعددة.
+
+---
+
+## الإطار العام
+
+`position: fixed` — `inset: 0`
+الخلفية Overlay: `rgba(100,116,139,0.35)`
+`display: flex` — `align-items: center` — `justify-content: center`
+`z-index: 1000`
+الـ padding: 20px
+
+**بطاقة المحرر:**
+- الخلفية: `#FFFFFF`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-2xl`
+- العرض: 720px
+- الـ max-height: 90vh
+- overflow: auto
+
+---
+
+## رأس الـ Modal
+
+`position: sticky` — `top: 0` — `z-index: 1`
+الخلفية: `#FFFFFF`
+الحد السفلي: 1px solid `#E2E8F0`
+الـ padding: 16px 20px
+صف أفقي — `justify-content: space-between`
+
+**يمين:**
+- العنوان: "محرر المقالات" أو "تعديل المقال"
+- Cairo Bold 700 — 14px — `#1E293B`
+
+**يسار:**
+- زر `X` — `#64748B`
+
+---
+
+## النموذج
+
+الـ padding: 24px
+`display: flex` — `flex-direction: column` — `gap: 16px`
+
+---
+
+### حقل العنوان
+
+`input type="text"`
+- placeholder: "عنوان المقال..." / "Article title..."
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- الـ padding: 12px 14px
+- Cairo Bold 700 — 16px — `#1E293B`
+- `width: 100%` — `box-sizing: border-box`
+- عند التركيز: الحدود `#0EA5E9`
+
+---
+
+### شريط الخيارات
+
+`display: flex` — `gap: 8px`
+
+**قائمة التصنيف:**
+`select`:
+- الخيارات: تحليل / أسهم / رقمي / معادن / فوركس / اقتصاد
+- الخلفية: `#F1F5F9`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-lg`
+- الـ padding: 9px 12px
+- Cairo Regular 400 — 13px — `#1E293B`
+- `outline: none`
+
+**قائمة الحالة:**
+`select`:
+- الخيارات:
+  - منشور / Published
+  - مسودة / Draft
+- نفس التصميم
+
+---
+
+### منطقة المحرر
+
+**الإطار:**
+- الخلفية: `#F1F5F9`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- overflow: hidden
+
+---
+
+#### شريط أدوات المحرر
+
+الـ padding: 8px 12px
+الحد السفلي: 1px solid `#E2E8F0`
+`display: flex` — `gap: 6px`
+
+3 أزرار:
+
+كل زر:
+- 28px × 28px — `radius-md`
+- الخلفية: `#CBD5E1`
+- الحدود: بلا
+- cursor: pointer
+- `display: flex` — `align-items: center` — `justify-content: center`
+- `#1E293B`
+
+| الأيقونة | الوصف |
+|---|---|
+| `Bold` | تغليظ النص |
+| `Italic` | تأثير مائل |
+| `Link` | إضافة رابط |
+
+---
+
+#### حقل النص الرئيسي
+
+`textarea`:
+- `value: body` — `onChange`
+- placeholder: "اكتب محتوى المقال هنا..." / "Write article content here..."
+- الـ rows: 10
+- الخلفية: بلا
+- الحدود: بلا
+- `width: 100%`
+- الـ padding: 14px
+- Cairo Regular 400 — 14px — `#1E293B`
+- `resize: vertical`
+- `outline: none`
+- `box-sizing: border-box`
+
+---
+
+### أزرار النشر
+
+`display: flex` — `gap: 8px`
+
+**زر نشر الآن:**
+- `flex: 1`
+- الـ padding: 11px
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- الحدود: بلا
+- الزوايا: `radius-lg`
+- Cairo Bold 800 — 13px — أبيض
+- `opacity: saving ? 0.7 : 1`
+
+الحالة العادية: "🚀 نشر الآن" / "🚀 Publish Now"
+حالة التحميل: "جاري الحفظ..." / "Saving..."
+
+**زر حفظ كمسودة:**
+- `flex: 1`
+- الـ padding: 11px
+- الخلفية: `rgba(245,158,11,0.1)`
+- الحدود: 1px solid `rgba(245,158,11,0.3)`
+- الزوايا: `radius-lg`
+- Cairo Regular 400 — 13px — `#F59E0B`
+
+"💾 حفظ كمسودة" / "💾 Save as Draft"
+
+---
+
+## السلوكيات التقنية للصفحة
+
+| الميزة | التفاصيل |
+|---|---|
+| **تحميل المقالات** | `getArticles()` عند التحميل |
+| **فلتر الحالة** | محلي على `articles` |
+| **إنشاء مقال** | `createArticle({ title, body, category, status })` |
+| **تعديل مقال** | `updateArticle(id, { title, body, category, status })` |
+| **حذف مقال** | `confirm()` + `deleteArticle(id)` |
+| **المعاينة** | `window.open('/news', '_blank')` |
+| **فتح المحرر للتعديل** | يملأ حقول العنوان والجسم والتصنيف والحالة |
+| **إغلاق الـ Modal** | الضغط على الخلفية يغلق |
+| **الحالة عند الإرسال** | `setSaving(true)` + `finally { setSaving(false) }` |
+| **الـ ARIA** | `role="dialog"` + `aria-label` على الـ Modals |
+
+---
+---
+
+# 4.9 — `Reports` التقارير والإحصائيات
+
+---
+
+## الوصف العام
+
+صفحة تقارير شاملة تعرض بيانات حية من قاعدة البيانات في شكل رسوم بيانية تفاعلية وجداول مفصلة. مصممة لتُعطي المشرف رؤية كاملة عن صحة المنصة وأدائها المالي مع إمكانية التصدير بصيغ متعددة.
+
+---
+
+## الهيكل العام
+
+```
+┌─────────────────────────────────────────┐
+│   4.9.1  رأس الصفحة وشريط الفترة       │
+├─────────────────────────────────────────┤
+│   4.9.2  شبكة KPI التقارير             │
+├─────────────────────────────────────────┤
+│   4.9.3  مخطط الودائع الشهرية          │
+│   4.9.4  مخطط توزيع المحافظ            │
+├─────────────────────────────────────────┤
+│   4.9.5  مخطط قيمة الأصول المدارة      │
+│   4.9.6  مخطط العملاء الجدد            │
+├─────────────────────────────────────────┤
+│   4.9.7  أعلى المحافظ قيمة             │
+│   4.9.8  ملخص المعاملات                │
+├─────────────────────────────────────────┤
+│   4.9.9  تقرير أداء المستشارين         │
+├─────────────────────────────────────────┤
+│   4.9.10 تقرير توزيع المخاطر           │
+├─────────────────────────────────────────┤
+│   4.9.11 تقارير مجدولة تلقائية         │
+├─────────────────────────────────────────┤
+│   4.9.12 تصدير PDF وExcel وCSV         │
+└─────────────────────────────────────────┘
+```
+
+---
+
+# 4.9.1 — رأس الصفحة وشريط الفترة
+
+---
+
+## رأس الصفحة
+
+صف أفقي — `justify-content: space-between`
+
+**الجانب الأيمن:**
+- "التقارير والإحصائيات" / "Reports & Statistics"
+- Cairo Black 900 — 22px — `#1E293B`
+- "نظرة شاملة على الأداء — بيانات حية من قاعدة البيانات" / "Comprehensive performance overview — live data from database"
+- Cairo Regular 400 — 12px — `#64748B`
+
+**الجانب الأيسر:**
+
+شريط الفترة الزمنية:
+- `display: flex` — `gap: 2px`
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-lg`
+- الـ padding: 3px
+
+4 أزرار:
+
+| العربي | الإنجليزي |
+|---|---|
+| أسبوع | Week |
+| شهر | Month |
+| ربع | Quarter |
+| سنة | Year |
+
+كل زر:
+- الـ padding: 5px 10px
+- الزوايا: `radius-md`
+- النشط: الخلفية `#F1F5F9` + الحدود `#E2E8F0` + `#1E293B`
+- الخامل: شفاف + `#64748B`
+- Cairo Regular 400 — 11px
+
+زر طباعة:
+- `display: flex` — `align-items: center` — `gap: 6px`
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- الزوايا: `radius-lg`
+- الـ padding: 8px 14px
+- "🖨️ طباعة" / "🖨️ Print"
+- Cairo Bold 700 — 12px — أبيض
+- عند الضغط: `window.print()`
+
+---
+
+## حالة التحميل
+
+`display: flex` — `flex-direction: column` — `align-items: center` — `justify-content: center`
+`min-height: 400px` — `gap: 16px`
+
+Spinner:
+- `width: 40px` — `height: 40px`
+- `border: 4px solid #E2E8F0`
+- `border-top-color: #0EA5E9`
+- `border-radius: 50%`
+- `animation: spin 1s linear infinite`
+
+النص:
+- "جارٍ تحميل البيانات..." / "Loading data..."
+- Cairo Regular 400 — 14px — `#64748B`
+
+---
+
+## حالة الخطأ
+
+`display: flex` — `flex-direction: column` — `align-items: center` — `justify-content: center`
+`min-height: 400px` — `gap: 16px`
+
+المحتوى:
+- إيموجي ⚠️ — 40px
+- نص الخطأ — Cairo Regular 400 — 14px — `#64748B`
+- زر "إعادة المحاولة" / "Retry"
+  - الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+  - الزوايا: `radius-lg`
+  - الـ padding: 10px 20px
+  - Cairo Bold 700 — 13px — أبيض
+  - عند الضغط: `loadData()`
+
+---
+
+# 4.9.2 — شبكة KPI التقارير
+
+---
+
+## الإطار العام
+
+شبكة 4 أعمدة — `gap: 14px`
+
+---
+
+## تصميم البطاقة المشترك
+
+- الخلفية: `#F8FAFC`
+- الحدود: 1px solid `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 16px
+
+**المحتوى:**
+- التسمية — Cairo SemiBold 600 — 11px — `#64748B`
+- الـ margin-bottom: 8px
+- القيمة — JetBrains Mono Black — 26px — لون الـ KPI
+- line-height: 1
+- الـ margin-bottom: 6px
+- التغيير الإضافي — Cairo Regular 400 — 10px — لون التغيير
+
+---
+
+## البطاقات الأربع
+
+### البطاقة 1 — إجمالي العملاء
+
+**القيمة:**
+- `overview?.totalClients?.toLocaleString()` أو "0"
+- `#0EA5E9`
+
+**التغيير:**
+- `overview?.activeClients ? "${overview.activeClients} نشط" : ""`
+- `#00D97E`
+
+---
+
+### البطاقة 2 — صافي الأصول
+
+**القيمة:**
+- `overview?.totalAUM ? overview.totalAUM.toLocaleString() : "0"`
+- `#00D97E`
+
+**التغيير:**
+- ودائع: `overview?.totalDeposits`
+- `#64748B`
+
+---
+
+### البطاقة 3 — إجمالي المعاملات
+
+**القيمة:**
+- `overview?.totalTransactions?.toLocaleString()` أو "0"
+- `#3B82F6`
+
+**التغيير:**
+- `overview?.pendingTransactions ? "${overview.pendingTransactions} معلقة" : ""`
+- `#F59E0B`
+
+---
+
+### البطاقة 4 — المحافظ النشطة
+
+**القيمة:**
+- `portfolios.length?.toString()` أو "0"
+- `#8B5CF6`
+
+**التغيير:** فارغ
+
+---
+
+# 4.9.3 — مخطط الودائع الشهرية
+
+---
+
+## الإطار العام
+
+`display: grid` — `grid-template-columns: 2fr 1fr` — `gap: 16px`
+
+---
+
+## المخطط الرئيسي (يمتد 2fr)
+
+**الإطار:**
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 20px
+
+**رأس البطاقة:**
+
+صف أفقي — `justify-content: space-between` — `margin-bottom: 14px`:
+
+يمين:
+- "الودائع الشهرية" / "Monthly Deposits"
+- Cairo Bold 700 — 14px — `#1E293B`
+- "من المعاملات المكتملة" / "From completed transactions"
+- Cairo Regular 400 — 11px — `#64748B`
+
+---
+
+### BarChart
+
+`ResponsiveContainer width="100%" height={200}`
+
+**بيانات البناء من `transactions`:**
+
+```javascript
+revenueByMonth = {}
+// يجمع المعاملات المكتملة من نوع deposit حسب الشهر
+// يحسب revenue = sum(amount)
+// يحسب profit = revenue * 0.02 (تقديري)
+```
+
+البيانات المحاكاة (إذا لم تتوفر):
+
+| الشهر | الودائع | الأرباح التقديرية |
+|---|---|---|
+| يناير | 0 | 0 |
+| ... | ... | ... |
+
+**إذا لا توجد بيانات:**
+- `[{month:'لا توجد بيانات', revenue:0, profit:0}]`
+
+**المحاور:**
+- المحور X: `dataKey="month"` — tick fill=`#94A3B8` fontSize=10 — `axisLine=false` + `tickLine=false`
+- المحور Y: نفس التصميم
+
+CartesianGrid:
+- `stroke="rgba(203,213,225,0.5)"` — `strokeDasharray="3 3"`
+
+Tooltip:
+- الخلفية: `#FFFFFF`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-lg`
+- Cairo Regular 400 — 12px — `#1E293B`
+
+Bars:
+
+عمود الودائع:
+- `dataKey="revenue"` — `fill="#3B82F6"` — `radius=[3,3,0,0]` — `name="ودائع"`
+
+عمود الأرباح التقديرية:
+- `dataKey="profit"` — `fill="#C9A84C"` — `radius=[3,3,0,0]` — `name="أرباح (تقديري)"`
+
+---
+
+# 4.9.4 — مخطط توزيع المحافظ (التقديري)
+
+---
+
+## الإطار العام (يمتد 1fr)
+
+**الإطار:**
+- نفس البطاقات السابقة
+
+**رأس البطاقة:**
+- "توزيع المحافظ (تقديري)" / "Portfolio Distribution (Estimated)"
+
+---
+
+## PieChart
+
+`ResponsiveContainer width="100%" height={140}`
+
+**بيانات التوزيع الثابتة:**
+
+| الفئة | النسبة | اللون |
+|---|---|---|
+| أسهم سعودية | 35 | `#0EA5E9` |
+| أسهم عالمية | 25 | `#3B82F6` |
+| عملات رقمية | 15 | `#F59E0B` |
+| معادن | 15 | `#C9A84C` |
+| نقد | 10 | `#8B5CF6` |
+
+**إعدادات الـ Pie:**
+- `cx="50%"` — `cy="50%"`
+- `innerRadius=45` — `outerRadius=65`
+- `dataKey="value"` — `paddingAngle=3`
+
+**Cell لكل قطعة:**
+- `fill={d.color}`
+
+---
+
+## قائمة الأسطورة
+
+أسفل الرسم:
+`display: flex` — `flex-direction: column` — `gap: 5px` — `margin-top: 8px`
+
+كل عنصر:
+- `display: flex` — `align-items: center` — `justify-content: space-between`
+
+يمين:
+- `display: flex` — `align-items: center` — `gap: 6px`
+- نقطة 7px × 7px — `radius-full` — لون الفئة
+- اسم الفئة — Cairo Regular 400 — 11px — `#1E293B`
+
+يسار:
+- النسبة% — JetBrains Mono Regular — 11px — `#64748B`
+
+---
+
+# 4.9.5 — مخطط قيمة الأصول المدارة
+
+---
+
+## الإطار العام
+
+`display: grid` — `grid-template-columns: 1fr 1fr` — `gap: 16px`
+
+---
+
+## المخطط الأول (يمتد 1fr)
+
+**الإطار:**
+- نفس البطاقات السابقة
+
+**رأس البطاقة:**
+- "قيمة الأصول المدارة" / "Assets Under Management Value"
+
+---
+
+### AreaChart
+
+`ResponsiveContainer width="100%" height={180}`
+
+**بيانات البناء:**
+
+```javascript
+totalAUM = portfolios.reduce((sum, p) => 
+  sum + (Number(p.current_value) || Number(p.total_value) || 0), 0)
+
+// بناء مسار نمو تقديري لـ 6 أشهر
+chartAUM = monthNames.slice(-6).map((m, i) => ({
+  month: m,
+  aum: Math.round((totalAUM / 6) * (1 + (i * 0.05)))
+}))
+```
+
+**التدرج:**
+
+```jsx
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="5%" stopColor="#C9A84C" stopOpacity={0.3}/>
+    <stop offset="95%" stopColor="#C9A84C" stopOpacity={0}/>
+  </linearGradient>
+</defs>
+```
+
+**Area:**
+- `type="monotone"` — `dataKey="aum"`
+- `stroke="#C9A84C"` — `strokeWidth=2`
+- `fill="url(#g)"`
+
+---
+
+# 4.9.6 — مخطط العملاء الجدد
+
+---
+
+## المخطط الثاني (يمتد 1fr)
+
+**رأس البطاقة:**
+- "العملاء الجدد" / "New Clients"
+
+---
+
+### BarChart
+
+`ResponsiveContainer width="100%" height={180}`
+
+**بيانات البناء:**
+
+```javascript
+clientsByMonth = {}
+clients.forEach(c => {
+  if (c.created_at) {
+    // تجميع حسب الشهر
+  }
+})
+chartNewClients = Object.values(clientsByMonth).slice(-6)
+
+// إذا لا توجد بيانات:
+// بيانات عشوائية: Math.floor(Math.random() * 20) + 5
+```
+
+**Bar:**
+- `dataKey="clients"` — `fill="#3B82F6"` — `radius=[3,3,0,0]` — `name="عملاء جدد"`
+
+---
+
+# 4.9.7 — أعلى المحافظ قيمة
+
+---
+
+## الإطار العام
+
+`display: grid` — `grid-template-columns: 3fr 2fr` — `gap: 16px`
+
+---
+
+## الجانب الأيمن — أعلى المحافظ (3fr)
+
+**الإطار:**
+- نفس البطاقات السابقة
+
+**رأس البطاقة:**
+- `"أعلى المحافظ قيمة (${portfolios.length} محفظة)"` / `"Top Portfolios by Value (${portfolios.length} portfolios)"`
+- Cairo Bold 700 — 14px — `#1E293B`
+
+---
+
+### القائمة
+
+**بناء البيانات:**
+
+```javascript
+topPerformers = portfolios
+  .sort((a, b) => 
+    (Number(b.current_value) || Number(b.total_value) || 0) -
+    (Number(a.current_value) || Number(a.total_value) || 0)
+  )
+  .slice(0, 5)
+  .map((p, i) => {
+    const value = Number(p.current_value) || Number(p.total_value) || 0
+    const client = clients.find(c => c.id === p.client_id)
+    return {
+      rank: i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1),
+      name: client?.name || p.clients?.name || 'غير معروف',
+      assets: Math.round(value)
+    }
+  })
+```
+
+**إذا توجد بيانات:**
+
+`display: flex` — `flex-direction: column` — `gap: 8px`
+
+كل بطاقة ترتيب:
+- الخلفية: `#F1F5F9`
+- الزوايا: `radius-lg`
+- الـ padding: 10px 12px
+- `display: flex` — `align-items: center` — `gap: 12px`
+
+الرتبة:
+- `font-size: 16px` — `flex-shrink: 0` — `width: 24px` — `text-align: center`
+
+الاسم:
+- `font-size: 13px` — Cairo SemiBold 600 — `#1E293B` — `flex: 1`
+
+القيمة:
+- `"قيمة: ${p.assets.toLocaleString()} SAR"`
+- Cairo Regular 400 — 12px — `#64748B` — `font-family: monospace`
+
+**إذا لا توجد محافظ:**
+- نص: "لا توجد محافظ مسجلة" — متمركز — `#64748B` — 13px
+
+---
+
+# 4.9.8 — ملخص المعاملات
+
+---
+
+## الجانب الأيسر (2fr)
+
+**الإطار:**
+- نفس البطاقات السابقة
+
+**رأس البطاقة:**
+- "ملخص المعاملات" / "Transactions Summary"
+
+---
+
+### القائمة
+
+`display: flex` — `flex-direction: column` — `gap: 12px`
+
+4 أنواع معاملات:
+
+```javascript
+['deposit', 'withdrawal', 'buy', 'sell'].map(type => {
+  const txs = transactions.filter(t => t.type === type)
+  const total = txs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0)
+  return { type, count: txs.length, total }
+})
+```
+
+**الخرائط:**
+
+```javascript
+labels = { deposit:'ودائع', withdrawal:'سحوبات', buy:'شراء', sell:'بيع' }
+colors = { 
+  deposit:'#00D97E', withdrawal:'#F59E0B',
+  buy:'#3B82F6', sell:'#FF4560' 
+}
+```
+
+**كل نوع:**
+
+الخلفية: `#F1F5F9`
+الزوايا: `radius-lg`
+الـ padding: 12px 14px
+
+صف أفقي — `justify-content: space-between` — `margin-bottom: 4px`:
+- التسمية — Cairo SemiBold 600 — 13px — `#1E293B`
+- عدد المعاملات:
+  - `${txs.length} معاملة` / `${txs.length} transactions`
+  - Cairo Regular 400 — 12px — لون الـ type
+
+الإجمالي:
+- `"الإجمالي: ${total.toLocaleString()} SAR"`
+- Cairo Regular 400 — 12px — `#64748B` — `font-family: monospace`
+
+---
+
+# 4.9.9 — تقرير أداء المستشارين
+
+---
+
+## الوصف العام
+
+قسم يعرض أداء كل مستشار من حيث عدد العملاء والأصول المُدارة — بيانات تقديرية محاكاة.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 20px
+
+---
+
+## رأس القسم
+
+صف أفقي:
+
+يمين:
+- أيقونة `Users` داخل مربع `gradient-gold` صغير
+- "تقرير أداء المستشارين" / "Advisor Performance Report"
+- Cairo Bold 700 — 15px — `#1E293B`
+- "بيانات تقديرية" / "Estimated data"
+- Cairo Regular 400 — 11px — `#94A3B8`
+
+يسار:
+- Badge "تقديري" / "Estimated"
+- الخلفية: `rgba(245,158,11,0.1)`
+- الحدود: `rgba(245,158,11,0.2)`
+- Cairo Regular 400 — 11px — `#F59E0B`
+
+---
+
+## جدول المستشارين
+
+### الإطار
+
+- الخلفية: `#FFFFFF`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- overflow: hidden
+- `margin-top: 16px`
+
+### رأس الجدول
+
+4 أعمدة:
+
+| العمود | العربي | الإنجليزي |
+|---|---|---|
+| 1 | المستشار | Advisor |
+| 2 | الأصول المُدارة (M$) | AUM (M$) |
+| 3 | عدد العملاء | Clients |
+| 4 | نسبة المحفظة | Portfolio Share |
+
+**التصميم:**
+- الخلفية: `#F1F5F9`
+- الحد السفلي: `#E2E8F0`
+- Cairo SemiBold 600 — 11px — `#64748B`
+- الـ padding: 10px 16px
+
+---
+
+### بيانات المستشارين
+
+**البناء من الـ API:**
+
+```javascript
+const totalPortfolioValue = portfolios.reduce(
+  (sum, p) => sum + (Number(p.current_value) || Number(p.total_value) || 0), 0
+)
+
+advisorPerf = [
+  {
+    name: 'محمد العمري' / 'Mohammed Al-Omari',
+    aum: Math.round(totalPortfolioValue * 0.35 / 1000000),
+    clients: Math.round(clients.length * 0.35)
+  },
+  {
+    name: 'خالد محمد' / 'Khalid Mohammed',
+    aum: Math.round(totalPortfolioValue * 0.28 / 1000000),
+    clients: Math.round(clients.length * 0.28)
+  },
+  {
+    name: 'سارة الزهراني' / 'Sara Al-Zahrani',
+    aum: Math.round(totalPortfolioValue * 0.22 / 1000000),
+    clients: Math.round(clients.length * 0.22)
+  },
+]
+```
+
+---
+
+### تصميم صفوف الجدول
+
+**الحالة العادية:**
+- الـ padding: 12px 16px
+- الحد السفلي: `rgba(203,213,225,0.5)`
+- الخلفية: شفافة
+
+**عند hover:**
+- `rgba(14,165,233,0.03)`
+
+**خلية المستشار:**
+صف أفقي — `gap: 10px`:
+- Avatar 28px × 28px — `radius-full`
+  - الخلفية: `linear-gradient(135deg, #C9A84C, #E8C96A)`
+  - الحرف الأول — Cairo Bold 700 — 11px — أبيض
+- الاسم — Cairo SemiBold 600 — 13px — `#1E293B`
+
+**خلية الأصول:**
+- `${aum}M` أو `0M`
+- JetBrains Mono Bold — 13px — `#C9A84C`
+
+**خلية العملاء:**
+- العدد — JetBrains Mono Regular — 13px — `#1E293B`
+
+**خلية نسبة المحفظة:**
+
+شريط تقدم:
+- `width: 120px`
+- الخلفية: `#E2E8F0`
+- الزوايا: `radius-full`
+- الارتفاع: 6px
+
+الشريط:
+- العرض: النسبة المحسوبة %
+- الخلفية: `#C9A84C`
+- الزوايا: `radius-full`
+
+النسبة:
+- جانبية للشريط
+- JetBrains Mono Regular — 11px — `#64748B`
+
+---
+
+# 4.9.10 — تقرير توزيع المخاطر
+
+---
+
+## الوصف العام
+
+قسم يُقسّم العملاء حسب مستوى مخاطرهم ويعرض توزيعهم بشكل مرئي.
+
+---
+
+## الإطار العام
+
+- نفس تصميم البطاقات السابقة
+
+---
+
+## رأس القسم
+
+- أيقونة `Shield` — `#C9A84C`
+- "تقرير توزيع المخاطر" / "Risk Distribution Report"
+- Cairo Bold 700 — 15px
+
+---
+
+## التخطيط — عمودان
+
+```
+┌──────────────────────┬──────────────────────┐
+│  Donut Chart         │  قائمة مستويات       │
+│  (50%)              │  المخاطر (50%)        │
+└──────────────────────┴──────────────────────┘
+```
+
+---
+
+## الجانب الأيمن — Donut Chart
+
+**PieChart:**
+- الارتفاع: 200px
+- `innerRadius=50` — `outerRadius=80`
+
+**بيانات محاكاة:**
+
+| المستوى | النسبة | اللون |
+|---|---|---|
+| منخفض | 25% | `#00D97E` |
+| متوسط | 45% | `#F59E0B` |
+| مرتفع | 20% | `#FF4560` |
+| مرتفع جداً | 10% | `#8B5CF6` |
+
+---
+
+## الجانب الأيسر — قائمة المستويات
+
+`display: flex` — `flex-direction: column` — `gap: 12px`
+
+كل مستوى:
+
+**الإطار:**
+- `padding: 12px 14px`
+- الخلفية: `#F1F5F9`
+- الزوايا: `radius-lg`
+
+**الصف العلوي:**
+- نقطة ملونة + اسم المستوى — Cairo SemiBold 600 — 13px — `#1E293B`
+- النسبة — JetBrains Mono Bold — 13px — لون المستوى
+
+**شريط التقدم:**
+- الارتفاع: 4px
+- الزوايا: `radius-full`
+- الخلفية: `#E2E8F0`
+- الشريط: لون المستوى — العرض: النسبة%
+
+**الوصف:**
+- تقدير عدد العملاء
+- Cairo Regular 400 — 11px — `#64748B`
+
+---
+
+# 4.9.11 — تقارير مجدولة تلقائية
+
+---
+
+## الوصف العام
+
+نظام يُتيح للمشرف إعداد تقارير تُرسل تلقائياً بالبريد الإلكتروني بجدول زمني محدد.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-2xl`
+- الـ padding: 20px
+
+---
+
+## رأس القسم
+
+صف أفقي:
+
+يمين:
+- أيقونة `CalendarClock` — `#C9A84C`
+- "تقارير مجدولة تلقائية" / "Automated Scheduled Reports"
+- "تُرسل تلقائياً للبريد الإلكتروني" / "Automatically sent to email"
+
+يسار:
+- زر "إضافة جدول" / "Add Schedule"
+- `gold-subtle` + `border-gold` + `gold-deep`
+
+---
+
+## الجداول الحالية
+
+قائمة عمودية:
+
+---
+
+### الجدول 1 — التقرير الأسبوعي
+
+**الإطار:**
+- الخلفية: `#FFFFFF`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 16px
+
+**المحتوى:**
+
+صف أفقي:
+
+يمين:
+- اسم التقرير — Cairo Bold 700 — 14px — `#1E293B`
+- "ملخص الأداء الأسبوعي" / "Weekly Performance Summary"
+- الجدول:
+  - أيقونة `Calendar` — `#64748B`
+  - "كل اثنين 8:00 صباحاً" / "Every Monday 8:00 AM"
+  - Cairo Regular 400 — 12px — `#64748B`
+- المستلمون:
+  - أيقونة `Mail` — `#64748B`
+  - "admin@tharwah.com"
+  - Cairo Regular 400 — 11px — `#94A3B8`
+
+يسار:
+- Toggle تفعيل/تعطيل
+- زر "تعديل" / "Edit" — `#0EA5E9`
+- زر "حذف" / "Delete" — `#FF4560`
+
+---
+
+### الجدول 2 — التقرير الشهري
+
+- "التقرير المالي الشهري الشامل" / "Comprehensive Monthly Financial Report"
+- "أول يوم من كل شهر 9:00 صباحاً"
+- Toggle مفعّل
+
+---
+
+### الجدول 3 — تقرير العملاء الجدد
+
+- "إشعار العملاء الجدد" / "New Clients Notification"
+- "يومياً 6:00 مساءً"
+- Toggle مفعّل
+
+---
+
+## Modal إضافة جدول جديد
+
+**الإطار:**
+- العرض: 480px
+- الزوايا: `radius-2xl`
+
+**الحقول:**
+
+اسم التقرير:
+- `input text`
+
+نوع التقرير:
+- `select`: ملخص أداء / تقرير مالي / العملاء الجدد / المعاملات / المحافظ
+
+التكرار:
+- `select`: يومي / أسبوعي / شهري / ربع سنوي
+
+يوم الإرسال (إذا أسبوعي):
+- `select`: الأحد - السبت
+
+الوقت:
+- `input time`
+
+البريد الإلكتروني للاستلام:
+- `input email` (متعدد — مفصول بفواصل)
+
+صيغة التقرير:
+- أزرار: PDF / Excel
+
+أزرار:
+- "حفظ الجدول" / "Save Schedule" — `gradient-blue`
+- "إلغاء" / "Cancel"
+
+---
+
+# 4.9.12 — تصدير PDF وExcel وCSV
+
+---
+
+## الوصف العام
+
+قسم يُتيح تصدير التقارير بصيغ متعددة مع إمكانية تخصيص ما يُضمّن في التقرير.
+
+---
+
+## الإطار العام
+
+- الخلفية: `#F8FAFC`
+- الحدود: 2px solid `#E2E8F0`
+- الزوايا: `radius-2xl`
+- الـ padding: 24px
+
+---
+
+## رأس القسم
+
+متمركز:
+
+أيقونة 📊 — 40px داخل دائرة `#F1F5F9`
+
+العنوان: "تصدير التقارير" / "Export Reports"
+Cairo Black 900 — 20px — `#1E293B`
+
+الوصف: "صدّر تقارير مالية احترافية بصيغ متعددة" / "Export professional financial reports in multiple formats"
+Cairo Regular 400 — 13px — `#64748B`
+
+---
+
+## شبكة خيارات التخصيص
+
+`display: grid` — `grid-template-columns: 1fr 1fr` — `gap: 20px` — `margin: 20px 0`
+
+---
+
+### القسم الأيمن — محتوى التقرير
+
+**العنوان:**
+- "اختر محتوى التقرير" / "Select Report Content"
+- Cairo Bold 700 — 14px — `#1E293B`
+
+**Checkboxes:**
+
+كل خيار:
+- `display: flex` — `align-items: center` — `gap: 10px`
+- الـ padding: 10px 12px
+- الخلفية: `rgba(14,165,233,0.08)` إذا محدد / شفاف
+- الحدود: `rgba(14,165,233,0.25)` إذا محدد / شفاف
+- الزوايا: `radius-lg`
+- cursor: pointer
+
+Checkbox مخصص:
+- المربع: 16px × 16px — `radius-sm`
+- الحدود: `#E2E8F0`
+- محدد: الخلفية `gradient-blue` + أيقونة ✓ أبيض
+
+الإيموجي + النص:
+- إيموجي 14px + Cairo Regular 400 — 13px — ملون إذا محدد
+
+| الإيموجي | العربي | الإنجليزي | محدد افتراضياً |
+|---|---|---|---|
+| 📊 | ملخص الأداء | Performance Summary | ✅ |
+| 💼 | تفاصيل الأصول | Asset Details | ✅ |
+| 📋 | سجل المعاملات | Transaction Records | ✅ |
+| 🛡️ | تحليل المخاطر | Risk Analysis | ✅ |
+| 📈 | مقارنة بالسوق | Market Comparison | ✅ |
+| 🔮 | توقعات النمو | Growth Forecasts | ✅ |
+| 📉 | الرسوم البيانية | Charts & Graphs | ✅ |
+
+---
+
+### القسم الأيسر — إعدادات التصدير
+
+**العنوان:**
+- "إعدادات التصدير" / "Export Settings"
+- Cairo Bold 700 — 14px
+
+**الفترة الزمنية:**
+- label: "الفترة الزمنية" / "Time Period"
+- أزرار: شهر / ربع / نصف سنة / سنة / منذ البداية
+- النشط: `gradient-blue` + أبيض
+- الخامل: `#F1F5F9` + `#64748B`
+
+**اللغة:**
+- label: "لغة التقرير" / "Report Language"
+- أزرار: العربية / English / كلاهما
+
+**الصيغة:**
+- label: "صيغة الملف" / "File Format"
+- أزرار: PDF / Excel / CSV
+
+---
+
+## معاينة التقرير
+
+**الإطار:**
+- الخلفية: `#F1F5F9`
+- الحدود: `#E2E8F0`
+- الزوايا: `radius-xl`
+- الـ padding: 16px
+- `margin: 16px 0`
+
+**المحتوى:**
+
+صفحة مصغرة:
+- رأس: شعار + اسم العميل/المنصة + التاريخ
+- عنوان: "تقرير الأداء"
+- خطوط وهمية تمثل المحتوى
+- مستطيلات صغيرة تمثل الرسوم
+
+معلومات التقرير:
+- "الصفحات المتوقعة: X صفحة" — Cairo Regular 400 — 11px — `#64748B`
+- "الحجم التقريبي: X MB"
+
+---
+
+## زر التصدير
+
+- عرض كامل
+- الـ padding: 14px
+- الخلفية: `linear-gradient(135deg, #0EA5E9, #38BDF8)`
+- الزوايا: `radius-xl`
+- الظل: `0 4px 16px rgba(14,165,233,0.35)`
+
+**الحالة العادية:**
+- أيقونة `FileDown` + "إنشاء وتحميل التقرير" / "Generate and Download Report"
+- Cairo Black 900 — 15px — أبيض
+
+**حالة التوليد:**
+
+شريط التقدم يمتد من 0 → 100%:
+- الخلفية: `rgba(255,255,255,0.2)`
+- الشريط: `rgba(255,255,255,0.8)`
+- الارتفاع: 3px
+- `position: absolute` — أسفل الزر
+
+نص متغير حسب المرحلة:
+- "جارٍ تجميع البيانات..."
+- "جارٍ إنشاء الرسوم البيانية..."
+- "جارٍ تنسيق التقرير..."
+- "جارٍ تشفير الملف..."
+
+**حالة النجاح:**
+
+الزر يتحول:
+- أيقونة `CheckCircle` كبيرة — أبيض — 24px
+- "تم إنشاء التقرير بنجاح!" / "Report Generated Successfully!"
+- Cairo Bold 700 — 14px — أبيض
+
+صف أفقي بعده:
+- زر "تحميل الآن" / "Download Now" — `gradient-gold`
+- زر "إرسال للبريد" / "Send to Email" — حدود `border-gold` + `gold-deep`
+
+---
+
+## السلوكيات التقنية للصفحة كاملة
+
+| الميزة | التفاصيل |
+|---|---|
+| **تحميل البيانات** | 4 endpoints بالتوازي: overview / clients / portfolios / transactions |
+| **تغيير الفترة** | يُعيد استدعاء `loadData()` |
+| **بناء الرسوم** | يُبنى من البيانات الحقيقية مع fallback للبيانات المحاكاة |
+| **بناء chartAUM** | نمو تدريجي محاكى 5% شهرياً من totalAUM |
+| **chartNewClients** | إذا لا توجد بيانات حقيقية → أرقام عشوائية |
+| **topPerformers** | تُرتب بـ `sort` حسب `current_value` |
+| **advisorPerf** | توزيع نسبي محاكى من البيانات الحقيقية |
+| **الطباعة** | `window.print()` مع CSS `@media print` |
+| **تصدير PDF** | API endpoint + progress simulation |
+| **الجداول المجدولة** | تُحفظ في `site_settings` |
+| **@keyframes spin** | مضمّن للـ Loading Spinner |
+| **ResponsiveContainer** | يُعيد رسم المخططات عند تغيير حجم النافذة |
+| **الـ ARIA** | `role="img"` + `aria-label` وصفي على الرسوم |
+
+---
+
+> ✅ انتهى **4.8 Content + 4.9 Reports**
+>
+> التالي: **4.10 Team + 4.11 Notifications + 4.12 Security** — هل أكمل؟ 🎯
