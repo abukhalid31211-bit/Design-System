@@ -1,14 +1,38 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { AdminLogin } from '@/components/admin/AdminLogin';
+import { AdminLayout } from '@/components/admin/AdminLayout';
+import { getAdminSession, isAdminAuthed } from '@/lib/auth';
+import { useEffect, useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/Akadmin')({ component: AdminPage });
+export const Route = createFileRoute('/Akadmin')({
+  component: AdminRoot,
+});
 
-function AdminPage() {
+function AdminRoot() {
+  const [authed, setAuthed] = useState<boolean | null>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const check = () => {
+      const ok = isAdminAuthed();
+      setAuthed(ok);
+      if (!ok && window.location.pathname !== '/Akadmin') {
+        navigate({ to: '/Akadmin' });
+      }
+    };
+    check();
+    const timer = setInterval(check, 500);
+    return () => clearInterval(timer);
+  }, [navigate]);
+
+  if (authed === null) return <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0D0D1A] flex items-center justify-center"><div className="w-8 h-8 border-2 border-[#0EA5E9]/30 border-t-[#0EA5E9] rounded-full animate-spin" /></div>;
+
+  if (!authed) return <AdminLogin />;
+
   return (
-    <div className="flex h-screen items-center justify-center bg-primary">
-      <div className="text-center">
-        <h1 className="text-4xl font-black text-gold-deep mb-4">Tharwah Capital Admin</h1>
-        <p className="text-text-secondary">Admin Dashboard Authentication required.</p>
-      </div>
-    </div>
+    <AdminLayout>
+      <Outlet />
+    </AdminLayout>
   );
 }
