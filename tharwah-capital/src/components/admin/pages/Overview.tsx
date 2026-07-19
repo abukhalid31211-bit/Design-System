@@ -9,8 +9,12 @@ import {
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import {
+  useClients, useTransactions, useMessages, useAdminNotifications,
+  relativeTime,
+} from '@/lib/adminData';
 
-// ─── Mock Data ───────────────────────────────────────────
+// ─── Mock Chart Data (static per design doc 4.3) ────────────
 const AUM_DATA = [
   { month: 'Jul', aum: 1420 }, { month: 'Aug', aum: 1480 }, { month: 'Sep', aum: 1560 },
   { month: 'Oct', aum: 1620 }, { month: 'Nov', aum: 1710 }, { month: 'Dec', aum: 1780 },
@@ -35,43 +39,7 @@ const DISTRIBUTION = [
   { name: 'طاقة', nameEn: 'Energy', pct: 12, color: '#8B5CF6' },
 ];
 
-const RECENT_CLIENTS = [
-  { name: 'أحمد الغامدي', nameEn: 'Ahmed Al-Ghamdi', status: 'active' as const, date: '2026-07-19', initial: 'أ' },
-  { name: 'سارة المنصوري', nameEn: 'Sara Al-Mansouri', status: 'active' as const, date: '2026-07-18', initial: 'س' },
-  { name: 'خالد العتيبي', nameEn: 'Khaled Al-Otaibi', status: 'pending' as const, date: '2026-07-16', initial: 'خ' },
-  { name: 'نورة السبيعي', nameEn: 'Noura Al-Subaie', status: 'active' as const, date: '2026-07-14', initial: 'ن' },
-  { name: 'فهد القحطاني', nameEn: 'Fahad Al-Qahtani', status: 'pending' as const, date: '2026-07-12', initial: 'ف' },
-];
-
-const TRANSACTIONS = [
-  { client: 'محمد الأحمد', clientEn: 'Mohammed Al-Ahmad', type: 'deposit' as const, amount: 42600, currency: 'SAR', status: 'completed' as const, date: '2026-07-19' },
-  { client: 'فاطمة الزهراني', clientEn: 'Fatima Al-Zahrani', type: 'withdraw' as const, amount: 15000, currency: 'SAR', status: 'completed' as const, date: '2026-07-18' },
-  { client: 'عبدالله الشمري', clientEn: 'Abdullah Al-Shammari', type: 'buy' as const, amount: 85300, currency: 'SAR', status: 'pending' as const, date: '2026-07-18' },
-  { client: 'هند القحطاني', clientEn: 'Hind Al-Qahtani', type: 'sell' as const, amount: 22300, currency: 'SAR', status: 'completed' as const, date: '2026-07-17' },
-  { client: 'سامي الحربي', clientEn: 'Sami Al-Harbi', type: 'deposit' as const, amount: 100000, currency: 'SAR', status: 'completed' as const, date: '2026-07-16' },
-  { client: 'لينا العبدان', clientEn: 'Lina Al-Abdan', type: 'transfer' as const, amount: 32000, currency: 'SAR', status: 'pending' as const, date: '2026-07-16' },
-  { client: 'مشعل الدوسري', clientEn: 'Mishal Al-Dosari', type: 'withdraw' as const, amount: 5000, currency: 'SAR', status: 'rejected' as const, date: '2026-07-15' },
-  { client: 'ريم الشهري', clientEn: 'Reem Al-Shehri', type: 'deposit' as const, amount: 76500, currency: 'SAR', status: 'completed' as const, date: '2026-07-14' },
-];
-
-const ALERTS = [
-  { type: 'critical' as const, title: 'عميل جديد بانتظار الموافقة', titleEn: 'New Client Awaiting Approval', desc: '3 طلبات تسجيل جديدة تحتاج مراجعة وإقرار', descEn: '3 new registration requests need review and approval', time: 'منذ 5 دقائق', timeEn: '5 min ago' },
-  { type: 'warning' as const, title: 'معاملات معلقة تجاوزت 24 ساعة', titleEn: 'Pending Transactions Exceeded 24h', desc: '7 معاملات لم تُعالج منذ أمس — يحتاج مراجعة', descEn: '7 transactions not processed since yesterday — needs review', time: 'منذ ساعة', timeEn: '1 hour ago' },
-  { type: 'info' as const, title: 'رسائل جديدة من العملاء', titleEn: 'New Messages from Clients', desc: '4 رسائل جديدة في انتظار الرد من فريق الدعم', descEn: '4 new messages awaiting support team response', time: 'منذ 2 ساعة', timeEn: '2 hours ago' },
-  { type: 'success' as const, title: 'تم إكمال صفقة ناجحة', titleEn: 'Successful Trade Completed', desc: 'صفقة شراء أرامكو لعميل محمد الأحمد بقيمة 42,600 ر.س مكتملة', descEn: 'Aramco purchase for client Mohammed Al-Ahmad worth SAR 42,600 completed', time: 'أمس 18:30', timeEn: 'Yesterday 18:30' },
-  { type: 'warning' as const, title: 'محفظة تحتاج إعادة توازن', titleEn: 'Portfolio Needs Rebalancing', desc: 'محفظة PF-003 انحرفت عن الاستراتيجية المتفق عليها بنسبة 18%', descEn: 'Portfolio PF-003 deviated 18% from agreed strategy', time: 'أمس 14:20', timeEn: 'Yesterday 14:20' },
-];
-
-const KPI_CARDS = [
-  { emoji: '👥', label: 'إجمالي العملاء', labelEn: 'Total Clients', value: '5,240', detail: '4,850 نشط', detailEn: '4,850 Active', color: '#3B82F6', progress: 92 },
-  { emoji: '✅', label: 'عملاء نشطون', labelEn: 'Active Clients', value: '4,850', detail: '390 غير نشط', detailEn: '390 Inactive', color: '#00D97E', progress: 85 },
-  { emoji: '💰', label: 'إجمالي الإيداعات', labelEn: 'Total Deposits', value: '$18.2M', detail: 'مكتملة', detailEn: 'Completed', color: '#0EA5E9', progress: 78 },
-  { emoji: '📈', label: 'صافي الأصول', labelEn: 'Net Assets', value: '$14.8M', detail: 'إيداع — سحب', detailEn: 'Deposit — Withdrawal', color: '#C9A84C', progress: 72 },
-  { emoji: '💬', label: 'رسائل جديدة', labelEn: 'New Messages', value: '12', detail: 'من 48 رسالة', detailEn: 'of 48 messages', color: '#F59E0B', progress: 25 },
-  { emoji: '📋', label: 'معاملات معلقة', labelEn: 'Pending Transactions', value: '7', detail: 'تحتاج مراجعة', detailEn: 'Needs Review', color: '#FF4560', progress: 15 },
-  { emoji: '⚡', label: 'إجمالي المعاملات', labelEn: 'Total Transactions', value: '342', detail: 'في النظام', detailEn: 'In System', color: '#0EA5E9', progress: 60 },
-  { emoji: '🛡️', label: 'حالة النظام', labelEn: 'System Status', value: '✅ طبيعي', valueEn: '✅ Normal', detail: 'آخر فحص: الآن', detailEn: 'Last Check: Now', color: '#00D97E', progress: 100 },
-];
+// Live data derived from the shared admin store (see component below).
 
 const QUICK_ACTIONS = [
   { emoji: '➕', label: 'إضافة عميل', labelEn: 'Add Client', color: '#3B82F6', to: '/Akadmin/clients' },
@@ -161,6 +129,56 @@ export function Overview() {
   const { t, lang } = useLang();
   const navigate = useNavigate();
   const [timeRange, setTimeRange] = useState('this-month');
+
+  // ── Live platform data from the shared admin store ──
+  const [clients] = useClients();
+  const [transactions] = useTransactions();
+  const [messages] = useMessages();
+  const [notifications, setNotifications] = useAdminNotifications();
+
+  const activeClients = clients.filter(c => c.status === 'active').length;
+  const doneDeposits = transactions.filter(x => x.type === 'deposit' && x.status === 'completed').reduce((s, x) => s + x.amount, 0);
+  const doneWithdrawals = transactions.filter(x => x.type === 'withdraw' && x.status === 'completed').reduce((s, x) => s + x.amount, 0);
+  const pendingMessages = messages.filter(m => m.status === 'pending').length;
+  const pendingTxs = transactions.filter(x => x.status === 'pending').length;
+
+  const KPI_CARDS = [
+    { emoji: '👥', label: 'إجمالي العملاء', labelEn: 'Total Clients', value: clients.length.toLocaleString(), detail: `${activeClients} ${t('نشط', '')}`.trim(), detailEn: `${activeClients} Active`, color: '#3B82F6', progress: clients.length ? Math.round(activeClients / clients.length * 100) : 0 },
+    { emoji: '✅', label: 'عملاء نشطون', labelEn: 'Active Clients', value: activeClients.toLocaleString(), detail: `${clients.length - activeClients} غير نشط`, detailEn: `${clients.length - activeClients} Inactive`, color: '#00D97E', progress: 85 },
+    { emoji: '💰', label: 'إجمالي الإيداعات', labelEn: 'Total Deposits', value: doneDeposits >= 1000000 ? `$${(doneDeposits / 1000000).toFixed(1)}M` : `$${(doneDeposits / 1000).toFixed(0)}K`, detail: 'مكتملة', detailEn: 'Completed', color: '#0EA5E9', progress: 78 },
+    { emoji: '📈', label: 'صافي الأصول', labelEn: 'Net Assets', value: (doneDeposits - doneWithdrawals) >= 1000000 ? `$${((doneDeposits - doneWithdrawals) / 1000000).toFixed(1)}M` : `$${((doneDeposits - doneWithdrawals) / 1000).toFixed(0)}K`, detail: 'إيداع — سحب', detailEn: 'Deposit — Withdrawal', color: '#C9A84C', progress: 72 },
+    { emoji: '💬', label: 'رسائل جديدة', labelEn: 'New Messages', value: String(pendingMessages), detail: `من ${messages.length} رسالة`, detailEn: `of ${messages.length} messages`, color: '#F59E0B', progress: messages.length ? Math.round(pendingMessages / messages.length * 100) : 0, highlight: pendingMessages > 0 },
+    { emoji: '📋', label: 'معاملات معلقة', labelEn: 'Pending Transactions', value: String(pendingTxs), detail: 'تحتاج مراجعة', detailEn: 'Needs Review', color: '#FF4560', progress: 15, highlight: pendingTxs > 0 },
+    { emoji: '⚡', label: 'إجمالي المعاملات', labelEn: 'Total Transactions', value: String(transactions.length), detail: 'في النظام', detailEn: 'In System', color: '#0EA5E9', progress: 60 },
+    { emoji: '🛡️', label: 'حالة النظام', labelEn: 'System Status', value: '✅ طبيعي', valueEn: '✅ Normal', detail: 'آخر فحص: الآن', detailEn: 'Last Check: Now', color: '#00D97E', progress: 100 },
+  ];
+
+  const RECENT_CLIENTS = [...clients]
+    .sort((a, b) => b.joinDate.localeCompare(a.joinDate))
+    .slice(0, 5)
+    .map(c => ({ name: c.name, nameEn: c.nameEn, status: c.status === 'active' ? 'active' as const : 'pending' as const, date: c.joinDate, initial: c.name.trim().charAt(0) }));
+
+  const TRANSACTIONS = [...transactions].slice(0, 5).map(x => {
+    const c = clients.find(cl => cl.id === x.clientId);
+    return {
+      client: c?.name || '—', clientEn: c?.nameEn || '—',
+      type: x.type, amount: x.amount, currency: x.currency, status: x.status,
+      date: x.date.slice(0, 10),
+    };
+  });
+
+  const ALERTS = notifications.map(n => ({
+    id: n.id, type: n.type, read: n.read,
+    title: n.title, titleEn: n.titleEn, desc: n.desc, descEn: n.descEn,
+    time: relativeTime(n.date, 'ar'), timeEn: relativeTime(n.date, 'en'),
+    page: n.page,
+  }));
+  const unreadAlerts = ALERTS.filter(a => !a.read).length;
+  const markAlertRead = (id: string, page?: string) => {
+    setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+    if (page) navigate({ to: page as any });
+  };
+
   const hour = new Date().getHours();
   const greeting = hour < 12 ? t('صباح الخير 👋', 'Good Morning 👋') : hour < 17 ? t('مساء الخير 👋', 'Good Afternoon 👋') : t('مساء النور 👋', 'Good Evening 👋');
 
@@ -244,7 +262,11 @@ export function Overview() {
       {/* 4.3.3 — KPI Grid (8 cards) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {KPI_CARDS.map((kpi, i) => (
-          <div key={i} className="bg-[#F8FAFC] dark:bg-secondary border border-border-light rounded-xl p-4 flex flex-col gap-2.5 hover:shadow-sm transition-shadow duration-200">
+          <div
+            key={i}
+            className="bg-[#F8FAFC] dark:bg-secondary border border-border-light rounded-xl p-4 flex flex-col gap-2.5 hover:shadow-sm transition-shadow duration-200"
+            style={(kpi as any).highlight ? { background: `${kpi.color}0D`, borderColor: `${kpi.color}33` } : undefined}
+          >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-text-muted">{lang === 'ar' ? kpi.label : kpi.labelEn}</span>
               <span className="text-lg shrink-0">{kpi.emoji}</span>
@@ -483,18 +505,19 @@ export function Overview() {
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-gold-deep" />
             <h3 className="text-sm font-bold text-text-primary">{t('التنبيهات الذكية', 'Smart Alerts')}</h3>
-            <span className="bg-error text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+            {unreadAlerts > 0 && <span className="bg-error text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{unreadAlerts}</span>}
           </div>
           <button onClick={() => navigate({ to: '/Akadmin/notifications' })} className="text-xs font-medium hover:underline" style={{ color: '#0EA5E9' }}>
             {t('عرض كل الإشعارات', 'View All Notifications')}
           </button>
         </div>
         <div className="divide-y divide-border-light/50">
-          {ALERTS.map((alert, i) => (
+          {ALERTS.map((alert) => (
             <div
-              key={i}
-              className="flex items-start gap-3 px-4 py-2.5 cursor-pointer transition-colors"
-              style={{ borderRight: `3px solid ${alertBorderColors[alert.type]}`, backgroundColor: i < 3 ? `${alertBorderColors[alert.type]}08` : 'transparent' }}
+              key={alert.id}
+              onClick={() => markAlertRead(alert.id, alert.page)}
+              className="flex items-start gap-3 px-4 py-2.5 cursor-pointer transition-colors hover:bg-[#0EA5E9]/[0.06]"
+              style={{ borderRight: `3px solid ${alertBorderColors[alert.type]}`, backgroundColor: !alert.read ? `${alertBorderColors[alert.type]}08` : 'transparent' }}
             >
               <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-lg" style={{ backgroundColor: `${alertBorderColors[alert.type]}18` }}>
                 {alertIcons[alert.type]}
