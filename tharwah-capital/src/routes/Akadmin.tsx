@@ -17,6 +17,9 @@ function AdminRoot() {
     const check = () => {
       const ok = isAdminAuthed();
       setAuthed(ok);
+      if (ok && (window.location.pathname === '/Akadmin' || window.location.pathname === '/Akadmin/')) {
+        navigate({ to: '/Akadmin/overview' });
+      }
       if (!ok && window.location.pathname !== '/Akadmin') {
         navigate({ to: '/Akadmin' });
       }

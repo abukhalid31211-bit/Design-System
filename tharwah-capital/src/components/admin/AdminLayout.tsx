@@ -63,7 +63,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const navigate = useNavigate();
   const session = getAdminSession();
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const location = useLocation();
 
   useEffect(() => {
