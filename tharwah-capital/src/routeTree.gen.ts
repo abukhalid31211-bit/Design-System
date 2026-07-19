@@ -19,17 +19,25 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AkadminAbout_mgrRouteImport } from './routes/Akadmin.about_mgr'
 import { Route as AkadminClientsRouteImport } from './routes/Akadmin.clients'
 import { Route as AkadminContentRouteImport } from './routes/Akadmin.content'
+import { Route as AkadminFaq_mgrRouteImport } from './routes/Akadmin.faq_mgr'
+import { Route as AkadminHeroRouteImport } from './routes/Akadmin.hero'
+import { Route as AkadminMarkets_mgrRouteImport } from './routes/Akadmin.markets_mgr'
 import { Route as AkadminMessagesRouteImport } from './routes/Akadmin.messages'
 import { Route as AkadminNotificationsRouteImport } from './routes/Akadmin.notifications'
 import { Route as AkadminOverviewRouteImport } from './routes/Akadmin.overview'
 import { Route as AkadminPortfoliosRouteImport } from './routes/Akadmin.portfolios'
+import { Route as AkadminPrivacy_policyRouteImport } from './routes/Akadmin.privacy_policy'
 import { Route as AkadminReportsRouteImport } from './routes/Akadmin.reports'
 import { Route as AkadminSecurityRouteImport } from './routes/Akadmin.security'
+import { Route as AkadminServices_mgrRouteImport } from './routes/Akadmin.services_mgr'
 import { Route as AkadminSettingsRouteImport } from './routes/Akadmin.settings'
+import { Route as AkadminSite_designRouteImport } from './routes/Akadmin.site_design'
 import { Route as AkadminSub_adminsRouteImport } from './routes/Akadmin.sub_admins'
 import { Route as AkadminTeamRouteImport } from './routes/Akadmin.team'
+import { Route as AkadminTestimonialsRouteImport } from './routes/Akadmin.testimonials'
 import { Route as AkadminTransactionsRouteImport } from './routes/Akadmin.transactions'
 import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
 import { Route as ServiceIdRouteImport } from './routes/service.$id'
@@ -84,6 +92,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkadminAbout_mgrRoute = AkadminAbout_mgrRouteImport.update({
+  id: '/about_mgr',
+  path: '/about_mgr',
+  getParentRoute: () => AkadminRoute,
+} as any)
 const AkadminClientsRoute = AkadminClientsRouteImport.update({
   id: '/clients',
   path: '/clients',
@@ -92,6 +105,21 @@ const AkadminClientsRoute = AkadminClientsRouteImport.update({
 const AkadminContentRoute = AkadminContentRouteImport.update({
   id: '/content',
   path: '/content',
+  getParentRoute: () => AkadminRoute,
+} as any)
+const AkadminFaq_mgrRoute = AkadminFaq_mgrRouteImport.update({
+  id: '/faq_mgr',
+  path: '/faq_mgr',
+  getParentRoute: () => AkadminRoute,
+} as any)
+const AkadminHeroRoute = AkadminHeroRouteImport.update({
+  id: '/hero',
+  path: '/hero',
+  getParentRoute: () => AkadminRoute,
+} as any)
+const AkadminMarkets_mgrRoute = AkadminMarkets_mgrRouteImport.update({
+  id: '/markets_mgr',
+  path: '/markets_mgr',
   getParentRoute: () => AkadminRoute,
 } as any)
 const AkadminMessagesRoute = AkadminMessagesRouteImport.update({
@@ -114,6 +142,11 @@ const AkadminPortfoliosRoute = AkadminPortfoliosRouteImport.update({
   path: '/portfolios',
   getParentRoute: () => AkadminRoute,
 } as any)
+const AkadminPrivacy_policyRoute = AkadminPrivacy_policyRouteImport.update({
+  id: '/privacy_policy',
+  path: '/privacy_policy',
+  getParentRoute: () => AkadminRoute,
+} as any)
 const AkadminReportsRoute = AkadminReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -124,9 +157,19 @@ const AkadminSecurityRoute = AkadminSecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => AkadminRoute,
 } as any)
+const AkadminServices_mgrRoute = AkadminServices_mgrRouteImport.update({
+  id: '/services_mgr',
+  path: '/services_mgr',
+  getParentRoute: () => AkadminRoute,
+} as any)
 const AkadminSettingsRoute = AkadminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AkadminRoute,
+} as any)
+const AkadminSite_designRoute = AkadminSite_designRouteImport.update({
+  id: '/site_design',
+  path: '/site_design',
   getParentRoute: () => AkadminRoute,
 } as any)
 const AkadminSub_adminsRoute = AkadminSub_adminsRouteImport.update({
@@ -137,6 +180,11 @@ const AkadminSub_adminsRoute = AkadminSub_adminsRouteImport.update({
 const AkadminTeamRoute = AkadminTeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => AkadminRoute,
+} as any)
+const AkadminTestimonialsRoute = AkadminTestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
   getParentRoute: () => AkadminRoute,
 } as any)
 const AkadminTransactionsRoute = AkadminTransactionsRouteImport.update({
@@ -166,17 +214,25 @@ export interface FileRoutesByFullPath {
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/Akadmin/about_mgr': typeof AkadminAbout_mgrRoute
   '/Akadmin/clients': typeof AkadminClientsRoute
   '/Akadmin/content': typeof AkadminContentRoute
+  '/Akadmin/faq_mgr': typeof AkadminFaq_mgrRoute
+  '/Akadmin/hero': typeof AkadminHeroRoute
+  '/Akadmin/markets_mgr': typeof AkadminMarkets_mgrRoute
   '/Akadmin/messages': typeof AkadminMessagesRoute
   '/Akadmin/notifications': typeof AkadminNotificationsRoute
   '/Akadmin/overview': typeof AkadminOverviewRoute
   '/Akadmin/portfolios': typeof AkadminPortfoliosRoute
+  '/Akadmin/privacy_policy': typeof AkadminPrivacy_policyRoute
   '/Akadmin/reports': typeof AkadminReportsRoute
   '/Akadmin/security': typeof AkadminSecurityRoute
+  '/Akadmin/services_mgr': typeof AkadminServices_mgrRoute
   '/Akadmin/settings': typeof AkadminSettingsRoute
+  '/Akadmin/site_design': typeof AkadminSite_designRoute
   '/Akadmin/sub_admins': typeof AkadminSub_adminsRoute
   '/Akadmin/team': typeof AkadminTeamRoute
+  '/Akadmin/testimonials': typeof AkadminTestimonialsRoute
   '/Akadmin/transactions': typeof AkadminTransactionsRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/service/$id': typeof ServiceIdRoute
@@ -192,17 +248,25 @@ export interface FileRoutesByTo {
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/Akadmin/about_mgr': typeof AkadminAbout_mgrRoute
   '/Akadmin/clients': typeof AkadminClientsRoute
   '/Akadmin/content': typeof AkadminContentRoute
+  '/Akadmin/faq_mgr': typeof AkadminFaq_mgrRoute
+  '/Akadmin/hero': typeof AkadminHeroRoute
+  '/Akadmin/markets_mgr': typeof AkadminMarkets_mgrRoute
   '/Akadmin/messages': typeof AkadminMessagesRoute
   '/Akadmin/notifications': typeof AkadminNotificationsRoute
   '/Akadmin/overview': typeof AkadminOverviewRoute
   '/Akadmin/portfolios': typeof AkadminPortfoliosRoute
+  '/Akadmin/privacy_policy': typeof AkadminPrivacy_policyRoute
   '/Akadmin/reports': typeof AkadminReportsRoute
   '/Akadmin/security': typeof AkadminSecurityRoute
+  '/Akadmin/services_mgr': typeof AkadminServices_mgrRoute
   '/Akadmin/settings': typeof AkadminSettingsRoute
+  '/Akadmin/site_design': typeof AkadminSite_designRoute
   '/Akadmin/sub_admins': typeof AkadminSub_adminsRoute
   '/Akadmin/team': typeof AkadminTeamRoute
+  '/Akadmin/testimonials': typeof AkadminTestimonialsRoute
   '/Akadmin/transactions': typeof AkadminTransactionsRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/service/$id': typeof ServiceIdRoute
@@ -219,17 +283,25 @@ export interface FileRoutesById {
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/Akadmin/about_mgr': typeof AkadminAbout_mgrRoute
   '/Akadmin/clients': typeof AkadminClientsRoute
   '/Akadmin/content': typeof AkadminContentRoute
+  '/Akadmin/faq_mgr': typeof AkadminFaq_mgrRoute
+  '/Akadmin/hero': typeof AkadminHeroRoute
+  '/Akadmin/markets_mgr': typeof AkadminMarkets_mgrRoute
   '/Akadmin/messages': typeof AkadminMessagesRoute
   '/Akadmin/notifications': typeof AkadminNotificationsRoute
   '/Akadmin/overview': typeof AkadminOverviewRoute
   '/Akadmin/portfolios': typeof AkadminPortfoliosRoute
+  '/Akadmin/privacy_policy': typeof AkadminPrivacy_policyRoute
   '/Akadmin/reports': typeof AkadminReportsRoute
   '/Akadmin/security': typeof AkadminSecurityRoute
+  '/Akadmin/services_mgr': typeof AkadminServices_mgrRoute
   '/Akadmin/settings': typeof AkadminSettingsRoute
+  '/Akadmin/site_design': typeof AkadminSite_designRoute
   '/Akadmin/sub_admins': typeof AkadminSub_adminsRoute
   '/Akadmin/team': typeof AkadminTeamRoute
+  '/Akadmin/testimonials': typeof AkadminTestimonialsRoute
   '/Akadmin/transactions': typeof AkadminTransactionsRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/service/$id': typeof ServiceIdRoute
@@ -247,17 +319,25 @@ export interface FileRouteTypes {
     | '/markets'
     | '/news'
     | '/services'
+    | '/Akadmin/about_mgr'
     | '/Akadmin/clients'
     | '/Akadmin/content'
+    | '/Akadmin/faq_mgr'
+    | '/Akadmin/hero'
+    | '/Akadmin/markets_mgr'
     | '/Akadmin/messages'
     | '/Akadmin/notifications'
     | '/Akadmin/overview'
     | '/Akadmin/portfolios'
+    | '/Akadmin/privacy_policy'
     | '/Akadmin/reports'
     | '/Akadmin/security'
+    | '/Akadmin/services_mgr'
     | '/Akadmin/settings'
+    | '/Akadmin/site_design'
     | '/Akadmin/sub_admins'
     | '/Akadmin/team'
+    | '/Akadmin/testimonials'
     | '/Akadmin/transactions'
     | '/article/$slug'
     | '/service/$id'
@@ -273,17 +353,25 @@ export interface FileRouteTypes {
     | '/markets'
     | '/news'
     | '/services'
+    | '/Akadmin/about_mgr'
     | '/Akadmin/clients'
     | '/Akadmin/content'
+    | '/Akadmin/faq_mgr'
+    | '/Akadmin/hero'
+    | '/Akadmin/markets_mgr'
     | '/Akadmin/messages'
     | '/Akadmin/notifications'
     | '/Akadmin/overview'
     | '/Akadmin/portfolios'
+    | '/Akadmin/privacy_policy'
     | '/Akadmin/reports'
     | '/Akadmin/security'
+    | '/Akadmin/services_mgr'
     | '/Akadmin/settings'
+    | '/Akadmin/site_design'
     | '/Akadmin/sub_admins'
     | '/Akadmin/team'
+    | '/Akadmin/testimonials'
     | '/Akadmin/transactions'
     | '/article/$slug'
     | '/service/$id'
@@ -299,17 +387,25 @@ export interface FileRouteTypes {
     | '/markets'
     | '/news'
     | '/services'
+    | '/Akadmin/about_mgr'
     | '/Akadmin/clients'
     | '/Akadmin/content'
+    | '/Akadmin/faq_mgr'
+    | '/Akadmin/hero'
+    | '/Akadmin/markets_mgr'
     | '/Akadmin/messages'
     | '/Akadmin/notifications'
     | '/Akadmin/overview'
     | '/Akadmin/portfolios'
+    | '/Akadmin/privacy_policy'
     | '/Akadmin/reports'
     | '/Akadmin/security'
+    | '/Akadmin/services_mgr'
     | '/Akadmin/settings'
+    | '/Akadmin/site_design'
     | '/Akadmin/sub_admins'
     | '/Akadmin/team'
+    | '/Akadmin/testimonials'
     | '/Akadmin/transactions'
     | '/article/$slug'
     | '/service/$id'
@@ -402,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/Akadmin/about_mgr': {
+      id: '/Akadmin/about_mgr'
+      path: '/about_mgr'
+      fullPath: '/Akadmin/about_mgr'
+      preLoaderRoute: typeof AkadminAbout_mgrRouteImport
+      parentRoute: typeof AkadminRoute
+    }
     '/Akadmin/clients': {
       id: '/Akadmin/clients'
       path: '/clients'
@@ -414,6 +517,27 @@ declare module '@tanstack/react-router' {
       path: '/content'
       fullPath: '/Akadmin/content'
       preLoaderRoute: typeof AkadminContentRouteImport
+      parentRoute: typeof AkadminRoute
+    }
+    '/Akadmin/faq_mgr': {
+      id: '/Akadmin/faq_mgr'
+      path: '/faq_mgr'
+      fullPath: '/Akadmin/faq_mgr'
+      preLoaderRoute: typeof AkadminFaq_mgrRouteImport
+      parentRoute: typeof AkadminRoute
+    }
+    '/Akadmin/hero': {
+      id: '/Akadmin/hero'
+      path: '/hero'
+      fullPath: '/Akadmin/hero'
+      preLoaderRoute: typeof AkadminHeroRouteImport
+      parentRoute: typeof AkadminRoute
+    }
+    '/Akadmin/markets_mgr': {
+      id: '/Akadmin/markets_mgr'
+      path: '/markets_mgr'
+      fullPath: '/Akadmin/markets_mgr'
+      preLoaderRoute: typeof AkadminMarkets_mgrRouteImport
       parentRoute: typeof AkadminRoute
     }
     '/Akadmin/messages': {
@@ -444,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AkadminPortfoliosRouteImport
       parentRoute: typeof AkadminRoute
     }
+    '/Akadmin/privacy_policy': {
+      id: '/Akadmin/privacy_policy'
+      path: '/privacy_policy'
+      fullPath: '/Akadmin/privacy_policy'
+      preLoaderRoute: typeof AkadminPrivacy_policyRouteImport
+      parentRoute: typeof AkadminRoute
+    }
     '/Akadmin/reports': {
       id: '/Akadmin/reports'
       path: '/reports'
@@ -458,11 +589,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AkadminSecurityRouteImport
       parentRoute: typeof AkadminRoute
     }
+    '/Akadmin/services_mgr': {
+      id: '/Akadmin/services_mgr'
+      path: '/services_mgr'
+      fullPath: '/Akadmin/services_mgr'
+      preLoaderRoute: typeof AkadminServices_mgrRouteImport
+      parentRoute: typeof AkadminRoute
+    }
     '/Akadmin/settings': {
       id: '/Akadmin/settings'
       path: '/settings'
       fullPath: '/Akadmin/settings'
       preLoaderRoute: typeof AkadminSettingsRouteImport
+      parentRoute: typeof AkadminRoute
+    }
+    '/Akadmin/site_design': {
+      id: '/Akadmin/site_design'
+      path: '/site_design'
+      fullPath: '/Akadmin/site_design'
+      preLoaderRoute: typeof AkadminSite_designRouteImport
       parentRoute: typeof AkadminRoute
     }
     '/Akadmin/sub_admins': {
@@ -477,6 +622,13 @@ declare module '@tanstack/react-router' {
       path: '/team'
       fullPath: '/Akadmin/team'
       preLoaderRoute: typeof AkadminTeamRouteImport
+      parentRoute: typeof AkadminRoute
+    }
+    '/Akadmin/testimonials': {
+      id: '/Akadmin/testimonials'
+      path: '/testimonials'
+      fullPath: '/Akadmin/testimonials'
+      preLoaderRoute: typeof AkadminTestimonialsRouteImport
       parentRoute: typeof AkadminRoute
     }
     '/Akadmin/transactions': {
@@ -504,32 +656,48 @@ declare module '@tanstack/react-router' {
 }
 
 interface AkadminRouteChildren {
+  AkadminAbout_mgrRoute: typeof AkadminAbout_mgrRoute
   AkadminClientsRoute: typeof AkadminClientsRoute
   AkadminContentRoute: typeof AkadminContentRoute
+  AkadminFaq_mgrRoute: typeof AkadminFaq_mgrRoute
+  AkadminHeroRoute: typeof AkadminHeroRoute
+  AkadminMarkets_mgrRoute: typeof AkadminMarkets_mgrRoute
   AkadminMessagesRoute: typeof AkadminMessagesRoute
   AkadminNotificationsRoute: typeof AkadminNotificationsRoute
   AkadminOverviewRoute: typeof AkadminOverviewRoute
   AkadminPortfoliosRoute: typeof AkadminPortfoliosRoute
+  AkadminPrivacy_policyRoute: typeof AkadminPrivacy_policyRoute
   AkadminReportsRoute: typeof AkadminReportsRoute
   AkadminSecurityRoute: typeof AkadminSecurityRoute
+  AkadminServices_mgrRoute: typeof AkadminServices_mgrRoute
   AkadminSettingsRoute: typeof AkadminSettingsRoute
+  AkadminSite_designRoute: typeof AkadminSite_designRoute
   AkadminSub_adminsRoute: typeof AkadminSub_adminsRoute
   AkadminTeamRoute: typeof AkadminTeamRoute
+  AkadminTestimonialsRoute: typeof AkadminTestimonialsRoute
   AkadminTransactionsRoute: typeof AkadminTransactionsRoute
 }
 
 const AkadminRouteChildren: AkadminRouteChildren = {
+  AkadminAbout_mgrRoute: AkadminAbout_mgrRoute,
   AkadminClientsRoute: AkadminClientsRoute,
   AkadminContentRoute: AkadminContentRoute,
+  AkadminFaq_mgrRoute: AkadminFaq_mgrRoute,
+  AkadminHeroRoute: AkadminHeroRoute,
+  AkadminMarkets_mgrRoute: AkadminMarkets_mgrRoute,
   AkadminMessagesRoute: AkadminMessagesRoute,
   AkadminNotificationsRoute: AkadminNotificationsRoute,
   AkadminOverviewRoute: AkadminOverviewRoute,
   AkadminPortfoliosRoute: AkadminPortfoliosRoute,
+  AkadminPrivacy_policyRoute: AkadminPrivacy_policyRoute,
   AkadminReportsRoute: AkadminReportsRoute,
   AkadminSecurityRoute: AkadminSecurityRoute,
+  AkadminServices_mgrRoute: AkadminServices_mgrRoute,
   AkadminSettingsRoute: AkadminSettingsRoute,
+  AkadminSite_designRoute: AkadminSite_designRoute,
   AkadminSub_adminsRoute: AkadminSub_adminsRoute,
   AkadminTeamRoute: AkadminTeamRoute,
+  AkadminTestimonialsRoute: AkadminTestimonialsRoute,
   AkadminTransactionsRoute: AkadminTransactionsRoute,
 }
 
