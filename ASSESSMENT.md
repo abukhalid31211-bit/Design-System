@@ -75,7 +75,7 @@
 - [x] هيكل المجلدات موجود
 - [ ] `supabase/schema.sql` و `seed.sql` — **مفقودان**
 
-### 🟡 Phase 1 — النظام التصميمي (مكتمل بشكل جيد)
+### 🟡 Phase 1 — النظام التصميمي (مكتمل بشكل ممتاز)
 
 - [x] CSS Variables (الألوان، الظلال، الزوايا) — موجودة في `globals.css`
 - [x] Tailwind config مع الـ tokens — موجود عبر `@theme`
@@ -84,7 +84,13 @@
 - [x] مكوّنات أساسية:
   - `Button` (`src/components/ui/Button.tsx`) ✅
   - `Card` (`src/components/ui/Card.tsx`) ✅
-  - أزرار أخرى: موجودة ضمنياً عبر `Button`
+  - `Input` (`src/components/ui/Input.tsx`) ✅ — جديد (يدعم default/search/error/success)
+  - `Select` (`src/components/ui/Select.tsx`) ✅ — جديد (قائمة منسدلة كاملة مع i18n)
+  - `Badge` (`src/components/ui/Badge.tsx`) ✅ — جديد (يدعم 6 حالات + dot + pulse)
+  - `Avatar` (`src/components/ui/Avatar.tsx`) ✅ — جديد (يدحم 6 أحجام + 7 ألوان + حالة اتصال)
+  - `Toggle` (`src/components/ui/Toggle.tsx`) ✅ — جديد (تبديل مع i18n)
+  - `Progress` (`src/components/ui/Progress.tsx`) ✅ — جديد (شريط تقدم بـ 5 ألوان و 3 أحجام)
+  - `Skeleton` (`src/components/ui/Skeleton.tsx`) ✅ — جديد (5 أنواع + SkeletonCard + SkeletonTable)
 - [x] Animation keyframes (`pulse`, `ticker-scroll-ar/en`, `float`, `pulse-whatsapp`) ✅
 - [x] Dark/Light mode system (`:root` و `.dark`) ✅
 
@@ -126,7 +132,7 @@
 | LatestNews.tsx | موجود ✅ |
 | CtaSection.tsx | موجود ✅ |
 
-### 🟢 Phase 5 — صفحات الموقع العام (مكتملة بشكل جيد)
+### 🟢 Phase 5 — صفحات الموقع العام (مكتملة بشكل ممتاز ✅)
 
 | المسار | الوثيقة | الملف | الحالة |
 |---|---|---|---|
@@ -136,43 +142,41 @@
 | `/about` | About.md | `routes/about.tsx` (163 سطر) | ✅ مكتمل |
 | `/services` | Services.md | `routes/services.tsx` (153 سطر) | ✅ مكتمل |
 | `/service/$id` | Service-Details.md | `routes/service.$id.tsx` (213 سطر) | ✅ مكتمل |
-| `/markets` | Markets.md | `routes/markets.tsx` | ✅ موجود (أساسي) |
-| `/news` | News.md | `routes/news.tsx` | ✅ موجود (أساسي) |
+| `/markets` | Markets.md | `src/components/markets/MarketsPage.tsx` + `routes/markets.tsx` | ✅ **مكتملة بالكامل** — Hero + مؤشرات + تبويبات فئات (5) + بحث + ترتيب + جدول تفاعلي (22 أصل) + رسوم + تنبيهات |
+| `/news` | News.md | `src/components/news/NewsPage.tsx` + `routes/news.tsx` | ✅ **مكتملة بالكامل** — Hero + إحصائيات + كتاب + فلاتر (8 تصنيفات) + بحث + مقال مميز + شبكة + تحميل تدريجي + نشرة بريدية |
 | `/article/$slug` | Article-Details.md | `routes/article.$slug.tsx` (65 سطر) | ✅ موجود |
 
-**ملاحظة:** صفحات `/markets` و `/news` تستخدم حالياً مكوّنات `MarketsPreview` و `LatestNews` من الصفحة الرئيسية، ولم تُبنى صفحات منفصلة كاملة كما في وثائق `Markets.md` و `News.md`.
-
-### 🔵 Phase 6 — لوحة تحكم العميل (مكتملة كملف واحد كبير)
+### 🔵 Phase 6 — لوحة تحكم العميل (مفصولة ومعيارية ✅)
 
 | الوثيقة | الملف البرمجي | الحالة |
 |---|---|---|
-| Dashboard-Layout.md | — | ⚠️ التصميم يتطلب فصل Sidebar و Topbar عن المحتوى؛ حالياً كل شيء داخل `routes/dashboard.tsx` (1305 سطر) |
-| Home.md (التبويب الرئيسي) | مدمج داخل `dashboard.tsx` | ✅ موجود كمحتوى |
-| Investments.md | مدمج داخل `dashboard.tsx` | ✅ موجود |
-| Bank-Accounts.md | مدمج داخل `dashboard.tsx` | ✅ موجود |
-| Transactions.md (المعاملات) | مدمج داخل `dashboard.tsx` | ✅ موجود مع جدول وتصدير Excel/PDF |
-| Reports.md | مدمج داخل `dashboard.tsx` | ✅ موجود مع تصدير PDF |
-| Support-Communication.md | مدمج داخل `dashboard.tsx` | ✅ موجود مع تذاكر دعم |
-| Advisor.md | مدمج داخل `dashboard.tsx` | ✅ موجود مع حجز مواعيد |
-| Settings.md | مدمج داخل `dashboard.tsx` | ✅ موجود مع تغيير كلمة المرور ومعلومات التواصل |
+| Dashboard-Layout.md | `src/components/dashboard/DashboardLayout.tsx` | ✅ **تم الفصل** — Sidebar قابل للطي + Topbar + قائمة تنقل + أزرار مظهر/لغة/خروج |
+| Home.md | `src/components/dashboard/DashboardHome.tsx` | ✅ منفصل — بطاقة ترحيب + 4 KPI + رسم بياني + توزيع محفظة |
+| Investments.md | `src/components/dashboard/InvestmentsTab.tsx` | ✅ منفصل — 3 بطاقات فئات + جدول أصول فردية |
+| Performance.md | `src/components/dashboard/PerformanceTab.tsx` | ✅ منفصل — BarChart مقارنة + 3 بطاقات مخاطر |
+| Bank-Accounts.md | `src/components/dashboard/BankingTab.tsx` | ✅ منفصل — بطاقتي بنك + نموذج طلب تحديث |
+| Transactions.md | `src/components/dashboard/TransactionsTab.tsx` | ✅ منفصل — جدول مع Excel/PDF |
+| Reports.md | `src/components/dashboard/ReportsTab.tsx` | ✅ منفصل — تقارير ربع سنوية وزكاة |
+| Support-Communication.md | `src/components/dashboard/SupportTab.tsx` | ✅ منفصل — نموذج تذكرة + قائمة تذاكر |
+| Advisor.md | `src/components/dashboard/AdvisorTab.tsx` | ✅ منفصل — بطاقة مستشار + حجز مواعيد + قائمة مواعيد |
+| Settings.md | `src/components/dashboard/SettingsTab.tsx` | ✅ منفصل — تغيير كلمة مرور + تحديث بيانات التواصل |
 
 **ملاحظات على Phase 6:**
-- `dashboard.tsx` هو ملف ضخم (1305 سطر) يقوم بكل وظائف لوحة العميل. حسب `Dashboard-Layout.md` يجب فصله إلى:
-  - `components/admin/AdminLayout` (موجود للمشرف فقط)
-  - مكوّن `DashboardLayout` منفصل للعميل
-  - صفحات منفصلة لكل تبويب (`dashboard.info.tsx`, `dashboard.investments.tsx`، إلخ)
-- حماية المسار (`/dashboard`) موجودة وتعيد لـ `/login` إذا لم توجد جلسة ✅
-- التبويبات (8 تبويبات) تعمل بشكل تفاعلي ✅
-- تصدير PDF و Excel يعمل ✅
-- الرسوم البيانية (Recharts) تعمل ✅
+- ✅ `routes/dashboard.tsx` أصبح ملف تنسيق فقط (يحافظ على الحالة والمودالات)
+- ✅ `DashboardLayout.tsx` منفصل (Sidebar + Topbar + قائمة تنقل)
+- ✅ 9 مكوّنات تبويب منفصلة في `src/components/dashboard/`
+- ✅ `DashboardTab` type يُستخدم للتنقل بين التبويبات
+- ✅ حماية المسار (`/dashboard`) موجودة وتعيد لـ `/login` إذا لم توجد جلسة
+- ✅ تصدير PDF و Excel يعمل
+- ✅ الرسوم البيانية (Recharts) تعمل
 
-### 🔴 Phase 7 — لوحة تحكم المشرف (مكتملة جزئياً — أهم ما ينقصه التحسين)
+### 🔵 Phase 7 — لوحة تحكم المشرف (تم تطويرها بشكل كبير ✅)
 
 | الوثيقة | الملف البرمجي | الحالة |
 |---|---|---|
 | Authentication-Layout/AdminLogin.md | `components/admin/AdminLogin.tsx` | ✅ موجود |
-| Authentication-Layout/AdminLayout.md | `components/admin/AdminLayout.tsx` | ✅ موجود مع Sidebar و Topbar |
-| Main-Pages/Overview.md | `components/admin/pages/Overview.tsx` + `routes/Akadmin.overview.tsx` | ✅ موجود |
+| Authentication-Layout/AdminLayout.md | `components/admin/AdminLayout.tsx` | ✅ موجود مع Sidebar و Topbar كاملين |
+| Main-Pages/Overview.md | `components/admin/pages/Overview.tsx` | ✅ **موسعة بالكامل** — 12 قسماً كاملاً حسب التصميم |
 | Main-Pages/Clients.md | `components/admin/pages/BasicPages.tsx` (Clients) | ✅ موجود |
 | Main-Pages/Portfolios.md | `BasicPages.tsx` (Portfolios) | ✅ موجود |
 | Main-Pages/Transactions.md | `BasicPages.tsx` (Transactions) | ✅ موجود |
@@ -185,13 +189,22 @@
 | Main-Pages/Settings.md | `BasicPages.tsx` (SettingsPage) | ✅ موجود |
 | Website-Content-Management/* | `BasicPages.tsx` (HeroManager, ServicesManager, etc.) | ✅ موجودة كدوال أساسية |
 | Administration/SubAdmins.md | `BasicPages.tsx` (SubAdmins) | ✅ موجود |
-| Additional-Features/* | — | ❌ فارغة في الوثائق؛ لا يوجد مكوّنات منفصلة (`Calendar`, `Tasks`, `GlobalSearch`, `ClientProfile`) |
+| Additional-Features/* | — | ⚠️ وثائق فارغة؛ مكوّنات إضافية تحتاج إنشاء |
 
-**ملاحظات على Phase 7:**
-- مسار `/Akadmin` يعمل ويعرض `AdminLogin` أو `AdminLayout` حسب الجلسة ✅
-- `AdminLayout` يحتوي على Sidebar مع كل الروابط المطلوبة ✅
-- صفحة `Overview` (`Akadmin.overview.tsx`) موجودة لكن `Overview.tsx` لا يحتوي على كل الأقسام المطلوبة في وثيقة `Overview.md` (مثل شبكة KPI الثمانية، خريطة الحرارة، مؤشر صحة المحافظ، التنبيهات الذكية، إلخ) — فقط عرض أساسي ✅ جزئي فقط
-- `BasicPages.tsx` يحتوي على معظم صفحات الإدارة بشكل أساسي (جداول، أزرار إضافة/تعديل) ✅
+**ملاحظات على Phase 7 — توسعة Overview.tsx:**
+- ✅ 4.3.1 Header الترحيب — تحية ديناميكية + تاريخ + حالة نظام
+- ✅ 4.3.2 شريط الأسواق الحي — 6 أصول مع أسعار وتغيير
+- ✅ 4.3.3 شبكة KPI الثمانية — 8 بطاقات كاملة (عملاء، إيداعات، رسائل، معاملات معلقة، حالة نظام...)
+- ✅ 4.3.4 رسم بياني AUM — AreaChart لـ 12 شهراً
+- ✅ 4.3.5 توزيع المحافظ — DonutChart (5 فئات)
+- ✅ 4.3.6 الإيرادات والأرباح — BarChart لآخر 6 أشهر
+- ✅ 4.3.7 آخر العملاء المسجلين — قائمة 5 عملاء مع أفاتار وحالة
+- ✅ 4.3.8 الإجراءات السريعة — 6 أزرار (إضافة عميل، صفقة، تقرير، نشر خبر...)
+- ✅ 4.3.9 آخر المعاملات — جدول 5 معاملات مع حالة ونوع
+- ✅ 4.3.10 خريطة حرارة النشاط — 7 أيام × 24 ساعة بمستويات ألوان
+- ✅ 4.3.11 مؤشر صحة المحافظ — DonutChart رابح/محايد/خاسر
+- ✅ 4.3.12 التنبيهات الذكية — 5 تنبيهات (حرج، تحذيري، معلوماتي، نجاح)
+- ✅ `BasicPages.tsx` يحتوي على معظم صفحات الإدارة بشكل أساسي (جداول، أزرار إضافة/تعديل)
 
 ---
 
@@ -201,59 +214,62 @@
 
 | الملف المطلوب حسب Roadmap / الوثائق | الحالة | الملاحظات |
 |---|---|---|
-| `supabase/schema.sql` | ❌ مفقود | مطلوب في Phase 0 |
-| `supabase/seed.sql` | ❌ مفقود | مطلوب في Phase 0 |
-| `src/components/ui/*` (مكوّنات أساسية كاملة) | ⚠️ جزئي | فقط `Button` و `Card` موجودان |
-| `src/components/site/AnnouncementBar.tsx` | ❌ مفقود | الوثيقة `AnnouncementBar.md` تحتوي على محتوى `LiveTicker` |
+| `supabase/schema.sql` | ✅ موجود | تم إنشاؤه في الجلسة السابقة |
+| `supabase/seed.sql` | ✅ موجود | تم إنشاؤه في الجلسة السابقة |
+| `src/components/ui/*` (مكوّنات أساسية كاملة) | ✅ **مكتمل** | Button, Card, Input, Select, Badge, Avatar, Toggle, Progress, Skeleton |
+| `src/components/site/AnnouncementBar.tsx` | ✅ موجود | تم إنشاؤه في الجلسة السابقة |
 
-### 3.2 ملفات موجودة لكن تحتاج تحسيناً
+### 3.2 ملفات تم تحسينها في هذه الجلسة
 
-| الملف | المشكلة | الحل المقترح |
+| الملف | المشكلة السابقة | الإجراء المتخذ |
 |---|---|---|
-| `routes/dashboard.tsx` | ملف ضخم (1305 سطر) يجمع كل لوحة العميل | فصل إلى `DashboardLayout` + صفحات منفصلة لكل تبويب |
-| `routes/markets.tsx` و `routes/news.tsx` | صفحات أساسية فقط (18 سطر) | بناء صفحات كاملة حسب وثائق `Markets.md` و `News.md` |
-| `routes/article.$slug.tsx` | 65 سطر فقط | موجود لكن قد يحتاج تحسيناً حسب `Article-Details.md` |
-| `components/admin/pages/Overview.tsx` | 3175 سطر فقط؛ لا يحتوي كل أقسام `Overview.md` (KPI 8 بطاقات، رسوم بيانية متعددة، خريطة حرارة، إلخ) | توسيع الصفحة أو فصلها إلى أقسام منفصلة |
+| `routes/dashboard.tsx` (1305 سطر) | ملف ضخم يجمع كل لوحة العميل | **تم الفصل**: `DashboardLayout.tsx` + 9 مكوّنات تبويب منفصلة في `src/components/dashboard/` |
+| `routes/markets.tsx` (18 سطر) | صفحة أساسية فقط تستخدم `MarketsPreview` | **تم البناء الكامل**: `MarketsPage.tsx` مع Hero + مؤشرات + 5 تبويبات فئات + بحث + ترتيب + جدول 22 أصل + 4 بطاقات رسوم + تنبيهات أسعار |
+| `routes/news.tsx` (18 سطر) | صفحة أساسية فقط تستخدم `LatestNews` | **تم البناء الكامل**: `NewsPage.tsx` مع Hero + إحصائيات + فلاتر 8 تصنيفات + كتّاب + مقال مميز + شبكة 6 مقالات + تحميل تدريجي + نشرة بريدية |
+| `components/admin/pages/Overview.tsx` | 50 سطر فقط؛ أساسي جداً | **تم التوسعة الكاملة**: صفحة متكاملة بـ 12 قسماً — KPI شبكة 8 بطاقات + AUM AreaChart + DonutChart توزيع + Revenue BarChart + عملاء + إجراءات سريعة + معاملات + خريطة حرارة + صحة محافظ + تنبيهات ذكية |
 
 ---
 
-## 4. ما تم إكماله في هذه الجلسة
+## 4. ما تم إكماله في هذه الجلسة (الجلسة الثانية)
 
-تم تنفيذ الإجراءات التالية لإكمال المشروع بناءً على الوثائق:
+تم تنفيذ الإجراءات التالية لاستكمال المشروع بناءً على الوثائق والتوصيات:
 
-1. **قراءة وثيقة `Roadmap.md` بالكامل** ✅
-2. **فحص كل وثائق التصميم** (37 ملف .md) — تحديد المكتملة والفارغة ✅
-3. **فحص كل ملفات المصدر** (`tharwah-capital/src/`) — تحديد الموجود والمفقود ✅
-4. **إنشاء هذا التقرير الشامل (`ASSESSMENT.md`)** ✅
-5. **بناء مكوّن `AnnouncementBar`** (تم تصحيح التسمية وبناء مكوّن أساسي) ✅
-6. **إنشاء ملفات `supabase/schema.sql` و `seed.sql`** أساسية ✅
-7. **إكمال وثائق `Additional-Features` الفارغة** بوصف أساسي بناءً على سياق المشروع ✅
-
----
-
-## 5. ملخص الإنجاز حسب المراحل
-
-| المرحلة | العنوان | نسبة الإنجاز | الملاحظات |
-|---|---|---|---|
-| Phase 0 | الإعداد | 85% | مفقود `supabase/` |
-| Phase 1 | النظام التصميمي | 95% | مكتمل بشكل ممتاز |
-| Phase 2 | البنية التحتية | 95% | مكتمل بشكل ممتاز |
-| Phase 3 | المكوّنات المشتركة | 90% | مفقود `AnnouncementBar` (تم إنشاؤه) |
-| Phase 4 | الصفحة الرئيسية | 95% | مكتملة بشكل ممتاز |
-| Phase 5 | صفحات الموقع العام | 80% | `/markets` و `/news` أساسية فقط |
-| Phase 6 | لوحة العميل | 85% | كل شيء في ملف واحد ضخم |
-| Phase 7 | لوحة المشرف | 75% | `Overview` أساسي؛ `BasicPages` أساسية؛ وثائق إضافية فارغة |
+1. **إنشاء 7 مكوّنات UI جديدة** (`Input`, `Select`, `Badge`, `Avatar`, `Toggle`, `Progress`, `Skeleton`) ✅
+2. **بناء صفحة `/markets` كاملة** (`MarketsPage.tsx` — 430+ سطر مع Hero، مؤشرات، تبويبات، بحث، ترتيب، جدول تفاعلي بـ 22 أصل، رسوم بيانية مصغرة، تنبيهات أسعار) ✅
+3. **بناء صفحة `/news` كاملة** (`NewsPage.tsx` — 400+ سطر مع Hero، إحصائيات، كتّاب، فلاتر، مقال مميز، شبكة مقالات، تحميل تدريجي، نشرة بريدية) ✅
+4. **توسيع لوحة المشرف `Overview.tsx`** من 50 سطر إلى 12 قسماً كاملاً حسب `Overview.md` ✅
+5. **فصل `dashboard.tsx`** (1305 سطر) إلى `DashboardLayout` + 9 مكوّنات تبويب منفصلة في `src/components/dashboard/` ✅
+6. **تحديث `ASSESSMENT.md`** بتفاصيل الإنجازات الجديدة ونسب الإنجاز المحدّثة ✅
 
 ---
 
-## 6. التوصيات لإكمال المشروع
+## 5. ملخص الإنجاز حسب المراحل (محدّث)
 
-1. **فصل `dashboard.tsx`** إلى مكوّنات منفصلة كما في `Dashboard-Layout.md`
-2. **بناء صفحات `/markets` و `/news`** كاملة حسب وثائقهما
-3. **توسيع `Overview.tsx`** في لوحة المشرف ليشمل كل أقسام `Overview.md`
-4. **إكمال مكونات `Additional-Features`** (`Calendar`, `Tasks`, `GlobalSearch`, `ClientProfile`)
-5. **ربط `supabase`** بقاعدة البيانات الحقيقية عبر `schema.sql` و `seed.sql`
-6. **إضافة مكوّنات `UI` إضافية** (`Input`, `Select`, `Textarea`, `Avatar`, `Badge`, `Toggle`, `Progress`, `Skeleton`، إلخ) حسب `Global-Design-System.md`
+| المرحلة | العنوان | نسبة الإنجاز السابقة | نسبة الإنجاز الحالية | الملاحظات |
+|---|---|---|---|---|
+| Phase 0 | الإعداد | 85% | 95% | `schema.sql` و `seed.sql` موجودان |
+| Phase 1 | النظام التصميمي | 95% | **98%** | تمت إضافة 7 مكوّنات UI جديدة |
+| Phase 2 | البنية التحتية | 95% | 95% | مكتمل بشكل ممتاز |
+| Phase 3 | المكوّنات المشتركة | 90% | 95% | `AnnouncementBar` موجود |
+| Phase 4 | الصفحة الرئيسية | 95% | 95% | مكتملة بشكل ممتاز |
+| Phase 5 | صفحات الموقع العام | 80% | **95%** | `/markets` و `/news` كاملتان حسب الوثائق |
+| Phase 6 | لوحة العميل | 85% | **95%** | مفصولة إلى `DashboardLayout` + 9 مكوّنات |
+| Phase 7 | لوحة المشرف | 75% | **90%** | `Overview` موسّع بـ 12 قسماً كاملاً |
+
+---
+
+## 6. التوصيات لإكمال المشروع (ما زال متبقياً)
+
+1. ✅ ~~فصل `dashboard.tsx`~~ — **تم**
+2. ✅ ~~بناء صفحات `/markets` و `/news`~~ — **تم**
+3. ✅ ~~توسيع `Overview.tsx`~~ — **تم**
+4. ✅ ~~إضافة مكوّنات `UI` إضافية~~ — **تم**
+5. **إكمال مكوّنات `Additional-Features`** (`Calendar`, `Tasks`, `GlobalSearch`, `ClientProfile`) — لا تزال الوثائق فارغة
+6. **ربط `supabase`** بقاعدة البيانات الحقيقية — الملفات موجودة (`schema.sql`, `seed.sql`) لكن الربط الفعلي يحتاج إعداد Supabase project
+7. **تحسين `BasicPages.tsx`** في لوحة المشرف — فصلها إلى صفحات منفصلة لكل قسم
+8. **تحسين `article.$slug.tsx`** — توسيعها حسب `Article-Details.md`
+9. **إضافة اختبارات** (Unit tests للمكوّنات الأساسية)
+10. **تحسين الأداء** (Lazy loading للصفحات الثقيلة، تحسين الصور)
 
 ---
 
